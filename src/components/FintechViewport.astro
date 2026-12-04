@@ -110,7 +110,7 @@ import { EDGE_AI_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioDat
           <div class="p-3.5 rounded-lg bg-slate-100/70 dark:bg-slate-900/80 space-y-2 border border-slate-200 dark:border-slate-800 shadow-xs transition-all duration-300">
             <div class="flex justify-between items-center text-xs font-mono">
               <span class="text-slate-700 dark:text-[var(--text-muted)] font-bold">PIPELINE STATUS:</span>
-              <span id="sim-status" class="text-emerald-700 dark:text-emerald-400 font-bold tracking-tight">READY (IDLE)</span>
+              <span id="sim-status" role="status" aria-live="polite" class="text-emerald-700 dark:text-emerald-400 font-bold tracking-tight">READY (IDLE)</span>
             </div>
             <div class="w-full bg-slate-200 dark:bg-[var(--bg-main)] h-2 rounded-full overflow-hidden border border-slate-300 dark:border-[var(--border-color)]">
               <div id="sim-progress-bar" class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full w-0 transition-all duration-300"></div>
@@ -193,7 +193,7 @@ import { EDGE_AI_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioDat
         </div>
 
         <!-- Live Output Terminal Log Bar -->
-        <div id="sim-terminal-log" class="p-3 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium flex items-center justify-between transition-colors duration-300">
+        <div id="sim-terminal-log" role="log" aria-live="polite" class="p-3 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium flex items-center justify-between transition-colors duration-300">
           <div class="flex items-center space-x-2">
             <span class="text-slate-400 dark:text-slate-500">&gt;</span>
             <span id="log-text">POS Hardware HAL initialized. Ready for transaction & receipt stream.</span>

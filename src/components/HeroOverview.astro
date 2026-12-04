@@ -53,12 +53,23 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
         <!-- Tab Switcher Trigger for Flagship Projects -->
         <button 
           data-tab-trigger="flagship-tab"
-          class="w-full sm:w-auto min-w-[210px] inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg font-mono text-xs font-bold glass-panel text-[var(--text-primary)] hover:border-emerald-500/50 transition-all cursor-pointer hover:-translate-y-0.5"
+          class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 h-10 px-4 py-2 rounded-lg font-mono text-xs font-bold glass-panel text-[var(--text-primary)] hover:border-emerald-500/50 transition-all cursor-pointer hover:-translate-y-0.5"
         >
-          <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
           </svg>
           <span>FLAGSHIP PROJECTS</span>
+        </button>
+
+        <!-- Direct Consult / Contact Scroll CTA -->
+        <button 
+          id="hero-contact-cta"
+          class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 h-10 px-4 py-2 rounded-lg font-mono text-xs font-bold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:border-cyan-500/60 transition-all cursor-pointer hover:-translate-y-0.5"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+          </svg>
+          <span>CONSULT / CONTACT</span>
         </button>
 
         <a 
@@ -78,7 +89,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
           href={CONTACT_INFO.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center space-x-2 px-3.5 py-2.5 rounded-lg font-mono text-xs font-bold bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-cyan-400 hover:border-cyan-500/50 transition-all"
+          class="inline-flex items-center space-x-2 px-3.5 py-2.5 rounded-lg font-mono text-xs font-bold bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-cyan-700 dark:hover:text-cyan-400 hover:border-cyan-500/50 transition-all"
           title="LinkedIn: https://www.linkedin.com/in/mon000"
         >
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -91,7 +102,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
           href={CONTACT_INFO.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-lg font-mono text-xs font-bold bg-[var(--bg-card)] border border-[var(--border-color)] text-emerald-500 hover:text-emerald-400 hover:border-emerald-500/50 transition-all"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-lg font-mono text-xs font-bold bg-[var(--bg-card)] border border-[var(--border-color)] text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 hover:border-emerald-500/50 transition-all"
           title="WhatsApp / Phone: +8801721915013"
         >
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -126,11 +137,18 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
           
           <!-- Portrait Image Container -->
           <div class="relative rounded-xl overflow-hidden aspect-[4/5] mb-4 group/img">
-            <img 
-              src="/profile.jpg" 
-              alt="Md Moniruzzaman Profile" 
-              class="w-full h-full object-cover object-top filter contrast-[1.03] group-hover/img:scale-105 transition duration-500"
-            />
+            <picture>
+              <source srcset="/profile.webp" type="image/webp" />
+              <img 
+                src="/profile.jpg" 
+                alt="Md Moniruzzaman — Senior Mobile Engineer and Systems Architect" 
+                width="848"
+                height="925"
+                decoding="async"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-top filter contrast-[1.03] group-hover/img:scale-105 transition duration-500"
+              />
+            </picture>
             <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-transparent to-transparent opacity-40"></div>
           </div>
 
@@ -138,7 +156,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
           <div class="space-y-2 font-mono text-xs">
             <div class="flex justify-between items-center pb-2 border-b border-[var(--border-color)]">
               <span class="text-[var(--text-muted)]">CORE FOCUS:</span>
-              <span class="font-semibold text-emerald-500">Fintech, Security & Native Bridges</span>
+              <span class="font-semibold text-emerald-700 dark:text-emerald-400">Fintech, Security & Native Bridges</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b border-[var(--border-color)]">
               <span class="text-[var(--text-muted)]">EXPERIENCE:</span>
@@ -146,7 +164,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
             </div>
             <div class="flex justify-between items-center">
               <span class="text-[var(--text-muted)]">SCALE:</span>
-              <span class="font-semibold text-cyan-400">1M+ Consumers • 10K+ POS Fleet</span>
+              <span class="font-semibold text-cyan-700 dark:text-cyan-400">1M+ Consumers • 10K+ POS Fleet</span>
             </div>
           </div>
 
@@ -168,7 +186,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
             {metric.value}
           </div>
           {metric.trend && (
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold shrink-0">
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold shrink-0">
               {metric.trend}
             </span>
           )}
@@ -203,18 +221,18 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
           <div class="space-y-3">
             <!-- Role Title & Badge (Stacked vertically) -->
             <div class="space-y-1.5 font-mono">
-              <h4 class="font-bold text-sm sm:text-base text-[var(--text-primary)] group-hover:text-emerald-400 transition-colors leading-snug">
+              <h4 class="font-bold text-sm sm:text-base text-[var(--text-primary)] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-snug">
                 {profile.role}
               </h4>
               <div>
                 <span class={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
                   profile.id === 'mobile-ai-engineer'
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/40'
                     : profile.id === 'ai-mobile-developer'
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                    ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40'
                     : profile.id === 'pos-systems-architect'
-                    ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40'
-                    : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                    ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/40'
+                    : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40'
                 }`}>
                   {profile.badge}
                 </span>
@@ -223,7 +241,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
 
             <!-- Role Focus Summary Box -->
             <div class="p-3 rounded-lg bg-[var(--bg-main)] border-l-2 border-emerald-500/60 font-mono text-xs text-[var(--text-secondary)] space-y-1">
-              <span class="text-[10px] uppercase font-bold text-emerald-500 block">Role Focus:</span>
+              <span class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block">Role Focus:</span>
               <p class="leading-relaxed">{profile.industryPerception}</p>
             </div>
 
@@ -269,10 +287,10 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
       if (emailText) {
         const originalText = emailText.textContent;
         emailText.textContent = 'COPIED TO CLIPBOARD!';
-        emailText.classList.add('text-emerald-400', 'font-bold');
+        emailText.classList.add('text-emerald-700', 'dark:text-emerald-400', 'font-bold');
         setTimeout(() => {
           emailText.textContent = originalText;
-          emailText.classList.remove('text-emerald-400', 'font-bold');
+          emailText.classList.remove('text-emerald-700', 'dark:text-emerald-400', 'font-bold');
         }, 2000);
       }
     });
@@ -287,5 +305,17 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
         flagshipTabBtn.click();
       }
     });
+  });
+
+  // Direct Consult / Contact CTA -> switch to skills tab & scroll to form
+  const heroContactBtn = document.getElementById('hero-contact-cta');
+  heroContactBtn?.addEventListener('click', () => {
+    const skillsTabBtn = document.querySelector('[data-tab-target="skills-tab"]');
+    if (skillsTabBtn instanceof HTMLElement) {
+      skillsTabBtn.click();
+      requestAnimationFrame(() => {
+        document.getElementById('contact-form-container')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   });
 </script>

@@ -28,19 +28,14 @@ const isValidId = measurementId && measurementId.startsWith('G-');
         send_page_view: true
       });
 
-      // Track Clean URL Navigation (Tab Switches in Astro Portfolio)
-      let currentPath = window.location.pathname;
-      const observer = new MutationObserver(() => {
-        if (window.location.pathname !== currentPath) {
-          currentPath = window.location.pathname;
-          gtag('event', 'page_view', {
-            page_path: currentPath,
-            page_title: document.title
-          });
-        }
+      // Track Clean URL Navigation via custom tabchange event (zero DOM observer overhead)
+      window.addEventListener('portfolio:tabchange', (event) => {
+        const detail = event.detail || {};
+        gtag('event', 'page_view', {
+          page_path: detail.path || window.location.pathname,
+          page_title: detail.title || document.title
+        });
       });
-
-      observer.observe(document, { subtree: true, childList: true });
 
       window.addEventListener('popstate', () => {
         gtag('event', 'page_view', {

@@ -37,32 +37,40 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
 
       <!-- Right Controls & Navigation -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Navigation Tabs (Clean-URL view switcher) -->
-        <nav class="hidden xl:flex items-center space-x-1 font-mono text-[11px] bg-[var(--bg-main)] p-1 rounded-lg border border-[var(--border-color)] shrink-0">
-          <button 
+        <!-- Navigation Tabs (Clean-URL progressive links) -->
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center space-x-1 font-mono text-[11px] bg-[var(--bg-main)] p-1 rounded-lg border border-[var(--border-color)] shrink-0">
+          <a 
+            href="/"
             data-tab-target="overview-tab"
+            aria-current={activeTab === 'overview-tab' ? 'page' : undefined}
             class={activeTab === 'overview-tab' ? desktopActiveClass : desktopInactiveClass}
           >
             01. Overview
-          </button>
-          <button 
+          </a>
+          <a 
+            href="/flagship/"
             data-tab-target="flagship-tab"
+            aria-current={activeTab === 'flagship-tab' ? 'page' : undefined}
             class={activeTab === 'flagship-tab' ? desktopActiveClass : desktopInactiveClass}
           >
             02. Flagship Projects
-          </button>
-          <button 
+          </a>
+          <a 
+            href="/skills/"
             data-tab-target="skills-tab"
+            aria-current={activeTab === 'skills-tab' ? 'page' : undefined}
             class={activeTab === 'skills-tab' ? desktopActiveClass : desktopInactiveClass}
           >
             03. Skills & Timeline
-          </button>
-          <button 
+          </a>
+          <a 
+            href="/playbook/"
             data-tab-target="playbook-tab"
+            aria-current={activeTab === 'playbook-tab' ? 'page' : undefined}
             class={activeTab === 'playbook-tab' ? desktopActiveClass : desktopInactiveClass}
           >
             04. System Deep Dives
-          </button>
+          </a>
         </nav>
 
         <!-- Theme Toggle Button -->
@@ -114,22 +122,22 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
   </div>
 
   <!-- Mobile & Tablet View Selector Horizontal Scrolling Track -->
-  <div class="xl:hidden border-t border-[var(--border-color)] bg-[var(--bg-main)] px-2 sm:px-4 py-1.5">
+  <nav aria-label="Mobile navigation" class="xl:hidden border-t border-[var(--border-color)] bg-[var(--bg-main)] px-2 sm:px-4 py-1.5">
     <div class="flex items-center gap-1.5 font-mono text-xs overflow-x-auto no-scrollbar py-0.5">
-      <button data-tab-target="overview-tab" class={activeTab === 'overview-tab' ? mobileActiveClass : mobileInactiveClass}>
+      <a href="/" data-tab-target="overview-tab" aria-current={activeTab === 'overview-tab' ? 'page' : undefined} class={activeTab === 'overview-tab' ? mobileActiveClass : mobileInactiveClass}>
         01. Overview
-      </button>
-      <button data-tab-target="flagship-tab" class={activeTab === 'flagship-tab' ? mobileActiveClass : mobileInactiveClass}>
+      </a>
+      <a href="/flagship/" data-tab-target="flagship-tab" aria-current={activeTab === 'flagship-tab' ? 'page' : undefined} class={activeTab === 'flagship-tab' ? mobileActiveClass : mobileInactiveClass}>
         02. Flagship Projects
-      </button>
-      <button data-tab-target="skills-tab" class={activeTab === 'skills-tab' ? mobileActiveClass : mobileInactiveClass}>
+      </a>
+      <a href="/skills/" data-tab-target="skills-tab" aria-current={activeTab === 'skills-tab' ? 'page' : undefined} class={activeTab === 'skills-tab' ? mobileActiveClass : mobileInactiveClass}>
         03. Skills & Timeline
-      </button>
-      <button data-tab-target="playbook-tab" class={activeTab === 'playbook-tab' ? mobileActiveClass : mobileInactiveClass}>
+      </a>
+      <a href="/playbook/" data-tab-target="playbook-tab" aria-current={activeTab === 'playbook-tab' ? 'page' : undefined} class={activeTab === 'playbook-tab' ? mobileActiveClass : mobileInactiveClass}>
         04. System Deep Dives
-      </button>
+      </a>
     </div>
-  </div>
+  </nav>
 </header>
 
 <script>
@@ -165,9 +173,9 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
   });
 
   // Tab & Clean URL Switcher Logic
-  const desktopTabBtns = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
-  const mobileTabBtns = document.querySelectorAll<HTMLButtonElement>('.mobile-tab-btn');
-  const allTabBtns = document.querySelectorAll<HTMLButtonElement>('.tab-btn, .mobile-tab-btn');
+  const desktopTabBtns = document.querySelectorAll<HTMLElement>('.tab-btn');
+  const mobileTabBtns = document.querySelectorAll<HTMLElement>('.mobile-tab-btn');
+  const allTabBtns = document.querySelectorAll<HTMLElement>('.tab-btn, .mobile-tab-btn');
   const tabContents = document.querySelectorAll<HTMLElement>('.tab-content');
 
   const SLUG_TO_TAB: Record<string, string> = {
@@ -188,26 +196,49 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
     'playbook-tab': 'playbook'
   };
 
-  function activateTab(targetId: string, updateUrl: boolean = true, pushState: boolean = true) {
-    if (!targetId) return;
+  const TAB_META: Record<string, { title: string; description: string }> = {
+    'overview-tab': {
+      title: 'Md Moniruzzaman | Senior Mobile Engineer & Systems Architect | Mobile AI Engineer & POS Specialist',
+      description: 'Portfolio & System Architecture Playbook of Md Moniruzzaman. Senior Mobile Engineer, Mobile AI Engineer & Systems Architect specializing in on-device inference (LiteRT, ONNX, CoreML), Point of Sale (POS) hardware fleets (10K+ terminals), and high-concurrency fintech platforms (1M+ consumer installs).'
+    },
+    'flagship-tab': {
+      title: 'Flagship Projects & Production Architectures | Md Moniruzzaman',
+      description: 'Flagship production mobile architectures by Md Moniruzzaman: MYCash DFS (1M+ installs), DGePay (10K+ POS terminals), Sarkari Kroy Dorpon (CPTU e-GP), UNICEF Adolescent Health, Visual Compliance, and praniSheba IoT.'
+    },
+    'skills-tab': {
+      title: 'Skills Matrix, Open Source & Career Timeline | Md Moniruzzaman',
+      description: 'Technical skills matrix, open-source packages, verified certifications (PCI-DSS v4.0.1, Claude AI, CCNA), and 8+ years engineering timeline of Md Moniruzzaman.'
+    },
+    'playbook-tab': {
+      title: 'System Architecture Playbook & Benchmarks | Md Moniruzzaman',
+      description: 'System Architecture Playbook: Architectural Decision Records (ADRs), system latency benchmarks, hardware abstraction layers, and offline-first SQLite WAL patterns.'
+    }
+  };
 
-    // Update Desktop Buttons Styling
+  function activateTab(targetId: string, updateUrl: boolean = true, pushState: boolean = true) {
+    if (!targetId || !document.getElementById(targetId)) return;
+
+    // Update Desktop Buttons Styling & aria-current
     desktopTabBtns.forEach(b => {
       const isTarget = b.getAttribute('data-tab-target') === targetId;
       if (isTarget) {
         b.className = "tab-btn px-2.5 py-1.5 rounded-md font-bold transition-all text-emerald-600 dark:text-emerald-400 bg-[var(--bg-card)] shadow-xs border border-[var(--border-color)] cursor-pointer whitespace-nowrap text-[11px]";
+        b.setAttribute('aria-current', 'page');
       } else {
         b.className = "tab-btn px-2.5 py-1.5 rounded-md font-medium transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer whitespace-nowrap text-[11px]";
+        b.removeAttribute('aria-current');
       }
     });
 
-    // Update Mobile Buttons Styling
+    // Update Mobile Buttons Styling & aria-current
     mobileTabBtns.forEach(b => {
       const isTarget = b.getAttribute('data-tab-target') === targetId;
       if (isTarget) {
         b.className = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-bold transition-all bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-pointer text-xs whitespace-nowrap";
+        b.setAttribute('aria-current', 'page');
       } else {
         b.className = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-medium transition-all text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer text-xs whitespace-nowrap";
+        b.removeAttribute('aria-current');
       }
     });
 
@@ -218,12 +249,20 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
         content.classList.add('animate-fadeIn');
       } else {
         content.classList.add('hidden');
+        content.classList.remove('animate-fadeIn');
       }
     });
 
+    // Sync Document Title, Description & Canonical URL
+    const meta = TAB_META[targetId] || TAB_META['overview-tab'];
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+
+    const slug = TAB_TO_SLUG[targetId] ?? '';
+    const newPath = slug ? `/${slug}/` : '/';
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://moniruz.dev${newPath}`);
+
     if (updateUrl) {
-      const slug = TAB_TO_SLUG[targetId] ?? '';
-      const newPath = slug ? `/${slug}/` : '/';
       const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
       const targetCleanPath = newPath.replace(/\/$/, '') || '/';
       
@@ -233,6 +272,9 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
         } else {
           history.replaceState({ targetId }, '', newPath);
         }
+        window.dispatchEvent(new CustomEvent('portfolio:tabchange', {
+          detail: { path: newPath, title: meta.title }
+        }));
       }
     }
 
@@ -241,9 +283,14 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
 
   allTabBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      e.preventDefault();
+      // Allow Ctrl/Cmd/Shift/middle-click to open in new tab natively
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       const targetId = btn.getAttribute('data-tab-target');
-      if (targetId) activateTab(targetId, true, true);
+      // Only intercept if the tab exists in current page DOM (lets 404 navigate normally)
+      if (targetId && document.getElementById(targetId)) {
+        e.preventDefault();
+        activateTab(targetId, true, true);
+      }
     });
   });
 

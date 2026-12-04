@@ -475,6 +475,15 @@ export const SKILLS_MATRIX: SkillCategory[] = [
       { name: "Code Quality & Security", level: "Senior", detail: "SonarQube, Detekt, Lint rule enforcement, OWASP Mobile Top 10", isCore: false },
       { name: "Containers & Cloud", level: "Proficient", detail: "Docker, Kubernetes basics, AWS (S3, EC2, Lambda), Firebase, GCP", isCore: false }
     ]
+  },
+  {
+    category: "Testing, QA & Production Observability",
+    icon: "check-circle",
+    skills: [
+      { name: "Automated Mobile Testing (TDD)", level: "Senior", detail: "JUnit, Mockito, Espresso, Flutter integration tests, 80%+ critical path coverage", isCore: true },
+      { name: "Crash & Performance Telemetry", level: "Expert", detail: "Firebase Crashlytics, Android Profiler, ANR mitigation, 99.98% crash-free stability", isCore: true },
+      { name: "App Hardening & Release QA", level: "Senior", detail: "ProGuard/R8 obfuscation, staged rollouts, zero-regression release checklists", isCore: false }
+    ]
   }
 ];
 

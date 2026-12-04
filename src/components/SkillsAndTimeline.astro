@@ -43,7 +43,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
                     {skill.isCore && <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2 shrink-0"></span>}
                     <span>{skill.name}</span>
                   </span>
-                  <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold shrink-0">
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
                     {skill.level}
                   </span>
                 </div>
@@ -70,8 +70,8 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
         <div class="terminal-card p-5 space-y-3 border border-[var(--border-color)] flex flex-col justify-between hover:border-cyan-500/40 transition-colors">
           <div>
             <div class="flex items-center justify-between font-mono text-xs mb-2">
-              <span class="text-cyan-400 font-bold">{pkg.platform}</span>
-              <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 font-semibold">{pkg.downloads}</span>
+              <span class="text-cyan-700 dark:text-cyan-400 font-bold">{pkg.platform}</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold">{pkg.downloads}</span>
             </div>
 
             <h4 class="text-lg font-bold text-[var(--text-primary)] font-mono mb-2">{pkg.name}</h4>
@@ -79,12 +79,12 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
           </div>
 
           <div class="pt-3 border-t border-[var(--border-color)] flex justify-between items-center font-mono text-xs">
-            <span class="text-emerald-500 font-bold">{pkg.stars}</span>
+            <span class="text-emerald-700 dark:text-emerald-400 font-bold">{pkg.stars}</span>
             <a 
               href={pkg.link} 
               target="_blank"
               rel="noopener noreferrer"
-              class="text-cyan-400 hover:text-cyan-300 font-bold flex items-center space-x-1"
+              class="text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 font-bold flex items-center space-x-1"
             >
               <span>{pkg.link.includes('github.com') ? 'View Repository' : 'View on Pub.dev'}</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -112,7 +112,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
           <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[var(--border-color)] font-mono gap-2">
             <div>
               <h4 class="text-lg sm:text-xl font-bold text-[var(--text-primary)]">{item.role}</h4>
-              <p class="text-xs text-emerald-400 font-semibold">{item.company} • {item.location}</p>
+              <p class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">{item.company} • {item.location}</p>
             </div>
             <div class="shrink-0">
               <span class="px-2.5 sm:px-3 py-1 rounded bg-[var(--bg-main)] text-[var(--text-primary)] border border-[var(--border-color)] text-xs font-bold inline-block">
@@ -138,7 +138,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
                 </span>
               ))}
             </div>
-            <span class="text-emerald-400 font-bold text-xs">{item.metrics}</span>
+            <span class="text-emerald-700 dark:text-emerald-400 font-bold text-xs">{item.metrics}</span>
           </div>
         </div>
       ))}
@@ -160,9 +160,9 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
         <div class="space-y-2">
           <div class="flex justify-between items-start">
             <span class="font-bold text-[var(--text-primary)] text-sm sm:text-base">B.Sc. in Computer Science & Engineering</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold text-xs">2016 – 2018</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold text-xs">2016 – 2018</span>
           </div>
-          <p class="text-emerald-400 font-semibold text-xs">Daffodil International University (DIU)</p>
+          <p class="text-emerald-700 dark:text-emerald-400 font-semibold text-xs">Daffodil International University (DIU)</p>
           <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">
             Major coursework in Software Engineering, Object-Oriented Programming (Java/OOP), Algorithms, Operating Systems, Database Management Systems, and Distributed Computing.
           </p>
@@ -173,9 +173,9 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
         <div class="space-y-2">
           <div class="flex justify-between items-start">
             <span class="font-bold text-[var(--text-primary)] text-sm sm:text-base">Diploma in Engineering (Computer Technology)</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold text-xs">2011 – 2015</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold text-xs">2011 – 2015</span>
           </div>
-          <p class="text-emerald-400 font-semibold text-xs">Bogura Polytechnic Institute, Bogura</p>
+          <p class="text-emerald-700 dark:text-emerald-400 font-semibold text-xs">Bogura Polytechnic Institute, Bogura</p>
           <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">
             Rigorous 4-year technical foundation in computer engineering technology, microprocessors, electronic circuitry, hardware-software interfacing, and embedded systems.
           </p>
@@ -201,15 +201,15 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
         <div class="terminal-card p-4 space-y-2.5 border border-[var(--border-color)] flex flex-col justify-between hover:border-cyan-500/40 transition-colors">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] mb-1.5">
-              <span class="text-cyan-400 font-bold">{cert.year}</span>
+              <span class="text-cyan-700 dark:text-cyan-400 font-bold">{cert.year}</span>
               {cert.badge && (
-                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 font-semibold text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold text-[10px]">
                   {cert.badge}
                 </span>
               )}
             </div>
             <h4 class="text-sm font-bold text-[var(--text-primary)] font-mono">{cert.title}</h4>
-            <p class="text-xs text-emerald-400 font-mono mt-0.5">{cert.institute}</p>
+            <p class="text-xs text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">{cert.institute}</p>
           </div>
 
           <div class="pt-2 border-t border-[var(--border-color)] space-y-1">
@@ -382,7 +382,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
       </div>
 
       <!-- Direct On-Page Contact Form -->
-      <div id="contact-form-container" class="pt-6 border-t border-slate-200 dark:border-emerald-500/20">
+      <div id="contact-form-container" class="pt-6 border-t border-slate-200 dark:border-emerald-500/20 scroll-mt-24">
         <div class="p-4 sm:p-6 lg:p-8 rounded-xl bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200 dark:border-emerald-500/30 shadow-inner space-y-5 sm:space-y-6">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div class="flex items-center space-x-2.5 font-mono">
@@ -477,7 +477,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
             </div>
 
             <!-- Form Status Message -->
-            <div id="direct-status-msg" class="hidden p-3.5 rounded-lg text-xs font-bold border transition-all"></div>
+            <div id="direct-status-msg" role="status" aria-live="polite" class="hidden p-3.5 rounded-lg text-xs font-bold border transition-all"></div>
 
             <!-- Submit Row -->
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -648,7 +648,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
       console.error('Contact dispatch error:', err);
       // Fallback assistance with prefilled mailto link
       const mailtoUrl = `mailto:contact@moniruz.dev?subject=${encodeURIComponent('[Inquiry] ' + scope)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
-      showStatus('error', `⚠ Network dispatch timeout. Please <a href="${mailtoUrl}" class="underline font-bold text-white">click here to send via your email client directly</a> or message via <a href="https://wa.me/8801721915013" class="underline font-bold text-white" target="_blank">WhatsApp (+8801721915013)</a>.`);
+      showStatus('error', `⚠ Network dispatch timeout. Please <a href="${mailtoUrl}" class="underline font-bold text-red-900 dark:text-white">click here to send via your email client directly</a> or message via <a href="https://wa.me/8801721915013" class="underline font-bold text-red-900 dark:text-white" target="_blank">WhatsApp (+8801721915013)</a>.`);
     } finally {
       directSubmitBtn.removeAttribute('disabled');
       directSubmitBtn.innerHTML = originalBtnContent;
