@@ -14,7 +14,7 @@ import { BENCHMARKS, ARCHITECTURAL_DECISION_RECORDS } from '../data/portfolioDat
       SYSTEM DEEP DIVES & PLAYBOOK
     </h2>
     <p class="text-xs sm:text-sm text-[var(--text-muted)] font-mono mt-1">
-      Distributed network topologies, verifiable native code implementations, empirical benchmarks, and Architectural Decision Records (ADRs).
+      Distributed network topologies, empirical production benchmarks, and Architectural Decision Records (ADRs).
     </p>
   </div>
 
@@ -69,66 +69,7 @@ import { BENCHMARKS, ARCHITECTURAL_DECISION_RECORDS } from '../data/portfolioDat
     </div>
   </div>
 
-  <!-- 2. Verifiable Core Implementations -->
-  <div class="space-y-4">
-    <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
-      <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-      </svg>
-      <span>Verifiable Core Implementations</span>
-    </h3>
-
-    <!-- Code Block Viewport -->
-    <div class="code-viewport rounded-xl border border-[var(--border-color)] overflow-hidden shadow-lg transition-colors">
-      <div class="flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 bg-[var(--bg-card-hover)] border-b border-[var(--border-color)] font-mono text-xs gap-2">
-        <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
-          <span class="font-bold text-emerald-600 dark:text-emerald-400 truncate">BiometricKeystoreVault.swift</span>
-          <span class="text-[var(--text-muted)] hidden sm:inline">| iOS Secure Enclave Implementation</span>
-        </div>
-        <span class="text-[10px] sm:text-xs text-[var(--text-muted)] font-semibold shrink-0">SWIFT / SECURE KEYCHAIN</span>
-      </div>
-
-      <div class="p-3.5 sm:p-4 bg-[var(--bg-card)] text-[11px] sm:text-xs font-mono leading-relaxed overflow-x-auto text-[var(--text-primary)] transition-colors">
-        <pre class="whitespace-pre"><code><span class="text-purple-600 dark:text-purple-400 font-bold">import</span> Foundation
-<span class="text-purple-600 dark:text-purple-400 font-bold">import</span> LocalAuthentication
-<span class="text-purple-600 dark:text-purple-400 font-bold">import</span> Security
-
-<span class="text-blue-600 dark:text-cyan-400 font-bold">public final class</span> <span class="text-emerald-600 dark:text-emerald-400 font-bold">BiometricKeystoreVault</span> &#123;
-    
-    <span class="text-blue-600 dark:text-cyan-400 font-bold">public static let</span> shared = BiometricKeystoreVault()
-    <span class="text-blue-600 dark:text-cyan-400 font-bold">private init</span>() &#123;&#125;
-    
-    <span class="text-blue-600 dark:text-cyan-400 font-bold">public func</span> <span class="text-indigo-600 dark:text-indigo-300 font-bold">generateHardwareAttestedKey</span>(alias: String) <span class="text-purple-600 dark:text-purple-400 font-bold">throws</span> -&gt; SecKey &#123;
-        <span class="text-blue-600 dark:text-cyan-400 font-bold">let</span> access = SecAccessControlCreateWithFlags(
-            kCFAllocatorDefault,
-            kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
-            [.privateKeyUsage, .userPresence],
-            <span class="text-amber-600 dark:text-amber-400">nil</span>
-        )
-        
-        <span class="text-blue-600 dark:text-cyan-400 font-bold">let</span> attributes: [String: Any] = [
-            kSecAttrKeyType <span class="text-purple-600 dark:text-purple-400">as</span> String: kSecAttrKeyTypeECSECPrimeRandom,
-            kSecAttrKeySizeInBits <span class="text-purple-600 dark:text-purple-400">as</span> String: <span class="text-emerald-600 dark:text-emerald-400">256</span>,
-            kSecAttrTokenID <span class="text-purple-600 dark:text-purple-400">as</span> String: kSecAttrTokenIDSecureEnclave,
-            kSecPrivateKeyAttrs <span class="text-purple-600 dark:text-purple-400">as</span> String: [
-                kSecAttrIsPermanent <span class="text-purple-600 dark:text-purple-400">as</span> String: <span class="text-amber-600 dark:text-amber-400">true</span>,
-                kSecAttrApplicationTag <span class="text-purple-600 dark:text-purple-400">as</span> String: alias.data(using: .utf8)!,
-                kSecAttrAccessControl <span class="text-purple-600 dark:text-purple-400">as</span> String: access!
-            ]
-        ]
-        
-        <span class="text-blue-600 dark:text-cyan-400 font-bold">var</span> error: Unmanaged&lt;CFError&gt;?
-        <span class="text-purple-600 dark:text-purple-400 font-bold">guard let</span> privateKey = SecKeyCreateRandomKey(attributes <span class="text-purple-600 dark:text-purple-400">as</span> CFDictionary, &amp;error) <span class="text-purple-600 dark:text-purple-400 font-bold">else</span> &#123;
-            <span class="text-purple-600 dark:text-purple-400 font-bold">throw</span> error!.takeRetainedValue() <span class="text-purple-600 dark:text-purple-400 font-bold">as</span> Error
-        &#125;
-        <span class="text-purple-600 dark:text-purple-400 font-bold">return</span> privateKey
-    &#125;
-&#125;</code></pre>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Empirical Benchmarks (Production Field Data) -->
+  <!-- 2. Empirical Benchmarks (Production Field Data) -->
   <div class="space-y-4">
     <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
       <svg class="w-5 h-5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -151,7 +92,7 @@ import { BENCHMARKS, ARCHITECTURAL_DECISION_RECORDS } from '../data/portfolioDat
     </div>
   </div>
 
-  <!-- 4. Architectural Decision Records (ADRs) -->
+  <!-- 3. Architectural Decision Records (ADRs) -->
   <div class="space-y-4">
     <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
       <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

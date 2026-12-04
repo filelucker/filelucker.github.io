@@ -1,7 +1,6 @@
 ---
 import Header from '../components/Header.astro';
 import HeroOverview from '../components/HeroOverview.astro';
-import FintechViewport from '../components/FintechViewport.astro';
 import FlagshipProjectsOverview from '../components/FlagshipProjectsOverview.astro';
 import CleanArchitectureDiagram from '../components/CleanArchitectureDiagram.astro';
 import FlagshipDeepDives from '../components/FlagshipDeepDives.astro';
@@ -218,7 +217,6 @@ const jsonLd = {
       <!-- Tab 01: Overview & Architecture Viewport -->
       <div id="overview-tab" class={`tab-content space-y-4 ${initialTab === 'overview-tab' ? '' : 'hidden'}`}>
         <HeroOverview />
-        <FintechViewport />
         <FlagshipProjectsOverview />
         <CleanArchitectureDiagram />
       </div>

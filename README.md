@@ -33,17 +33,11 @@ Architected using **Astro v5**, **Tailwind CSS v4**, **TypeScript**, and **Vite 
 
 ## ⚡ Key Highlights & Features
 
-- **Interactive Runtime Diagnostics Viewport**:
-  - Dual-mode **POS Hardware & Mobile AI Simulator**:
-    - **POS Fleet Mode**: Simulates 384-dot ESC/POS bitmap receipt rasterization, raw byte streaming over Bluetooth/Serial HAL, and sub-320ms transaction cut.
-    - **Mobile AI Mode**: Simulates real-time OpenCV camera frame binarization and on-device INT8 LiteRT NPU neural inference (`14ms`) with real-time terminal output logs.
-  - Dynamic balance masking and live execution duration counters.
-
 - **Clean-URL Tabbed Architecture (`/`, `/flagship/`, `/skills/`, `/playbook/`)**:
-  - `01. Overview`: Executive Hero section, impact metrics grid, Fintech & Mobile AI Runtime Viewport, Flagship summary cards, Clean Architecture Enclave breakdown.
+  - `01. Overview`: Executive Hero section, impact metrics grid, Flagship summary cards, Clean Architecture Enclave breakdown.
   - `02. Flagship Projects`: Deep-dive production case studies (MYCash DFS 1M+ installs, DGePay 10K+ POS fleet, Sarkari Kroy Dorpon / CPTU e-GP 100K+ bidders, UNICEF Health 100K+ reach, Descartes Visual Compliance, praniSheba IoT, Probashi Ovijog) and Hardware HAL utilities.
   - `03. Skills & Timeline`: Technical Skills Matrix (Android NDK, Flutter/Dart, React Native, Xamarin/C#, Swift, Rust), Pub.dev & GitHub Open Source packages (`chip_radio_button`, `dgepay`, `sp-plugin-android`, `english-date-to-bangla-date`), work timeline, certifications, and direct consultation form.
-  - `04. System Deep Dives`: Zero-trust offline relay topologies, Swift/iOS Secure Enclave code viewports, empirical production benchmarks, and Architectural Decision Records (ADRs).
+  - `04. System Deep Dives`: Zero-trust offline relay topologies, empirical production benchmarks, and Architectural Decision Records (ADRs).
 
 - **Theme Engine & Sleek Design Tokens**:
   - Cyber-tech Dark Mode ("Terminal Core" dark obsidian with glowing emerald/cyan highlights) and Light Mode ("Senior Systems Architect" cool slate).
@@ -100,12 +94,11 @@ portfolio_website/
     ├── components/
     │   ├── Header.astro          # Sticky top bar, status pills, tab switcher, theme toggle
     │   ├── HeroOverview.astro    # Hero headline, profile photo card, 4-metric grid
-    │   ├── FintechViewport.astro # Mobile terminal mockup & live execution simulator
     │   ├── FlagshipProjectsOverview.astro # Flagship overview grid with deep-link scroll
     │   ├── CleanArchitectureDiagram.astro # Production Clean Architecture & enclave layers
     │   ├── FlagshipDeepDives.astro        # Case studies, architecture highlights & HAL SDKs
     │   ├── SkillsAndTimeline.astro        # Skills matrix, pub.dev packages, timeline & form
-    │   ├── SystemDeepDives.astro          # Topology flows, Swift code viewer, benchmarks & ADRs
+    │   ├── SystemDeepDives.astro          # Topology flows, production benchmarks & ADRs
     │   ├── GoogleAnalytics.astro          # Privacy-preserving GA4 integration
     │   └── Footer.astro                   # Site footer with contact links
     └── pages/
