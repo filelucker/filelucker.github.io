@@ -21,7 +21,7 @@ import { FLAGSHIP_PROJECTS } from '../data/portfolioData';
   <!-- Deep Dive Project Cards List -->
   <div class="space-y-6">
     {FLAGSHIP_PROJECTS.map((project, index) => (
-      <div class="terminal-card p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 relative group border border-[var(--border-color)] hover:border-emerald-500/30 transition-all">
+      <div id={`project-${project.id}`} class="terminal-card p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 relative group border border-[var(--border-color)] hover:border-emerald-500/30 transition-all scroll-mt-24">
         
         <!-- Header Row -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-[var(--border-color)]">
@@ -174,12 +174,12 @@ import { FLAGSHIP_PROJECTS } from '../data/portfolioData';
   </div>
 
 
-  <!-- Commercial Run-times, Hardware HAL & Government Utilities Box -->
+  <!-- Commercial Runtimes, Hardware HAL & Government Utilities Box -->
   <div class="terminal-card p-4 sm:p-6 lg:p-8 space-y-4 border border-[var(--border-color)]">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[var(--border-color)] font-mono gap-2">
       <div class="flex items-center space-x-2">
         <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
-        <h3 class="text-base sm:text-lg md:text-xl font-bold text-[var(--text-primary)]">Commercial Run-times, Hardware HAL & Government Utilities</h3>
+        <h3 class="text-base sm:text-lg md:text-xl font-bold text-[var(--text-primary)]">Commercial Runtimes, Hardware HAL & Government Utilities</h3>
       </div>
       <span class="text-xs text-[var(--text-muted)] shrink-0">SPECIALIZED SDKs</span>
     </div>

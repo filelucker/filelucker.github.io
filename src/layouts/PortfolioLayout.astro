@@ -1,13 +1,12 @@
 ---
 import Header from '../components/Header.astro';
 import HeroOverview from '../components/HeroOverview.astro';
+import FintechViewport from '../components/FintechViewport.astro';
 import FlagshipProjectsOverview from '../components/FlagshipProjectsOverview.astro';
 import CleanArchitectureDiagram from '../components/CleanArchitectureDiagram.astro';
 import FlagshipDeepDives from '../components/FlagshipDeepDives.astro';
 import SkillsAndTimeline from '../components/SkillsAndTimeline.astro';
 import SystemDeepDives from '../components/SystemDeepDives.astro';
-import ResumeModal from '../components/ResumeModal.astro';
-import ContactModal from '../components/ContactModal.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -29,9 +28,9 @@ const titlesByTab: Record<string, string> = {
 };
 
 const descriptionsByTab: Record<string, string> = {
-  'overview-tab': 'Portfolio & System Architecture Playbook of Md Moniruzzaman. Senior Mobile Engineer, Mobile AI Engineer & Systems Architect specializing in on-device inference (LiteRT, ONNX, CoreML), Point of Sale (POS) hardware fleets, and high-concurrency fintech platforms serving 50M+ users.',
-  'flagship-tab': 'Flagship production mobile architectures by Md Moniruzzaman: DGePay (10K+ POS terminals), Sarkari Kroy Dorpon (CPTU e-GP), UNICEF Adolescent Health, and praniSheba IoT.',
-  'skills-tab': 'Technical skills matrix, open-source packages, verified certifications (PCI-DSS, Claude AI, CCNA), and 7+ years engineering timeline of Md Moniruzzaman.',
+  'overview-tab': 'Portfolio & System Architecture Playbook of Md Moniruzzaman. Senior Mobile Engineer, Mobile AI Engineer & Systems Architect specializing in on-device inference (LiteRT, ONNX, CoreML), Point of Sale (POS) hardware fleets (10K+ terminals), and high-concurrency fintech platforms (1M+ consumer installs).',
+  'flagship-tab': 'Flagship production mobile architectures by Md Moniruzzaman: MYCash DFS (1M+ installs), DGePay (10K+ POS terminals), Sarkari Kroy Dorpon (CPTU e-GP), UNICEF Adolescent Health, Visual Compliance, and praniSheba IoT.',
+  'skills-tab': 'Technical skills matrix, open-source packages, verified certifications (PCI-DSS v4.0.1, Claude AI, CCNA), and 8+ years engineering timeline of Md Moniruzzaman.',
   'playbook-tab': 'System Architecture Playbook: Architectural Decision Records (ADRs), system latency benchmarks, hardware abstraction layers, and offline-first SQLite WAL patterns.'
 };
 
@@ -126,14 +125,14 @@ const jsonLd = {
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="theme-color" content="#090d16" />
+    <meta name="theme-color" content="#f8fafc" />
 
     <!-- Crawlers & Robots -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -187,21 +186,20 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Theme Initialization Script to prevent flicker -->
+    <!-- Theme Initialization Script to prevent flicker (defaults to light theme) -->
     <script is:inline>
       const theme = (() => {
         if (typeof localStorage !== 'undefined' && localStorage.getItem('color-theme')) {
           return localStorage.getItem('color-theme');
         }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'dark';
+        return 'light';
       })();
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#090d16');
       } else {
         document.documentElement.classList.remove('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f8fafc');
       }
     </script>
   </head>
@@ -217,6 +215,7 @@ const jsonLd = {
       <!-- Tab 01: Overview & Architecture Viewport -->
       <div id="overview-tab" class={`tab-content space-y-4 ${initialTab === 'overview-tab' ? '' : 'hidden'}`}>
         <HeroOverview />
+        <FintechViewport />
         <FlagshipProjectsOverview />
         <CleanArchitectureDiagram />
       </div>
@@ -237,10 +236,6 @@ const jsonLd = {
       </div>
 
     </main>
-
-    <!-- Modals -->
-    <ResumeModal />
-    <ContactModal />
 
     <!-- Footer Component -->
     <Footer />

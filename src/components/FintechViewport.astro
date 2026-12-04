@@ -1,5 +1,5 @@
 ---
-import { RUNTIME_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioData';
+import { EDGE_AI_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioData';
 ---
 
 <section class="py-8 border-b border-[var(--border-color)]">
@@ -170,7 +170,7 @@ import { RUNTIME_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioDat
         <!-- Real-Time Metrics Bar -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800/80 text-[11px] transition-colors duration-300">
           <div class="p-2 rounded bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xs transition-all duration-300">
-            <span id="lbl-metric-1" class="text-slate-500 dark:text-slate-400 block text-[10px] font-semibold">ON-DEVICE AI (NPU)</span>
+            <span id="lbl-metric-1" class="text-slate-500 dark:text-slate-400 block text-[10px] font-semibold">TEE PAYLOAD SIGN</span>
             <span id="metric-1" class="font-bold text-cyan-700 dark:text-cyan-400">14ms</span>
           </div>
           <div class="p-2 rounded bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xs transition-all duration-300">
@@ -208,7 +208,7 @@ import { RUNTIME_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioDat
 
 </section>
 
-<script is:inline define:vars={{ POS_HAL_CODE_SNIPPET, RUNTIME_CODE_SNIPPET }}>
+<script is:inline define:vars={{ POS_HAL_CODE_SNIPPET, EDGE_AI_CODE_SNIPPET }}>
   let currentMode = 'pos'; // 'pos' or 'ai'
 
   const modePosBtn = document.getElementById('mode-pos-btn');
@@ -268,7 +268,7 @@ import { RUNTIME_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioDat
       telemetrySub4.textContent = 'NFC: 106 kbps';
       telemetrySub4.className = 'text-cyan-700 dark:text-cyan-400 font-bold';
 
-      lblMetric1.textContent = 'ON-DEVICE AI (NPU)';
+      lblMetric1.textContent = 'TEE PAYLOAD SIGN';
       lblMetric2.textContent = 'LOCAL WAL COMMIT';
       lblMetric3.textContent = 'ESC/POS BYTE RASTER';
       lblMetric4.textContent = 'TOTAL EXECUTION (TTC)';
@@ -283,9 +283,9 @@ import { RUNTIME_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioDat
       terminalPeripheralStatus.textContent = 'Model: INT8 Quantized MobileNet-OCR';
       simBtnLabel.textContent = 'SIMULATE ON-DEVICE AI RECEIPT OCR';
       simTargetNetwork.textContent = 'Target: Neural Processing Unit (NPU)';
-      codeFileName.textContent = 'OfflinePaymentEngine.kt';
-      codeFileSub.textContent = '| Core Security Enclave';
-      codeDisplay.textContent = RUNTIME_CODE_SNIPPET;
+      codeFileName.textContent = 'EdgeAiOcrRuntime.kt';
+      codeFileSub.textContent = '| On-Device LiteRT & OpenCV Vision';
+      codeDisplay.textContent = EDGE_AI_CODE_SNIPPET;
       logText.textContent = 'LiteRT runtime loaded into mobile NPU memory. Awaiting camera frame.';
 
       telemetryLabel1.textContent = 'VISION TENSOR: 224x224 INT8';
@@ -357,11 +357,11 @@ import { RUNTIME_CODE_SNIPPET, POS_HAL_CODE_SNIPPET } from '../data/portfolioDat
       setTimeout(() => {
         const randInf = Math.floor(Math.random() * 4) + 12;
         metric1.textContent = `${randInf}ms`;
-        metric4.textContent = `${randInf + 22}ms`;
+        metric4.textContent = `${randInf + 24}ms`;
 
-        simStatus.textContent = 'AI OCR PARSED (100% CONFIDENCE)';
+        simStatus.textContent = 'AI OCR PARSED (99.4% CONFIDENCE)';
         simStatus.className = 'text-emerald-600 dark:text-emerald-400 font-bold tracking-tight';
-        logText.textContent = `[00:00.32] Extracted amount: $42.50, Merchant: DGePay Node, NPU time: ${randInf}ms.`;
+        logText.textContent = `[00:00.32] Extracted amount: $42.50, Merchant: DGePay Node, NPU time: ${randInf}ms (Total: ${randInf + 24}ms).`;
         simProgressBar.style.width = '100%';
         runSimBtn.removeAttribute('disabled');
       }, 700);

@@ -6,13 +6,13 @@ import '../styles/global.css';
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page Not Found | Md Moniruzzaman</title>
     <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#090d16" />
+    <meta name="theme-color" content="#f8fafc" />
 
     <!-- Google Analytics (GA4) -->
     <GoogleAnalytics />
@@ -29,6 +29,21 @@ import '../styles/global.css';
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <script is:inline>
+      // Theme initialization to prevent flicker (defaults to light theme)
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('color-theme')) {
+          return localStorage.getItem('color-theme');
+        }
+        return 'light';
+      })();
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#090d16');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f8fafc');
+      }
+
       // Single-Page Application (SPA) redirect helper for GitHub Pages
       const path = window.location.pathname.replace(/^\/|\/$/g, '');
       const validTabs = ['overview', 'flagship', 'projects', 'skills', 'timeline', 'playbook', 'deep-dives'];

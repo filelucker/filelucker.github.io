@@ -92,12 +92,12 @@ async function createOgImage() {
 
         <!-- Metric 2 -->
         <rect x="195" y="0" width="180" height="66" rx="10" fill="#0f172a" fill-opacity="0.8" stroke="#1e293b" stroke-width="1.5" />
-        <text x="211" y="28" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="800">50M+ USERS</text>
-        <text x="211" y="50" fill="#64748b" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">PRODUCTION SCALE</text>
+        <text x="211" y="28" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="800">1M+ USERS</text>
+        <text x="211" y="50" fill="#64748b" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">FINTECH INSTALLS</text>
 
         <!-- Metric 3 -->
         <rect x="390" y="0" width="180" height="66" rx="10" fill="#0f172a" fill-opacity="0.8" stroke="#1e293b" stroke-width="1.5" />
-        <text x="406" y="28" fill="#a855f7" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="800">7+ YEARS</text>
+        <text x="406" y="28" fill="#a855f7" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="800">8+ YEARS</text>
         <text x="406" y="50" fill="#64748b" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">SYSTEMS DESIGN</text>
       </g>
 

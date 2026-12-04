@@ -142,8 +142,8 @@ async function generate() {
     description: "Senior Mobile Engineer, Mobile AI Engineer & Systems Architect",
     start_url: "/",
     display: "standalone",
-    background_color: "#090d16",
-    theme_color: "#090d16",
+    background_color: "#f8fafc",
+    theme_color: "#f8fafc",
     icons: [
       {
         src: "/icon-192x192.png",

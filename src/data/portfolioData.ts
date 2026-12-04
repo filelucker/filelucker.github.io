@@ -98,18 +98,18 @@ export const HERO_METRICS: MetricItem[] = [
     value: "10K+",
     label: "Active Merchant Terminals",
     sublabel: "DGePay Interoperable POS & QR Fleet",
-    trend: "99.9% Up-time"
+    trend: "99.9% Uptime"
   },
   {
     value: "99.9%+",
-    label: "Success In-Pipeline Uptime",
-    sublabel: "Zero-Downtime Offline Buffer Engine",
+    label: "Offline Pipeline Uptime",
+    sublabel: "Zero-Downtime Store-and-Forward Engine",
     trend: "24/7 Resilience"
   },
   {
     value: "-30%",
     label: "Latency & Memory Footprint",
-    sublabel: "Custom Rust/C++ Native NDK Bridge",
+    sublabel: "Custom C++ Native NDK & JNI Bridge",
     trend: "Sub-50ms Exec"
   }
 ];
@@ -118,8 +118,8 @@ export const INDUSTRY_ROLE_PROFILES: IndustryRoleProfile[] = [
   {
     id: "mobile-ai-engineer",
     role: "Mobile AI Engineer",
-    badge: "Top Recommendation",
-    industryPerception: "A senior software engineer who bridges client applications (Android/iOS/Flutter) with AI capabilities—whether via cloud AI APIs, streaming interfaces, or on-device inference (LiteRT/ONNX/CoreML).",
+    badge: "Edge ML & Streaming AI",
+    industryPerception: "Bridging native and cross-platform mobile applications (Android, iOS, Flutter) with on-device neural inference (LiteRT, ONNX, CoreML) and low-latency cloud AI streaming.",
     summary: "Architecting high-throughput mobile runtimes that seamlessly orchestrate edge machine learning models, streaming cloud LLM/VLM tokens, and hardware-accelerated on-device neural engines (NPU/Metal/NNAPI).",
     highlights: [
       "On-device inference pipeline engineering with LiteRT (TFLite), ONNX Runtime Mobile, and Apple CoreML",
@@ -132,11 +132,11 @@ export const INDUSTRY_ROLE_PROFILES: IndustryRoleProfile[] = [
   {
     id: "ai-mobile-developer",
     role: "AI Mobile Developer",
-    badge: "Direct & Searchable",
-    industryPerception: "Direct and searchable. Clearly tells recruiters you build mobile apps powered by AI features. Slightly more focused on app development than architecture.",
+    badge: "Applied AI UX & Multimodal",
+    industryPerception: "Building responsive, production-hardened mobile experiences powered by multimodal AI—combining real-time camera/voice pipelines with smooth 60–120 FPS generative interfaces.",
     summary: "Delivering user-centric, high-polish mobile applications directly empowered by intelligent AI features—from generative streaming chat interfaces to real-time image recognition.",
     highlights: [
-      "Intuitive streaming generative UI with Markdown rendering, markdown tables, and typewriter animations",
+      "Intuitive streaming generative UI with Markdown rendering, structured tables, and typewriter animations",
       "In-app multimodal processing: real-time camera viewfinder analysis and voice audio streaming",
       "Resilient edge fallbacks: gracefully degrading AI capabilities when devices lose internet connectivity",
       "Non-blocking background coroutines and thread isolates ensuring steady 60-120 FPS UI response"
@@ -147,7 +147,7 @@ export const INDUSTRY_ROLE_PROFILES: IndustryRoleProfile[] = [
     id: "pos-systems-architect",
     role: "Point of Sale (POS) Systems Architect",
     badge: "Enterprise Hardware Specialist",
-    industryPerception: "A specialized systems engineer who architects hardware-integrated Point of Sale (POS) solutions—combining universal hardware abstraction layers (HAL), thermal printing, barcode scanning, EMV/NFC payment processing, and offline-first transactional ledgers.",
+    industryPerception: "Architecting hardware-integrated Point of Sale (POS) solutions—combining universal hardware abstraction layers (HAL), thermal printing, barcode scanning, EMV/NFC payment processing, and offline-first transactional ledgers.",
     summary: "Engineered interoperable merchant Point of Sale (POS) terminal fleets powering 10,000+ active devices across retail, restaurant, and distribution counters with sub-second checkout speeds.",
     highlights: [
       "Universal Hardware Abstraction Layer (HAL) for multi-vendor POS hardware (Sunmi, Pax, Ingenico, Telpo)",
@@ -155,23 +155,49 @@ export const INDUSTRY_ROLE_PROFILES: IndustryRoleProfile[] = [
       "EMVCo QR parsing, dynamic customer-facing mirror displays, and high-speed laser/camera barcode decoding",
       "Guaranteed zero-loss offline store-and-forward transaction queue with SQLite Write-Ahead Logging (WAL)"
     ],
-    techPillars: ["Android POS HAL", "ESC/POS Thermal Engine", "EMVCo QR", "BLE / Serial RS232", "SQLite WAL", "PCI-DSS"]
+    techPillars: ["Android POS HAL", "ESC/POS Thermal Engine", "EMVCo QR", "BLE / Serial RS232", "SQLite WAL", "PCI-DSS v4.0.1"]
   },
   {
     id: "fintech-systems-architect",
     role: "Fintech Systems Architect",
     badge: "DFS & Core Banking Specialist",
-    industryPerception: "A seasoned fintech systems engineer specializing in bank-grade digital financial services (DFS), zero-trust PCI-DSS security enclaves, high-concurrency payment routing, and offline-resilient transactional store-and-forward engines.",
+    industryPerception: "Specializing in bank-grade digital financial services (DFS), zero-trust PCI-DSS v4.0.1 security enclaves, high-concurrency payment routing, and offline-resilient transactional store-and-forward engines.",
     summary: "Architecting high-concurrency mobile banking and payment engines (such as MYCash DFS serving 1M+ active consumers and 650K+ daily transactions) with hardware-backed key derivation and zero financial record loss.",
     highlights: [
       "Hardware-backed Android Keystore & iOS Secure Enclave AES-GCM 256-bit cryptography with HSM derivation",
       "High-throughput ISO 8583 & ISO 20022 financial message parsers delivering sub-80ms transaction turnaround",
       "Tamper-proof local Write-Ahead Logging (WAL) preventing financial ledger corruption during network drops",
-      "Full adherence to PCI-DSS Level 1, OWASP Mobile Security, and central bank financial compliance audits"
+      "Full adherence to PCI-DSS v4.0.1, OWASP Mobile Security, and central bank financial compliance audits"
     ],
-    techPillars: ["PCI-DSS Enclave", "Hardware Keystore / TEE", "ISO 8583 / ISO 20022", "Biometric Vault", "SQLite WAL", "Coroutines"]
+    techPillars: ["PCI-DSS v4.0.1", "Hardware Keystore / TEE", "ISO 8583 / ISO 20022", "Biometric Vault", "SQLite WAL", "Coroutines"]
   }
 ];
+
+export const EDGE_AI_CODE_SNIPPET = `// EdgeAiOcrRuntime.kt - On-Device LiteRT INT8 NPU & OpenCV Vision Pipeline
+package com.moniruz.mobileai.runtime
+
+import org.tensorflow.lite.Interpreter
+import org.tensorflow.lite.gpu.CompatibilityList
+import org.opencv.core.Mat
+
+class EdgeAiOcrRuntime(
+    private val tfliteInterpreter: Interpreter,
+    private val preprocessor: OpenCvReceiptPreprocessor
+) {
+    suspend fun extractReceiptFields(frame: Mat): OcrParseResult {
+        // 1. Perspective warp + adaptive binarization on native C++ thread
+        val tensorInput = preprocessor.binarizeAndResize(frame, width = 224, height = 224)
+
+        // 2. Execute quantized INT8 inference via Hexagon NPU / NNAPI delegate
+        val logits = ByteArray(OUTPUT_TENSOR_SIZE)
+        tfliteInterpreter.run(tensorInput, logits)
+
+        return ReceiptTokenDecoder.decodeStructured(
+            logits = logits,
+            minConfidence = 0.95f
+        )
+    }
+}`;
 
 export const RUNTIME_CODE_SNIPPET = `// OfflinePaymentEngine.kt - Core PCI-DSS Encrypted Store & Forward Engine
 package com.mycash.fintech.engine.security
@@ -245,7 +271,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     tags: ["Kotlin", "Android NDK", "PCI-DSS", "Biometric Vault", "SQLite WAL", "Coroutines"],
     architectureHighlights: [
       "Hardware-backed Android Keystore / iOS Secure Enclave AES-GCM 256-bit encryption",
-      "Custom off-line transaction queue with multi-tier retries & idempotency check",
+      "Custom offline transaction queue with multi-tier retries & idempotency check",
       "High-speed ISO 8583 message parser optimized for mobile runtime",
       "Dynamic background sync fallback to SMS payload relay when data network drops"
     ],
@@ -260,25 +286,25 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     category: "Merchant & Point of Sale (POS) Systems",
     badgeText: "10K+ POS Terminals",
     description: "Next-gen interoperable merchant ecosystem powering 10K+ point-of-sale terminals with ultra-fast QR scanning, sub-second transaction routing, and settlement ledger.",
-    fullDescription: "Built unified merchant ecosystem comprising DGePay (Consumer) and Bebsayi (Merchant) apps. Integrates multi-bank QR standards (EMVCo QR), Bluetooth POS printer hardware abstraction, universal POS terminal fleet management (Sunmi, Pax, Ingenico 45+ models), ESC/POS thermal printing, and merchant real-time settlement dashboard.",
+    fullDescription: "Built unified merchant ecosystem comprising DGePay Bekti (Consumer) and DGePay Saudagor / Bebshayi (Merchant) apps. Integrates multi-bank QR standards (EMVCo QR), Bluetooth POS printer hardware abstraction, universal POS terminal fleet management (Sunmi, Pax, Ingenico 45+ models), ESC/POS thermal printing, and merchant real-time settlement dashboard.",
     impactMetrics: [
       { label: "Active POS Terminals", value: "10,000+" },
-      { label: "QR Decode Time", value: "60ms" },
+      { label: "End-to-End QR Scan", value: "<60ms" },
       { label: "Settlement Speed", value: "<1.2s" },
       { label: "Hardware Support", value: "45+ POS Models" }
     ],
-    tags: ["Flutter", "Dart", "C++ Native", "Point of Sale (POS)", "ESC/POS Printing", "EMVCo QR", "BLE Protocol", "REST/gRPC"],
+    tags: ["Flutter", "Dart", "React Native", "C++ Native", "Point of Sale (POS)", "ESC/POS Printing", "EMVCo QR", "BLE Protocol"],
     architectureHighlights: [
       "Hardware abstraction layer (HAL) for universal thermal printers and barcode scanners across 45+ POS hardware models",
-      "Native C++ QR decoding engine delivering sub-60ms recognition speeds",
+      "Native C++ QR decoding engine delivering <60ms end-to-end camera scan recognition (1.4ms raw kernel parse)",
       "Local audit ledger with cryptographic signature chaining and SQLite Write-Ahead Logging (WAL) for zero-loss offline sales",
       "Dual-display customer mirror support and direct ESC/POS byte streaming via Bluetooth LE & USB OTG"
     ],
     appLinks: [
-      { type: 'playstore', url: 'https://play.google.com/store/apps/details?id=com.dgepaycustomer', label: 'DGePay (Play Store)' },
-      { type: 'appstore', url: 'https://apps.apple.com/us/app/dgepay-bekti/id6456410767', label: 'DGePay (App Store)' },
-      { type: 'playstore', url: 'https://play.google.com/store/apps/details?id=com.dgepaymerchant', label: 'Bebsayi (Play Store)' },
-      { type: 'appstore', url: 'https://apps.apple.com/us/app/dgepay-saudagor/id6456410810', label: 'Bebsayi (App Store)' }
+      { type: 'playstore', url: 'https://play.google.com/store/apps/details?id=com.dgepaycustomer', label: 'DGePay Bekti (Play Store)' },
+      { type: 'appstore', url: 'https://apps.apple.com/us/app/dgepay-bekti/id6456410767', label: 'DGePay Bekti (App Store)' },
+      { type: 'playstore', url: 'https://play.google.com/store/apps/details?id=com.dgepaymerchant', label: 'Saudagor / Bebshayi (Play Store)' },
+      { type: 'appstore', url: 'https://apps.apple.com/us/app/dgepay-saudagor/id6456410810', label: 'Saudagor / Bebshayi (App Store)' }
     ]
   },
   {
@@ -312,12 +338,12 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     description: "Field tech data collection suite deployed in rural Bangladesh for maternal & adolescent health tracking with guaranteed zero-loss offline sync.",
     fullDescription: "Developed specialized low-power field survey tools used by thousands of healthcare workers in remote regions without internet connectivity. Features compressed data stores and multi-device local p2p syncing.",
     impactMetrics: [
-      { label: "Field Workers", value: "25,000+" },
+      { label: "Nationwide Reach", value: "100,000+ Users" },
       { label: "Health Records", value: "2.5M+" },
       { label: "Memory Footprint", value: "<15MB" },
       { label: "Data Integrity", value: "100% Zero-Loss" }
     ],
-    tags: ["Android", "Room DB", "WorkManager", "Offline-First", "Protobuf", "GZIP"],
+    tags: ["Flutter", "Android", "Room DB", "SQLite", "WorkManager", "Offline-First", "Protobuf"],
     architectureHighlights: [
       "Protocol Buffers binary payload compression reducing field transmission times",
       "Background sync engine capable of queuing 50,000 records without dropping frames",
@@ -341,7 +367,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Regulatory Target", value: "Aviation Standard" },
       { label: "Audit Stability", value: "100%" }
     ],
-    tags: ["Cross-Platform", "iOS", "Android", "Aviation Security", "Zero-Trust", "Enterprise Auth"],
+    tags: ["Xamarin / C#", "Cross-Platform", "iOS", "Android", "Aviation Security", "Zero-Trust"],
     architectureHighlights: [
       "Hardware-protected secure storage isolating sensitive flight and crew compliance data",
       "Dynamic policy engine verifying restricted personnel credentials against international airline watchlists",
@@ -370,8 +396,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       "Camera vision model analyzing cattle contours and perspective geometry for weight estimation",
       "Handheld Bluetooth RFID reader drivers recording cattle lineage and insurance tags",
       "Merchant loan monitoring and livestock micro-finance portfolio tracking engine"
-    ],
-    appLinks: []
+    ]
   },
   {
     id: "probashi-ovijog",
@@ -379,7 +404,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     category: "Migrant Rights & Grievance (ILO)",
     badgeText: "ILO & BMET",
     description: "Interactive complaint registration, inquiry, and case resolution tracking platform for Bangladeshi migrant workers initiated with ILO.",
-    fullDescription: "Complaint mechanisms for migrant workers provide an effective and interactive complaint mechanism. This application is an initiative that grows with an aim to help migrant workers of Bangladesh. They can easily raise their complaints, ask queries, and track their case status in real time through an intuitive mobile complaint system.",
+    fullDescription: "Developed in partnership with ILO and BMET to empower Bangladeshi migrant workers with a transparent, accessible digital grievance platform. Workers can submit confidential complaints, request legal or welfare assistance, and track real-time case resolution status from anywhere.",
     impactMetrics: [
       { label: "Target Beneficiaries", value: "Migrant Workers" },
       { label: "Initiative Partner", value: "ILO & BMET" },
@@ -398,19 +423,17 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
   }
 ];
 
-export const ADDITIONAL_PRODUCTION_APPS: ProductionAppItem[] = [];
-
 export const SKILLS_MATRIX: SkillCategory[] = [
   {
     category: "Mobile Platforms & Languages",
     icon: "smartphone",
     skills: [
-      { name: "Kotlin & Android SDK", level: "Expert (11+ yrs)", detail: "NDK, Coroutines, Flow, Jetpack Compose, Memory Leaks, IPC", isCore: true },
-      { name: "Flutter & Dart", level: "Senior Architect", detail: "Custom RenderObjects, Isolate pools, FFI, Platform Channels", isCore: true },
+      { name: "Kotlin & Android SDK", level: "Expert (8+ yrs)", detail: "NDK, Coroutines, Flow, Jetpack Compose, Memory Leaks, IPC", isCore: true },
+      { name: "Flutter & Dart", level: "Senior Architect", detail: "Custom RenderObjects, Isolate pools, BLoC, FFI, Platform Channels", isCore: true },
+      { name: "React Native & Xamarin (C#)", level: "Senior", detail: "Cross-platform fintech & enterprise aviation security suites", isCore: false },
       { name: "Java Enterprise", level: "Expert", detail: "JVM Tuning, Concurrency, Legacy Android Migration", isCore: false },
-      { name: "Swift & iOS Runtime", level: "Proficient", detail: "SwiftUI, Objective-C FFI, iOS Keystore, BackgroundTasks", isCore: false },
-      { name: "C / C++ Native (NDK)", level: "Senior", detail: "JNI Bridges, Cryptographic Primitives, Image Processing", isCore: true },
-      { name: "Rust (FFI)", level: "Advanced", detail: "Memory-safe native cores for cross-platform crypto & math", isCore: false }
+      { name: "Swift & iOS Runtime", level: "Proficient", detail: "SwiftUI, Objective-C FFI, iOS Secure Enclave, BackgroundTasks", isCore: false },
+      { name: "C / C++ Native (NDK) & Rust", level: "Senior", detail: "JNI/FFI Bridges, Cryptographic Primitives, Image Processing", isCore: true }
     ]
   },
   {
@@ -420,7 +443,7 @@ export const SKILLS_MATRIX: SkillCategory[] = [
       { name: "LiteRT (TFLite) & ONNX Mobile", level: "Expert", detail: "INT8/FP16 quantized model inference, NPU & GPU hardware acceleration", isCore: true },
       { name: "Cloud AI Streaming & APIs", level: "Specialist", detail: "Server-Sent Events (SSE), WebSockets, gRPC token streaming, structured JSON generation", isCore: true },
       { name: "Apple CoreML & Metal", level: "Proficient", detail: "Neural Engine optimization, Vision framework, background audio transcription", isCore: false },
-      { name: "Edge Vision & Document OCR", level: "Senior", detail: "OpenCV C++ preprocessing, adaptive binarization, perspective correction, receipt parsing", isCore: true },
+      { name: "Edge Vision, ML Kit & Document OCR", level: "Senior", detail: "OpenCV C++ preprocessing, adaptive thresholding/binarization, perspective transform, receipt parsing", isCore: true },
       { name: "Client-Side AI Agent Orchestration", level: "Senior", detail: "Mobile tool use, function calling, offline semantic vector embeddings (sqlite-vec)", isCore: false }
     ]
   },
@@ -438,27 +461,19 @@ export const SKILLS_MATRIX: SkillCategory[] = [
     category: "Core Engineering & Security",
     icon: "shield-check",
     skills: [
-      { name: "PCI-DSS Payment Security", level: "Expert", detail: "Hardware Keystore, AES-GCM, RSA/ECDSA, HSM integration", isCore: true },
+      { name: "PCI-DSS v4.0.1 Payment Security", level: "Expert", detail: "Hardware Keystore, AES-GCM, RSA/ECDSA, HSM integration", isCore: true },
       { name: "Offline-First & WAL Sync", level: "Specialist", detail: "SQLite WAL, Room, Realm, Conflict-free Replicated Data Types (CRDTs)", isCore: true },
       { name: "Clean & MVI Architecture", level: "Architect", detail: "Modular Monoliths, Multi-module Gradle, Hexagonal Architecture", isCore: true },
-      { name: "Biometric & Hardware HAL", level: "Specialist", detail: "Fingerprint/Face Biometric Prompt, POS Serial/BLE Printers", isCore: false }
+      { name: "Biometric Authentication Enclaves", level: "Specialist", detail: "Fingerprint/Face Biometric Prompt API, optical scanner HAL, TEE key attestation", isCore: false }
     ]
   },
   {
     category: "DevOps, CI/CD & Infra",
     icon: "server",
     skills: [
-      { name: "Automated Build Pipelines", level: "Senior", detail: "Fastlane, GitHub Actions, GitLab CI, App Center", isCore: true },
+      { name: "Automated Build Pipelines", level: "Senior", detail: "Fastlane, GitHub Actions, GitLab CI, Bitrise, Jenkins", isCore: true },
       { name: "Code Quality & Security", level: "Senior", detail: "SonarQube, Detekt, Lint rule enforcement, OWASP Mobile Top 10", isCore: false },
-      { name: "Containers & Cloud", level: "Proficient", detail: "Docker, Kubernetes basics, Firebase, GCP App Engine", isCore: false }
-    ]
-  },
-  {
-    category: "In-Device AI & Vision",
-    icon: "cpu",
-    skills: [
-      { name: "On-Device ML & OCR", level: "Advanced", detail: "TensorFlow Lite, ML Kit, OpenCV for instant document scanning", isCore: false },
-      { name: "Computer Vision Preprocessing", level: "Advanced", detail: "Adaptive thresholding, perspective transform, dynamic image binarization", isCore: false }
+      { name: "Containers & Cloud", level: "Proficient", detail: "Docker, Kubernetes basics, AWS (S3, EC2, Lambda), Firebase, GCP", isCore: false }
     ]
   }
 ];
@@ -578,11 +593,11 @@ export const WORK_TIMELINE: TimelineItem[] = [
 ];
 
 export const BENCHMARKS: SystemBenchmark[] = [
-  { title: "EMVCo QR Decode Speed", value: "1.4ms", comparison: "10x faster than default ZXing", detail: "Hand-optimized C++ SIMD vector instructions for camera pixel buffers." },
+  { title: "EMVCo QR Kernel Parse", value: "1.4ms", comparison: "10x faster than default ZXing", detail: "Hand-optimized C++ SIMD buffer decode (<60ms end-to-end camera scan)." },
   { title: "Hardware Keystore Sign", value: "21ms", comparison: "-65% latency vs cloud auth", detail: "Hardware-attested ECDSA secp256r1 signature generation on-chip." },
-  { title: "Cold App Launch Time", value: "22ms", comparison: "99th percentile speed", detail: "Lazy module loading + Baseline Profiles + App Startup library." },
+  { title: "Cold App Launch Time", value: "<380ms", comparison: "99th percentile cold start", detail: "Lazy module loading + Baseline Profiles + App Startup library." },
   { title: "Idle Memory Footprint", value: "18MB", comparison: "-50% vs typical Flutter apps", detail: "Custom native memory allocators and image cache boundary management." },
-  { title: "Offline Sync Reliability", value: "99.8%", comparison: "Zero lost financial records", detail: "Write-Ahead Log (WAL) transaction log with CRC checksum verification." },
+  { title: "Offline WAL Durability", value: "100%", comparison: "Zero lost financial records", detail: "Write-Ahead Log (WAL) transaction journal with CRC checksum verification." },
   { title: "On-Device AI Inference", value: "14ms", comparison: "Sub-20ms edge latency", detail: "INT8 quantized LiteRT model running on mobile NPU / Qualcomm Hexagon delegate." },
   { title: "POS Print & Cut Latency", value: "320ms", comparison: "3x faster than vendor SDK", detail: "Direct ESC/POS byte streaming via Bluetooth LE/USB OTG with hardware flow control." }
 ];
@@ -616,7 +631,7 @@ export const ARCHITECTURAL_DECISION_RECORDS: ADR[] = [
     title: "Native C++ NDK Engine for High-Throughput Cryptographic Payloads",
     status: "ACCEPTED",
     context: "Processing thousands of batch barcode scans and payload decryption loops on mid-tier mobile hardware caused UI micro-stutters in pure Java/Dart.",
-    decision: "Offloaded cryptographical key derivation (PBKDF2) and image binarization to compiled C++ shared libraries via JNI / Dart FFI.",
+    decision: "Offloaded cryptographic key derivation (PBKDF2) and image binarization to compiled C++ shared libraries via JNI / Dart FFI.",
     consequences: [
       "Frame rate maintained at steady 60 FPS during heavy processing",
       "Reduced CPU thermal throttling during continuous barcode scanning"
@@ -646,13 +661,13 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     title: "Project Management Fundamentals",
-    institute: "VUMI Bangladesh Ltd. Dhaka",
+    institute: "VUMI Bangladesh Ltd., Dhaka",
     year: "2023",
     topicsCovered: "Process Groups, Cost Management, Risk Management, Task Management, Project Constraints, Project Communication Management, Change Management",
     badge: "Leadership"
   },
   {
-    title: "CCNA Routing And Switching",
+    title: "CCNA Routing & Switching",
     institute: "New Horizon Computer Learning Center Of Bangladesh, Dhaka",
     year: "2014",
     topicsCovered: "Network Fundamentals, Network Services, LAN Switching, Access Control, Router Configuration, WAN Technologies, Network Device Security",
@@ -674,14 +689,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     title: "C Programming Language",
-    institute: "National Academy For Computer Training And Research (NACTAR), Bogra",
+    institute: "National Academy For Computer Training And Research (NACTAR), Bogura",
     year: "2020",
     topicsCovered: "Functions, Variables, Statements & Expressions, Structures, Recursion",
     badge: "Core Systems"
   },
   {
     title: "Computer ICT",
-    institute: "Sunshine Institute Of IT, Bogra",
+    institute: "Sunshine Institute Of IT, Bogura",
     year: "2013",
     topicsCovered: "Operating Systems, Basic Computer Troubleshooting, Email and Internet, Office Application Handling, IT Project Management, Information Systems",
     badge: "Foundational"
@@ -697,7 +712,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: "Affiliate Marketing",
     institute: "BITM, SEIP Project BASIS, Dhaka",
     year: "2016",
-    topicsCovered: "SEO, Email Marketing, Market Place Analysis, Digital Marketing Techniques",
+    topicsCovered: "SEO, Email Marketing, Marketplace Analysis, Digital Marketing Techniques",
     badge: "Growth & SEO"
   }
 ];
@@ -708,11 +723,7 @@ export const ADDITIONAL_TRAININGS: string[] = [
   "Amazon Simple Storage Service (Amazon S3) Storage Classes",
   "AWS EC2 and Lambda: Beginner's guide to cloud architect",
   "Introduction to Kali Linux Basics",
-  "Introduction to PHP",
-  "C Programming Language",
-  "CCNA Routing & Switching",
-  "Digital Marketing",
-  "Affiliate Marketing"
+  "Introduction to PHP"
 ];
 
 export interface RecognitionItem {

@@ -1,5 +1,5 @@
 ---
-import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADDITIONAL_TRAININGS, RECOGNITIONS, VOLUNTEER_WORK } from '../data/portfolioData';
+import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADDITIONAL_TRAININGS, RECOGNITIONS, VOLUNTEER_WORK, CONTACT_INFO } from '../data/portfolioData';
 ---
 
 <div class="space-y-6">
@@ -14,7 +14,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
       SKILLS MATRIX, OPEN SOURCE & LEADERSHIP
     </h2>
     <p class="text-xs sm:text-sm text-[var(--text-muted)] font-mono mt-1">
-      Comprehensive breakdown of mobile engineering competencies, open-source packages, professional career timeline, and contact CTA.
+      Comprehensive breakdown of mobile engineering competencies, open-source packages, professional career timeline, and direct consultation inquiries.
     </p>
   </div>
 
@@ -159,7 +159,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
       <div class="terminal-card p-6 space-y-3 border border-[var(--border-color)] flex flex-col justify-between">
         <div class="space-y-2">
           <div class="flex justify-between items-start">
-            <span class="font-bold text-[var(--text-primary)] text-sm sm:text-base">B.Sc. in Computer Science Engineering</span>
+            <span class="font-bold text-[var(--text-primary)] text-sm sm:text-base">B.Sc. in Computer Science & Engineering</span>
             <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold text-xs">2016 – 2018</span>
           </div>
           <p class="text-emerald-400 font-semibold text-xs">Daffodil International University (DIU)</p>
@@ -336,22 +336,22 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
           Initiate Strategic Collaboration
         </h3>
         <p class="text-xs sm:text-sm text-[var(--text-secondary)] font-mono leading-relaxed">
-          Interested in contracting Md Moniruzzaman for mobile system audits, zero-trust fintech architecture, PCI-DSS compliance, or high-concurrency offline sync engines?
+          Interested in contracting Md Moniruzzaman for mobile system audits, zero-trust fintech architecture, PCI-DSS v4.0.1 compliance, or high-concurrency offline sync engines?
         </p>
       </div>
 
       <!-- Contact Details & Quick Links -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
         <a 
-          href="mailto:contact@moniruz.dev"
+          href={`mailto:${CONTACT_INFO.email}`}
           class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/80 hover:bg-emerald-50/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold flex flex-col justify-between text-left transition-all shadow-xs hover:shadow-md hover:border-emerald-500/40"
         >
           <span class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">DIRECT EMAIL</span>
-          <span class="text-sm truncate text-slate-900 dark:text-white mt-1">contact@moniruz.dev</span>
+          <span class="text-sm truncate text-slate-900 dark:text-white mt-1">{CONTACT_INFO.email}</span>
         </a>
 
         <a 
-          href="https://www.linkedin.com/in/mon000" 
+          href={CONTACT_INFO.linkedin} 
           target="_blank"
           rel="noopener noreferrer"
           class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/80 hover:bg-cyan-50/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-bold flex flex-col justify-between transition-all shadow-xs hover:shadow-md hover:border-cyan-500/40"
@@ -361,17 +361,17 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
         </a>
 
         <a 
-          href="https://wa.me/8801721915013" 
+          href={CONTACT_INFO.whatsapp} 
           target="_blank"
           rel="noopener noreferrer"
           class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/80 hover:bg-emerald-50/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold flex flex-col justify-between transition-all shadow-xs hover:shadow-md hover:border-emerald-500/40"
         >
           <span class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">PHONE / WHATSAPP</span>
-          <span class="text-sm truncate text-slate-900 dark:text-white mt-1">+8801721915013</span>
+          <span class="text-sm truncate text-slate-900 dark:text-white mt-1">{CONTACT_INFO.displayPhone}</span>
         </a>
 
         <a 
-          href="https://github.com/filelucker" 
+          href={CONTACT_INFO.github} 
           target="_blank"
           rel="noopener noreferrer"
           class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/80 hover:bg-indigo-50/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-bold flex flex-col justify-between transition-all shadow-xs hover:shadow-md hover:border-indigo-500/40"
@@ -493,7 +493,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
               </button>
 
               <span class="text-[11px] text-slate-600 dark:text-slate-400 text-center sm:text-right font-mono">
-                Or direct: <a href="mailto:contact@moniruz.dev" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">contact@moniruz.dev</a> • <a href="https://wa.me/8801721915013" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">+8801721915013</a>
+                Or direct: <a href={`mailto:${CONTACT_INFO.email}`} class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">{CONTACT_INFO.email}</a> • <a href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">{CONTACT_INFO.displayPhone}</a>
               </span>
             </div>
           </form>

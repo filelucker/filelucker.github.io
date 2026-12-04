@@ -3,7 +3,7 @@
 
 - Name: Md Moniruzzaman
 - Role: Senior Mobile Engineer, Mobile AI Engineer & Systems Architect
-- Experience: 7+ Years Production Systems Design
+- Experience: 8+ Years Production Systems Design
 - Location: Dhaka, Bangladesh
 - Email: contact@moniruz.dev
 - GitHub: https://github.com/filelucker
@@ -11,7 +11,7 @@
 - Portfolio: https://moniruz.dev/
 
 ## Professional Summary
-Seasoned Senior Mobile Application Engineer and Systems Architect with 7+ years of experience in system design and architecture, specializing in scalable mobile systems, on-device AI inference (LiteRT, ONNX, CoreML), biometric hardware integrations, Point of Sale (POS) terminal fleets (10,000+ devices), and high-concurrency fintech platforms serving 50M+ users.
+Seasoned Senior Mobile Application Engineer and Systems Architect with 8+ years of experience in system design and architecture, specializing in scalable mobile systems, on-device AI inference (LiteRT, ONNX, CoreML), biometric hardware integrations, Point of Sale (POS) terminal fleets (10,000+ devices), and high-concurrency fintech platforms (1M+ consumer installs).
 
 ## Core Architectural Pillars
 1. On-Device AI Inference: INT8 quantized LiteRT & ONNX runtime integration for sub-20ms edge classification and OCR.
@@ -20,10 +20,13 @@ Seasoned Senior Mobile Application Engineer and Systems Architect with 7+ years 
 4. Security & Compliance: PCI-DSS v4.0.1 compliance, AES-256 encrypted local vaults, biometric authentication, and hardware-backed keystore attestation.
 
 ## Flagship Production Systems
-- DGePay & Bebsayi (FinTech & POS): Powering 10K+ point-of-sale terminals with sub-60ms QR recognition, real-time merchant settlement, and universal peripheral drivers.
+- MYCash Mobile Banking (DFS & FinTech): Core digital financial service serving 1M+ active consumer installs with hardware-backed AES-GCM security and resilient offline queues.
+- DGePay Bekti & Saudagor / Bebshayi (FinTech & POS): Powering 10K+ point-of-sale terminals with <60ms end-to-end QR scanning (1.4ms raw kernel parse), real-time merchant settlement, and universal peripheral drivers.
 - Sarkari Kroy Dorpon (CPTU e-GP): Central procurement client for the Government of Bangladesh supporting 100K+ contractors and encrypted tender submissions.
-- UNICEF Adolescent Health: Nationwide healthcare application with robust offline-first synchronization across remote Bangladesh regions.
+- UNICEF Adolescent Health: Nationwide healthcare application reaching 100K+ users with robust offline-first synchronization across remote Bangladesh regions.
+- Descartes Visual Compliance (Aviation Security): Cross-platform enterprise compliance suite (Xamarin/C#, iOS & Android) for airline regulatory clearance.
 - praniSheba (IoT & AgriTech): Cattle biometric, RFID, and computer-vision weight estimation platform for rural farmers.
+- Probashi Ovijog (ILO & BMET): Migrant worker grievance registration and real-time case resolution platform.
 
 ## Honors & Certifications
 - Awarded for Mobile App Development by Bogura DC Office (Govt. of Bangladesh), 2015.

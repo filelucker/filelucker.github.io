@@ -19,7 +19,7 @@ import { FLAGSHIP_PROJECTS } from '../data/portfolioData';
     </p>
   </div>
 
-  <!-- 4 Card Grid -->
+  <!-- Flagship Projects Grid -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
     {FLAGSHIP_PROJECTS.map((project) => (
       <div class="terminal-card p-4 sm:p-6 flex flex-col justify-between group relative overflow-hidden">
@@ -131,13 +131,20 @@ import { FLAGSHIP_PROJECTS } from '../data/portfolioData';
 </section>
 
 <script>
-  // Link project cards to Flagship Deep Dive tab
+  // Link project cards to specific project section in Flagship Deep Dive tab
   const projectBtns = document.querySelectorAll('[data-open-project]');
   projectBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      const projectId = btn.getAttribute('data-open-project');
       const flagshipTabBtn = document.querySelector('[data-tab-target="flagship-tab"]');
       if (flagshipTabBtn instanceof HTMLElement) {
         flagshipTabBtn.click();
+        if (projectId) {
+          requestAnimationFrame(() => {
+            const targetCard = document.getElementById(`project-${projectId}`);
+            targetCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
       }
     });
   });

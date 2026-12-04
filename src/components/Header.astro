@@ -135,39 +135,34 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
 </header>
 
 <script>
-  // Theme Toggle Logic
+  // Theme Toggle Logic (defaults to light theme unless user explicitly chose dark)
   const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
   const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
   const themeToggleBtn = document.getElementById('theme-toggle');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-  if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  if (localStorage.getItem('color-theme') === 'dark') {
     document.documentElement.classList.add('dark');
     themeToggleLightIcon?.classList.remove('hidden');
+    themeColorMeta?.setAttribute('content', '#090d16');
   } else {
     document.documentElement.classList.remove('dark');
     themeToggleDarkIcon?.classList.remove('hidden');
+    themeColorMeta?.setAttribute('content', '#f8fafc');
   }
 
   themeToggleBtn?.addEventListener('click', () => {
     themeToggleDarkIcon?.classList.toggle('hidden');
     themeToggleLightIcon?.classList.toggle('hidden');
 
-    if (localStorage.getItem('color-theme')) {
-      if (localStorage.getItem('color-theme') === 'light') {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('color-theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('color-theme', 'light');
-      }
+    if (document.documentElement.classList.contains('dark')) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('color-theme', 'light');
+      themeColorMeta?.setAttribute('content', '#f8fafc');
     } else {
-      if (document.documentElement.classList.contains('dark')) {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('color-theme', 'light');
-      } else {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('color-theme', 'dark');
-      }
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('color-theme', 'dark');
+      themeColorMeta?.setAttribute('content', '#090d16');
     }
   });
 
