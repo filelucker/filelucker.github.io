@@ -5,8 +5,8 @@ interface Props {
 
 const { activeTab = 'overview-tab' } = Astro.props;
 
-const desktopActiveClass = "tab-btn px-2.5 2xl:px-3 py-1.5 rounded-md font-bold transition-all text-emerald-600 dark:text-emerald-400 bg-[var(--bg-card)] shadow-xs border border-[var(--border-color)] cursor-pointer whitespace-nowrap text-xs";
-const desktopInactiveClass = "tab-btn px-2.5 2xl:px-3 py-1.5 rounded-md font-medium transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer whitespace-nowrap text-xs";
+const desktopActiveClass = "tab-btn px-2.5 py-1.5 rounded-md font-bold transition-all text-emerald-600 dark:text-emerald-400 bg-[var(--bg-card)] shadow-xs border border-[var(--border-color)] cursor-pointer whitespace-nowrap text-[11px]";
+const desktopInactiveClass = "tab-btn px-2.5 py-1.5 rounded-md font-medium transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer whitespace-nowrap text-[11px]";
 
 const mobileActiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-bold transition-all bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-pointer text-xs whitespace-nowrap";
 const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-medium transition-all text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer text-xs whitespace-nowrap";
@@ -14,31 +14,31 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
 
 <header class="sticky top-0 z-50 glass-panel border-b border-[var(--border-color)] transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
+    <div class="flex items-center justify-between h-16 gap-3">
       
       <!-- Brand & Title -->
-      <div class="flex items-center min-w-0 mr-2 sm:mr-4 shrink">
+      <div class="flex items-center min-w-0 flex-1 overflow-hidden">
         <div class="min-w-0">
-          <div class="flex items-center space-x-2 sm:space-x-2.5">
-            <a href="/" class="font-extrabold text-base sm:text-lg lg:text-xl tracking-tight text-[var(--text-primary)] hover:text-emerald-500 transition-colors whitespace-nowrap shrink-0">
+          <div class="flex items-center gap-2">
+            <a href="/" class="font-extrabold text-base sm:text-lg tracking-tight text-[var(--text-primary)] hover:text-emerald-500 transition-colors whitespace-nowrap shrink-0">
               Md Moniruzzaman
             </a>
-            <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-semibold whitespace-nowrap shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 sm:mr-1.5 pulse-dot"></span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-semibold whitespace-nowrap shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 pulse-dot"></span>
               <span class="hidden sm:inline">ACTIVE FOR CONSULTING</span>
               <span class="sm:hidden">ACTIVE</span>
             </span>
           </div>
-          <p class="text-xs text-[var(--text-muted)] font-mono truncate hidden md:block whitespace-nowrap" title="Senior Mobile Engineer & Systems Architect | Mobile AI Engineer | POS & Fintech Specialist">
-            Senior Mobile Engineer & Systems Architect | Mobile AI Engineer | POS & Fintech Specialist
+          <p class="text-[11px] text-[var(--text-muted)] font-mono truncate hidden md:block" title="Senior Mobile Engineer & Systems Architect | Mobile AI Engineer | POS & Fintech Specialist">
+            Senior Mobile & AI Systems Architect • POS & Fintech
           </p>
         </div>
       </div>
 
       <!-- Right Controls & Navigation -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
         <!-- Navigation Tabs (Clean-URL view switcher) -->
-        <nav class="hidden xl:flex items-center space-x-1 font-mono text-xs bg-[var(--bg-main)] p-1 rounded-lg border border-[var(--border-color)] shrink-0">
+        <nav class="hidden xl:flex items-center space-x-1 font-mono text-[11px] bg-[var(--bg-main)] p-1 rounded-lg border border-[var(--border-color)] shrink-0">
           <button 
             data-tab-target="overview-tab"
             class={activeTab === 'overview-tab' ? desktopActiveClass : desktopInactiveClass}
@@ -70,7 +70,7 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
           id="theme-toggle" 
           type="button" 
           aria-label="Toggle Theme"
-          class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)] transition-colors border border-[var(--border-color)] cursor-pointer shrink-0"
+          class="w-9 h-9 flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)] transition-colors border border-[var(--border-color)] cursor-pointer shrink-0"
         >
           <!-- Sun Icon for Light Mode -->
           <svg id="theme-toggle-light-icon" class="hidden w-4 h-4 sm:w-4.5 sm:h-4.5" fill="currentColor" viewBox="0 0 20 20">
@@ -101,14 +101,12 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
           id="open-resume-modal" 
           href="/Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf"
           download="Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf"
-          class="hidden sm:inline-flex items-center justify-center space-x-1.5 sm:space-x-2 h-10 px-3 sm:px-4 py-2 rounded-lg font-mono text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-500/20 active:scale-95 cursor-pointer shrink-0"
+          class="hidden sm:inline-flex items-center justify-center space-x-1.5 h-9 px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-500/20 active:scale-95 cursor-pointer shrink-0"
         >
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
           </svg>
-          <span class="whitespace-nowrap hidden xl:inline 2xl:hidden">RESUME</span>
-          <span class="whitespace-nowrap hidden 2xl:inline">DOWNLOAD RESUME (PDF)</span>
-          <span class="whitespace-nowrap xl:hidden">RESUME (PDF)</span>
+          <span class="whitespace-nowrap">RESUME (PDF)</span>
         </a>
       </div>
 
@@ -197,9 +195,9 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
     desktopTabBtns.forEach(b => {
       const isTarget = b.getAttribute('data-tab-target') === targetId;
       if (isTarget) {
-        b.className = "tab-btn px-2.5 2xl:px-3 py-1.5 rounded-md font-bold transition-all text-emerald-600 dark:text-emerald-400 bg-[var(--bg-card)] shadow-xs border border-[var(--border-color)] cursor-pointer whitespace-nowrap text-xs";
+        b.className = "tab-btn px-2.5 py-1.5 rounded-md font-bold transition-all text-emerald-600 dark:text-emerald-400 bg-[var(--bg-card)] shadow-xs border border-[var(--border-color)] cursor-pointer whitespace-nowrap text-[11px]";
       } else {
-        b.className = "tab-btn px-2.5 2xl:px-3 py-1.5 rounded-md font-medium transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer whitespace-nowrap text-xs";
+        b.className = "tab-btn px-2.5 py-1.5 rounded-md font-medium transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer whitespace-nowrap text-[11px]";
       }
     });
 
