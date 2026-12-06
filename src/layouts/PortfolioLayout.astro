@@ -20,14 +20,14 @@ const { initialTab = 'overview-tab', currentSlug = '' } = Astro.props;
 const siteUrl = "https://moniruz.dev";
 
 const titlesByTab: Record<string, string> = {
-  'overview-tab': 'Md Moniruzzaman | Senior Mobile Engineer & Systems Architect | Mobile AI Engineer & POS Specialist',
-  'flagship-tab': 'Flagship Projects & Production Architectures | Md Moniruzzaman',
-  'skills-tab': 'Skills Matrix, Open Source & Career Timeline | Md Moniruzzaman',
-  'playbook-tab': 'System Architecture Playbook & Benchmarks | Md Moniruzzaman'
+  'overview-tab': 'Md Moniruzzaman | Senior Mobile Engineer & Systems Architect',
+  'flagship-tab': 'Flagship Projects & Architectures | Md Moniruzzaman',
+  'skills-tab': 'Skills Matrix & Career Timeline | Md Moniruzzaman',
+  'playbook-tab': 'System Architecture Playbook | Md Moniruzzaman'
 };
 
 const descriptionsByTab: Record<string, string> = {
-  'overview-tab': 'Portfolio & System Architecture Playbook of Md Moniruzzaman. Senior Mobile Engineer, Mobile AI Engineer & Systems Architect specializing in on-device inference (LiteRT, ONNX, CoreML), Point of Sale (POS) hardware fleets (10K+ terminals), and high-concurrency fintech platforms (1M+ consumer installs).',
+  'overview-tab': 'Portfolio & System Architecture Playbook of Md Moniruzzaman. Senior Mobile Engineer & Systems Architect specializing in high-concurrency fintech platforms (1M+ installs), Point of Sale (POS) hardware fleets (10K+ terminals), PCI-DSS v4.0.1 security, and applied Mobile AI.',
   'flagship-tab': 'Flagship production mobile architectures by Md Moniruzzaman: MYCash DFS (1M+ installs), DGePay (10K+ POS terminals), Sarkari Kroy Dorpon (CPTU e-GP), UNICEF Adolescent Health, Visual Compliance, and praniSheba IoT.',
   'skills-tab': 'Technical skills matrix, open-source packages, verified certifications (PCI-DSS v4.0.1, Claude AI, CCNA), and 8+ years engineering timeline of Md Moniruzzaman.',
   'playbook-tab': 'System Architecture Playbook: Architectural Decision Records (ADRs), system latency benchmarks, hardware abstraction layers, and offline-first SQLite WAL patterns.'
@@ -141,7 +141,6 @@ const jsonLd = {
     <meta name="author" content="Md Moniruzzaman" />
     <meta name="creator" content="Md Moniruzzaman" />
     <meta name="publisher" content="Md Moniruzzaman" />
-    <meta name="keywords" content="Md Moniruzzaman, Senior Mobile Engineer, Mobile AI Engineer, Systems Architect, Android Architect, Flutter Specialist, Point of Sale POS, PCI-DSS, Offline-First Architecture, LiteRT, ONNX, High Concurrency, Bangladesh Software Engineer" />
     <meta name="geo.region" content="BD" />
     <meta name="geo.placename" content="Dhaka" />
 

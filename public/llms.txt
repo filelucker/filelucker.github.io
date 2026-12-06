@@ -1,8 +1,8 @@
 # Md Moniruzzaman — Senior Mobile Engineer & Systems Architect
-> Mobile AI Engineer | Point of Sale (POS) & High-Concurrency FinTech Specialist
+> High-Concurrency FinTech & Point of Sale (POS) Specialist | Applied Mobile AI & Edge Vision
 
 - Name: Md Moniruzzaman
-- Role: Senior Mobile Engineer, Mobile AI Engineer & Systems Architect
+- Role: Senior Mobile Engineer & Systems Architect
 - Experience: 8+ Years Production Systems Design
 - Location: Dhaka, Bangladesh
 - Email: contact@moniruz.dev
@@ -20,13 +20,13 @@ Seasoned Senior Mobile Application Engineer and Systems Architect with 8+ years 
 4. Security & Compliance: PCI-DSS v4.0.1 compliance, AES-256 encrypted local vaults, biometric authentication, and hardware-backed keystore attestation.
 
 ## Flagship Production Systems
-- MYCash Mobile Banking (DFS & FinTech): Core digital financial service serving 1M+ active consumer installs with hardware-backed AES-GCM security and resilient offline queues.
-- DGePay Bekti & Saudagor / Bebshayi (FinTech & POS): Powering 10K+ point-of-sale terminals with <60ms end-to-end QR scanning (1.4ms raw kernel parse), real-time merchant settlement, and universal peripheral drivers.
+- MYCash Mobile Banking (FinTech, HAL Technologies): Core digital financial service serving 1M+ active consumer installs with hardware-backed AES-GCM security and resilient offline queues.
+- DGePay Bekti & Saudagor / Bebshayi (FinTech & POS, DG Infotech Ltd.): Powering 10K+ merchant POS terminals with <60ms end-to-end QR scanning (1.4ms raw kernel parse), real-time merchant settlement, and universal peripheral drivers.
 - Sarkari Kroy Dorpon (CPTU e-GP): Central procurement client for the Government of Bangladesh supporting 100K+ contractors and encrypted tender submissions.
-- UNICEF Adolescent Health: Nationwide healthcare application reaching 100K+ users with robust offline-first synchronization across remote Bangladesh regions.
-- Descartes Visual Compliance (Aviation Security): Cross-platform enterprise compliance suite (Xamarin/C#, iOS & Android) for airline regulatory clearance.
-- praniSheba (IoT & AgriTech): Cattle biometric, RFID, and computer-vision weight estimation platform for rural farmers.
-- Probashi Ovijog (ILO & BMET): Migrant worker grievance registration and real-time case resolution platform.
+- UNICEF Adolescent Health (Dnet): Nationwide healthcare application reaching 100K+ users with robust offline-first synchronization across remote Bangladesh regions.
+- Descartes Visual Compliance (Aviation Compliance): Cross-platform enterprise compliance suite (Xamarin/C#, iOS & Android) for authorized aviation personnel.
+- praniSheba — ApS Prani & ApS Cattle Weight (IoT & AgriTech): Cattle biometric, RFID, and camera computer-vision weight estimation platform live on Google Play.
+- Probashi Ovijog (ILO & BMET): Migrant worker grievance registration and real-time case resolution platform (enterprise/government distribution).
 
 ## Honors & Certifications
 - Awarded for Mobile App Development by Bogura DC Office (Govt. of Bangladesh), 2015.

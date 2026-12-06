@@ -69,14 +69,19 @@ import { BENCHMARKS, ARCHITECTURAL_DECISION_RECORDS } from '../data/portfolioDat
     </div>
   </div>
 
-  <!-- 2. Empirical Benchmarks (Production Field Data) -->
+  <!-- 2. Engineering Benchmarks (Internal Device Profiling) -->
   <div class="space-y-4">
-    <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
-      <svg class="w-5 h-5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
-      </svg>
-      <span>Empirical Benchmarks (Production Field Data)</span>
-    </h3>
+    <div class="space-y-1">
+      <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
+        <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
+        </svg>
+        <span>Engineering Benchmarks (Internal Device Profiling)</span>
+      </h3>
+      <p class="text-xs font-mono text-[var(--text-muted)]">
+        Measured internally on release builds across mid-tier ARM64 Android phones and Sunmi POS terminals using Android Profiler.
+      </p>
+    </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs">
       {BENCHMARKS.map((b) => (

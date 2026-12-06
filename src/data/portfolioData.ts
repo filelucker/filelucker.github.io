@@ -35,6 +35,7 @@ export interface ProjectItem {
   badgeText: string;
   link?: string;
   appLinks?: ProjectAppLink[];
+  distributionNote?: string;
 }
 
 export interface ProductionAppItem {
@@ -116,60 +117,46 @@ export const HERO_METRICS: MetricItem[] = [
 
 export const INDUSTRY_ROLE_PROFILES: IndustryRoleProfile[] = [
   {
-    id: "mobile-ai-engineer",
-    role: "Mobile AI Engineer",
-    badge: "Edge ML & Streaming AI",
-    industryPerception: "Bridging native and cross-platform mobile applications (Android, iOS, Flutter) with on-device neural inference (LiteRT, ONNX, CoreML) and low-latency cloud AI streaming.",
-    summary: "Architecting high-throughput mobile runtimes that seamlessly orchestrate edge machine learning models, streaming cloud LLM/VLM tokens, and hardware-accelerated on-device neural engines (NPU/Metal/NNAPI).",
+    id: "fintech-systems-architect",
+    role: "Fintech Systems Architect",
+    badge: "DFS & Core Banking",
+    industryPerception: "Specializing in bank-grade digital financial services (DFS), PCI-DSS v4.0.1 mobile security, high-concurrency payment routing, and offline-resilient transactional ledgers.",
+    summary: "Engineered mobile banking and payment suites (MYCash DFS, DGePay, shurjoPay) with hardware-backed key derivation, biometric auth, and crash-safe transaction queues.",
     highlights: [
-      "On-device inference pipeline engineering with LiteRT (TFLite), ONNX Runtime Mobile, and Apple CoreML",
-      "Low-latency streaming interfaces using Server-Sent Events (SSE), WebSockets, and gRPC token streams",
-      "Edge Computer Vision preprocessing, optical receipt & document OCR, and biometric verification",
-      "Client-side AI agent orchestration, mobile function calling, and local vector search caching"
+      "Hardware-backed Android Keystore & iOS Secure Enclave AES-GCM 256-bit cryptography",
+      "High-throughput ISO 8583 & ISO 20022 financial message parsers with sub-80ms turnaround",
+      "Tamper-resistant SQLite Write-Ahead Logging (WAL) protecting ledgers on flaky networks",
+      "PCI-DSS v4.0.1, OWASP Mobile Security, and central bank financial compliance readiness"
     ],
-    techPillars: ["LiteRT / TFLite", "ONNX Mobile", "CoreML", "Cloud AI APIs", "SSE / gRPC", "OpenCV", "Kotlin / Swift / Flutter"]
-  },
-  {
-    id: "ai-mobile-developer",
-    role: "AI Mobile Developer",
-    badge: "Applied AI UX & Multimodal",
-    industryPerception: "Building responsive, production-hardened mobile experiences powered by multimodal AI—combining real-time camera/voice pipelines with smooth 60–120 FPS generative interfaces.",
-    summary: "Delivering user-centric, high-polish mobile applications directly empowered by intelligent AI features—from generative streaming chat interfaces to real-time image recognition.",
-    highlights: [
-      "Intuitive streaming generative UI with Markdown rendering, structured tables, and typewriter animations",
-      "In-app multimodal processing: real-time camera viewfinder analysis and voice audio streaming",
-      "Resilient edge fallbacks: gracefully degrading AI capabilities when devices lose internet connectivity",
-      "Non-blocking background coroutines and thread isolates ensuring steady 60-120 FPS UI response"
-    ],
-    techPillars: ["Flutter", "Jetpack Compose", "SwiftUI", "Streaming UX", "ML Kit", "Gemini / OpenAI APIs"]
+    techPillars: ["PCI-DSS v4.0.1", "Hardware Keystore / TEE", "ISO 8583 / ISO 20022", "Biometric Vault", "SQLite WAL", "Coroutines"]
   },
   {
     id: "pos-systems-architect",
     role: "Point of Sale (POS) Systems Architect",
-    badge: "Enterprise Hardware Specialist",
-    industryPerception: "Architecting hardware-integrated Point of Sale (POS) solutions—combining universal hardware abstraction layers (HAL), thermal printing, barcode scanning, EMV/NFC payment processing, and offline-first transactional ledgers.",
-    summary: "Engineered interoperable merchant Point of Sale (POS) terminal fleets powering 10,000+ active devices across retail, restaurant, and distribution counters with sub-second checkout speeds.",
+    badge: "Merchant Hardware & HAL",
+    industryPerception: "Architecting hardware-integrated Point of Sale (POS) solutions—combining universal hardware abstraction layers (HAL), thermal printing, barcode scanning, EMV/NFC payments, and offline ledgers.",
+    summary: "Scaled interoperable merchant Point of Sale (POS) terminal fleets to 10,000+ active devices across retail, restaurant, and distribution counters.",
     highlights: [
-      "Universal Hardware Abstraction Layer (HAL) for multi-vendor POS hardware (Sunmi, Pax, Ingenico, Telpo)",
-      "ESC/POS thermal printer driver integration over Bluetooth LE, USB OTG, and Serial RS232",
-      "EMVCo QR parsing, dynamic customer-facing mirror displays, and high-speed laser/camera barcode decoding",
-      "Guaranteed zero-loss offline store-and-forward transaction queue with SQLite Write-Ahead Logging (WAL)"
+      "Universal Hardware Abstraction Layer (HAL) across 45+ POS models (Sunmi, Pax, Ingenico, Telpo)",
+      "ESC/POS thermal printer drivers over Bluetooth LE, USB OTG, and Serial RS232",
+      "EMVCo QR parsing, customer-facing mirror displays, and high-speed barcode decoding",
+      "Zero-loss offline store-and-forward transaction queue backed by SQLite WAL"
     ],
-    techPillars: ["Android POS HAL", "ESC/POS Thermal Engine", "EMVCo QR", "BLE / Serial RS232", "SQLite WAL", "PCI-DSS v4.0.1"]
+    techPillars: ["Android POS HAL", "ESC/POS Thermal Engine", "EMVCo QR", "BLE / Serial RS232", "SQLite WAL", "Flutter / Kotlin"]
   },
   {
-    id: "fintech-systems-architect",
-    role: "Fintech Systems Architect",
-    badge: "DFS & Core Banking Specialist",
-    industryPerception: "Specializing in bank-grade digital financial services (DFS), zero-trust PCI-DSS v4.0.1 security enclaves, high-concurrency payment routing, and offline-resilient transactional store-and-forward engines.",
-    summary: "Architecting high-concurrency mobile banking and payment engines (such as MYCash DFS serving 1M+ active consumers and 650K+ daily transactions) with hardware-backed key derivation and zero financial record loss.",
+    id: "mobile-ai-engineer",
+    role: "Mobile AI & Edge Vision Engineer",
+    badge: "Applied ML & Streaming UX",
+    industryPerception: "Bridging production mobile apps (Android, iOS, Flutter) with applied computer vision, on-device inference (LiteRT/ONNX/CoreML), and streaming cloud AI workflows.",
+    summary: "Shipped camera-based computer vision in production (ApS Cattle Weight estimation) alongside edge OCR pipelines and resilient cloud LLM streaming interfaces.",
     highlights: [
-      "Hardware-backed Android Keystore & iOS Secure Enclave AES-GCM 256-bit cryptography with HSM derivation",
-      "High-throughput ISO 8583 & ISO 20022 financial message parsers delivering sub-80ms transaction turnaround",
-      "Tamper-proof local Write-Ahead Logging (WAL) preventing financial ledger corruption during network drops",
-      "Full adherence to PCI-DSS v4.0.1, OWASP Mobile Security, and central bank financial compliance audits"
+      "Production camera computer vision for contour & perspective-based cattle weight estimation",
+      "On-device image preprocessing (OpenCV binarization/warping) and quantized LiteRT/ONNX pipelines",
+      "Streaming generative UI with SSE/WebSocket token rendering and offline graceful fallbacks",
+      "Non-blocking background coroutines and Dart isolates maintaining steady 60 FPS UI response"
     ],
-    techPillars: ["PCI-DSS v4.0.1", "Hardware Keystore / TEE", "ISO 8583 / ISO 20022", "Biometric Vault", "SQLite WAL", "Coroutines"]
+    techPillars: ["Computer Vision", "OpenCV", "LiteRT / ONNX", "ML Kit", "SSE / Streaming UX", "Kotlin / Flutter / Swift"]
   }
 ];
 
@@ -177,10 +164,10 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
   {
     id: "mycash",
     title: "MYCash Mobile Banking Platform",
-    category: "Fintech & Mobile Banking",
+    category: "Fintech & Mobile Banking (HAL Technologies)",
     badgeText: "1M+ Active Users",
-    description: "Architected high-concurrency core mobile banking suite serving over 1M+ active consumers with biometric authentication, dynamic QR payouts, and offline payload integrity.",
-    fullDescription: "MYCash is a flagship Digital Financial Service (DFS) handling millions of financial operations. Designed zero-trust mobile client layer, hardware key derivation for user pin protection, instant QR code rendering, and resilient background synchronization over spotty 2G/3G networks.",
+    description: "Engineered at HAL Technologies — core mobile banking suite serving 1M+ consumer installs with biometric authentication, dynamic QR payouts, and offline payload integrity.",
+    fullDescription: "Built during tenure at HAL Technologies for MYCash Digital Financial Service (DFS). Engineered the secure mobile client layer, hardware-backed key derivation for PIN protection, instant QR code rendering, and resilient background synchronization over low-bandwidth 2G/3G networks.",
     impactMetrics: [
       { label: "Active Installs", value: "1,000,000+" },
       { label: "Daily Transactions", value: "650,000+" },
@@ -237,7 +224,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Active Bidders", value: "100,000+" },
       { label: "Daily Procurement Audits", value: "50,000+" },
       { label: "Payload Compression", value: "-40%" },
-      { label: "Security Rating", value: "100% Audit Clean" }
+      { label: "Security Compliance", value: "Audit Passed" }
     ],
     tags: ["Kotlin", "Clean Architecture", "Encrypted Vault", "OAuth2 / PKCE", "Jetpack"],
     architectureHighlights: [
@@ -260,7 +247,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Nationwide Reach", value: "100,000+ Users" },
       { label: "Health Records", value: "2.5M+" },
       { label: "Memory Footprint", value: "<15MB" },
-      { label: "Data Integrity", value: "100% Zero-Loss" }
+      { label: "Data Integrity", value: "Zero-Loss WAL" }
     ],
     tags: ["Flutter", "Android", "Room DB", "SQLite", "WorkManager", "Offline-First", "Protobuf"],
     architectureHighlights: [
@@ -277,20 +264,20 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     id: "visual-compliance",
     title: "Descartes Visual Compliance (Aviation Security)",
     category: "Enterprise Aviation & Regulatory Security",
-    badgeText: "Aviation Security",
+    badgeText: "Aviation Compliance",
     description: "Canadian enterprise cross-platform mobile suite for airline personnel compliance screening, regulatory clearance, and offense monitoring.",
-    fullDescription: "High-security airline compliance client serving confidential aviation personnel. Manages strict flight regulatory clearance, international aircrew authorization, and real-time security restriction lookups.",
+    fullDescription: "Enterprise cross-platform mobile client built for Descartes (Canada) supporting aviation compliance workflows. Enables authorized personnel to manage regulatory clearance lookups, compliance checks, and incident reporting under strict enterprise security controls.",
     impactMetrics: [
-      { label: "Security Level", value: "Confidential" },
+      { label: "Access Model", value: "Enterprise RBAC" },
       { label: "Platforms", value: "iOS & Android" },
-      { label: "Regulatory Target", value: "Aviation Standard" },
-      { label: "Audit Stability", value: "100%" }
+      { label: "Domain", value: "Aviation Compliance" },
+      { label: "Architecture", value: "Cross-Platform" }
     ],
-    tags: ["Xamarin / C#", "Cross-Platform", "iOS", "Android", "Aviation Security", "Zero-Trust"],
+    tags: ["Xamarin / C#", "Cross-Platform", "iOS", "Android", "Aviation Compliance", "Enterprise Auth"],
     architectureHighlights: [
-      "Hardware-protected secure storage isolating sensitive flight and crew compliance data",
-      "Dynamic policy engine verifying restricted personnel credentials against international airline watchlists",
-      "Zero-trust network layer with mutual TLS encryption across all flight operations endpoints"
+      "Platform-protected secure storage isolating sensitive enterprise compliance records on-device",
+      "Role-based access controls and policy-driven verification workflows for authorized personnel",
+      "Hardened enterprise API transport and session lifecycle management across iOS and Android"
     ],
     appLinks: [
       { type: 'appstore', url: 'https://apps.apple.com/us/app/descartes-visual-compliance/id1573783267', label: 'App Store' },
@@ -315,6 +302,10 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       "Camera vision model analyzing cattle contours and perspective geometry for weight estimation",
       "Handheld Bluetooth RFID reader drivers recording cattle lineage and insurance tags",
       "Merchant loan monitoring and livestock micro-finance portfolio tracking engine"
+    ],
+    appLinks: [
+      { type: 'playstore', url: 'https://play.google.com/store/apps/details?id=com.pranisheba.apsCattle', label: 'ApS Prani (Play Store)' },
+      { type: 'playstore', url: 'https://play.google.com/store/apps/details?id=com.pranisheba.apsCattleWeight', label: 'ApS Cattle Weight (Play Store)' }
     ]
   },
   {
@@ -328,7 +319,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Target Beneficiaries", value: "Migrant Workers" },
       { label: "Initiative Partner", value: "ILO & BMET" },
       { label: "Resolution Status", value: "Real-time" },
-      { label: "Complaint Privacy", value: "100% Encrypted" }
+      { label: "Complaint Privacy", value: "Encrypted API" }
     ],
     tags: ["Android", "Java / Kotlin", "ILO Grievance", "Migrant Welfare", "Secure REST API"],
     architectureHighlights: [
@@ -336,9 +327,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       "Offline form caching allowing migrant workers to draft complaints without cellular coverage",
       "Real-time case tracking notifications and interactive help desk query routing"
     ],
-    appLinks: [
-      { type: 'apk', url: 'https://m.apkpure.com/bn/probashi-ovijog-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%80-%E0%A6%85%E0%A6%AD%E0%A6%BF%E0%A6%AF%E0%A7%8B%E0%A6%97/bd.org.ilo.probashikallyan', label: 'APKPure' }
-    ]
+    distributionNote: "Government / ILO enterprise distribution (not currently listed on public app stores)"
   }
 ];
 
@@ -347,23 +336,23 @@ export const SKILLS_MATRIX: SkillCategory[] = [
     category: "Mobile Platforms & Languages",
     icon: "smartphone",
     skills: [
-      { name: "Kotlin & Android SDK", level: "Expert (8+ yrs)", detail: "NDK, Coroutines, Flow, Jetpack Compose, Memory Leaks, IPC", isCore: true },
+      { name: "Kotlin & Android SDK", level: "Expert", detail: "NDK, Coroutines, Flow, Jetpack Compose, Memory Leaks, IPC", isCore: true },
       { name: "Flutter & Dart", level: "Senior Architect", detail: "Custom RenderObjects, Isolate pools, BLoC, FFI, Platform Channels", isCore: true },
       { name: "React Native & Xamarin (C#)", level: "Senior", detail: "Cross-platform fintech & enterprise aviation security suites", isCore: false },
-      { name: "Java Enterprise", level: "Expert", detail: "JVM Tuning, Concurrency, Legacy Android Migration", isCore: false },
+      { name: "Java Enterprise", level: "Senior", detail: "JVM Tuning, Concurrency, Legacy Android Migration", isCore: false },
       { name: "Swift & iOS Runtime", level: "Proficient", detail: "SwiftUI, Objective-C FFI, iOS Secure Enclave, BackgroundTasks", isCore: false },
       { name: "C / C++ Native (NDK) & Rust", level: "Senior", detail: "JNI/FFI Bridges, Cryptographic Primitives, Image Processing", isCore: true }
     ]
   },
   {
-    category: "Mobile AI & On-Device ML Engineering",
+    category: "Applied Mobile AI & Edge Vision",
     icon: "cpu",
     skills: [
-      { name: "LiteRT (TFLite) & ONNX Mobile", level: "Expert", detail: "INT8/FP16 quantized model inference, NPU & GPU hardware acceleration", isCore: true },
-      { name: "Cloud AI Streaming & APIs", level: "Specialist", detail: "Server-Sent Events (SSE), WebSockets, gRPC token streaming, structured JSON generation", isCore: true },
-      { name: "Apple CoreML & Metal", level: "Proficient", detail: "Neural Engine optimization, Vision framework, background audio transcription", isCore: false },
-      { name: "Edge Vision, ML Kit & Document OCR", level: "Senior", detail: "OpenCV C++ preprocessing, adaptive thresholding/binarization, perspective transform, receipt parsing", isCore: true },
-      { name: "Client-Side AI Agent Orchestration", level: "Senior", detail: "Mobile tool use, function calling, offline semantic vector embeddings (sqlite-vec)", isCore: false }
+      { name: "Edge Vision, ML Kit & Document OCR", level: "Senior", detail: "Production cattle weight computer vision, OpenCV preprocessing, adaptive binarization, perspective transform", isCore: true },
+      { name: "LiteRT (TFLite) & ONNX Mobile", level: "Proficient", detail: "INT8/FP16 quantized model inference, NPU & GPU hardware delegates", isCore: true },
+      { name: "Cloud AI Streaming & APIs", level: "Proficient", detail: "Server-Sent Events (SSE), WebSockets, gRPC token streaming, structured JSON outputs", isCore: false },
+      { name: "Apple CoreML & Metal", level: "Working", detail: "Neural Engine inference integration and Vision framework pipelines", isCore: false },
+      { name: "Client-Side AI Agent Workflows", level: "Applied", detail: "Tool use, structured function calling, local caching & offline fallbacks", isCore: false }
     ]
   },
   {
@@ -400,7 +389,7 @@ export const SKILLS_MATRIX: SkillCategory[] = [
     icon: "check-circle",
     skills: [
       { name: "Automated Mobile Testing (TDD)", level: "Senior", detail: "JUnit, Mockito, Espresso, Flutter integration tests, 80%+ critical path coverage", isCore: true },
-      { name: "Crash & Performance Telemetry", level: "Expert", detail: "Firebase Crashlytics, Android Profiler, ANR mitigation, 99.98% crash-free stability", isCore: true },
+      { name: "Crash & Performance Telemetry", level: "Senior", detail: "Firebase Crashlytics, Android Profiler, ANR mitigation, 99.98% crash-free stability", isCore: true },
       { name: "App Hardening & Release QA", level: "Senior", detail: "ProGuard/R8 obfuscation, staged rollouts, zero-regression release checklists", isCore: false }
     ]
   }
@@ -454,33 +443,33 @@ export const WORK_TIMELINE: TimelineItem[] = [
   {
     role: "Senior App Developer",
     company: "DG INFOTECH LTD (DGePay, Concern of Dipon Group)",
-    period: "2025 — PRESENT",
+    period: "JAN 2025 — PRESENT",
     location: "Dhaka, Bangladesh",
     achievements: [
-      "Led end-to-end development of DGePay Bekti & Saudagor/Bebshayi mobile apps, serving 10,000+ merchants and 5,000+ active customers.",
-      "Managed client relationships and key enterprise rollouts, accelerating merchant platform adoption by 25% within 6 months.",
-      "Ensured PCI-DSS v4.0.1 compliant payment operations with 99.9% uptime across national White Label Merchant Acquiring network."
+      "Led end-to-end development of DGePay Bekti & Saudagor / Bebshayi mobile apps, scaling the active fleet to 10,000+ merchant POS terminals and 5,000+ consumer accounts.",
+      "Managed client relationships and key enterprise rollouts, accelerating merchant terminal adoption by 25% within 6 months.",
+      "Ensured PCI-DSS v4.0.1 compliant payment operations with 99.9% uptime across the national White Label Merchant Acquiring network."
     ],
-    skillsUsed: ["Flutter", "Dart", "Android", "iOS", "PCI-DSS v4.0.1", "FinTech & POS", "Project Management"],
-    metrics: "10K+ Merchants • 5K+ Customers • 99.9% Uptime"
+    skillsUsed: ["Flutter", "Dart", "React Native", "Android", "iOS", "PCI-DSS v4.0.1", "FinTech & POS"],
+    metrics: "10K+ Merchant POS Terminals • 99.9% Uptime"
   },
   {
     role: "App Developer",
     company: "DG INFOTECH LTD (DGePay, Concern of Dipon Group)",
-    period: "2023 — 2024",
+    period: "AUG 2023 — DEC 2024",
     location: "Dhaka, Bangladesh",
     achievements: [
-      "Helped 1,000+ restaurants and retail outlets digitize sales transactions and POS workflows.",
-      "Facilitated multi-channel interoperable payment acquiring (Dynamic QR, digital wallet, bank transfer) through intuitive one-tap solutions.",
+      "Digitized initial POS checkout and QR workflows across 1,000+ retail and restaurant merchant terminals during early nationwide rollout.",
+      "Facilitated multi-channel interoperable payment acquiring (Dynamic QR, digital wallet, bank transfer) through intuitive one-tap flows.",
       "Reduced app crash rate by 30% through improved QA processes, proactive debugging, and clean architectural refactoring."
     ],
-    skillsUsed: ["Flutter", "Kotlin", "Java", "Mobile POS", "Interoperable QR", "Clean Architecture"],
-    metrics: "1,000+ Retailers Digitized • -30% Crash Rate"
+    skillsUsed: ["Flutter", "React Native", "Kotlin", "Java", "Mobile POS", "Interoperable QR", "Clean Architecture"],
+    metrics: "1,000+ Initial POS Rollouts • -30% Crash Rate"
   },
   {
     role: "Sr. Software Engineer",
     company: "shurjoMukhi Limited",
-    period: "2022 — 2023",
+    period: "DEC 2022 — JUL 2023",
     location: "Dhaka, Bangladesh",
     achievements: [
       "Architected, developed, and maintained shurjoPay payment gateway applications across Android, iOS, Web, and Desktop.",
@@ -494,7 +483,7 @@ export const WORK_TIMELINE: TimelineItem[] = [
   {
     role: "Software Engineer",
     company: "Dnet - A Social Enterprise",
-    period: "2021 — 2022",
+    period: "JAN 2021 — NOV 2022",
     location: "Dhaka, Bangladesh",
     achievements: [
       "Developed UNICEF’s Adolescent Health & Kala-azar nationwide epidemic tracking mobile applications.",
@@ -503,31 +492,31 @@ export const WORK_TIMELINE: TimelineItem[] = [
       "Improved bug resolution cycle by 40% through rigorous proactive QA and clear technical communication with international stakeholders."
     ],
     skillsUsed: ["Android SDK", "Room DB", "Offline-First Sync", "UNICEF HealthTech", "Dart / Flutter", "REST APIs"],
-    metrics: "100K+ Users Nationwide • 100% Offline Integrity • 40% Faster QA Cycle"
+    metrics: "100K+ Users Nationwide • Offline-First Sync • 40% Faster QA Cycle"
   },
   {
     role: "Software Engineer",
-    company: "Hal Technologies",
-    period: "2018 — 2020",
-    location: "Bangladesh",
+    company: "HAL Technologies Ltd.",
+    period: "MAY 2018 — DEC 2020",
+    location: "Dhaka, Bangladesh",
     achievements: [
-      "Improved transaction processing time by 30% through optimized API communication and caching strategies.",
-      "Enhanced security features and cryptographic integrity checks, reducing failed transaction occurrences by 25%.",
-      "Collaborated on diverse fintech & healthcare systems, integrating with ATMs, CDMs, and ESC/POS physical thermal printers to cut invoice generation turnaround by 60%."
+      "Engineered core mobile features for the MYCash Digital Financial Service (DFS) platform, supporting secured daily transactions, biometric verification, and QR payouts for a mass-market consumer base.",
+      "Improved transaction processing time by 30% through optimized API communication and caching strategies, reducing failed transaction occurrences by 25%.",
+      "Collaborated on fintech, POS, and biometric attendance systems—integrating with ATMs, CDMs, optical fingerprint scanners, and ESC/POS thermal printers to cut invoice generation turnaround by 60%."
     ],
-    skillsUsed: ["Android SDK", "Java", "Hardware HAL (ATM/CDM)", "ESC/POS Thermal Printing", "Fintech APIs", "SQLite"],
-    metrics: "-30% Processing Latency • -25% Failed Txns • 60% Faster Invoicing"
+    skillsUsed: ["Android SDK", "Java", "C#", "MYCash DFS", "Hardware HAL (ATM/CDM)", "ESC/POS Thermal Printing", "SQLite"],
+    metrics: "MYCash DFS • -30% Latency • -25% Failed Txns • 60% Faster Invoicing"
   }
 ];
 
 export const BENCHMARKS: SystemBenchmark[] = [
-  { title: "EMVCo QR Kernel Parse", value: "1.4ms", comparison: "10x faster than default ZXing", detail: "Hand-optimized C++ SIMD buffer decode (<60ms end-to-end camera scan)." },
-  { title: "Hardware Keystore Sign", value: "21ms", comparison: "-65% latency vs cloud auth", detail: "Hardware-attested ECDSA secp256r1 signature generation on-chip." },
-  { title: "Cold App Launch Time", value: "<380ms", comparison: "99th percentile cold start", detail: "Lazy module loading + Baseline Profiles + App Startup library." },
-  { title: "Idle Memory Footprint", value: "18MB", comparison: "-50% vs typical Flutter apps", detail: "Custom native memory allocators and image cache boundary management." },
-  { title: "Offline WAL Durability", value: "100%", comparison: "Zero lost financial records", detail: "Write-Ahead Log (WAL) transaction journal with CRC checksum verification." },
-  { title: "On-Device AI Inference", value: "14ms", comparison: "Sub-20ms edge latency", detail: "INT8 quantized LiteRT model running on mobile NPU / Qualcomm Hexagon delegate." },
-  { title: "POS Print & Cut Latency", value: "320ms", comparison: "3x faster than vendor SDK", detail: "Direct ESC/POS byte streaming via Bluetooth LE/USB OTG with hardware flow control." }
+  { title: "EMVCo QR Kernel Parse", value: "1.4ms", comparison: "Internal C++ SIMD bench", detail: "Raw pixel-buffer decode on mid-tier Android POS hardware (<60ms end-to-end camera scan)." },
+  { title: "Hardware Keystore Sign", value: "21ms", comparison: "On-device TEE signing", detail: "Hardware-attested ECDSA secp256r1 signature generation profiled on ARM64 Android devices." },
+  { title: "Cold App Launch Time", value: "<380ms", comparison: "Android 12+ release build", detail: "Measured with Baseline Profiles, lazy module loading, and Jetpack App Startup." },
+  { title: "Idle Memory Footprint", value: "18MB", comparison: "Android Profiler baseline", detail: "Native allocator tuning and bounded image caching in release builds." },
+  { title: "Offline WAL Durability", value: "100%", comparison: "Atomic WAL + CRC checks", detail: "Committed SQLite Write-Ahead Log entries survive unexpected power loss with idempotent retry." },
+  { title: "On-Device AI Inference", value: "14ms", comparison: "Hexagon NPU delegate", detail: "INT8 quantized LiteRT model latency profiled per 224x224 frame on mobile NPU." },
+  { title: "POS Print & Cut Latency", value: "320ms", comparison: "Direct ESC/POS stream", detail: "Measured receipt rasterization and cut over Bluetooth LE/USB OTG with hardware flow control." }
 ];
 
 export const ARCHITECTURAL_DECISION_RECORDS: ADR[] = [
@@ -538,7 +527,7 @@ export const ARCHITECTURAL_DECISION_RECORDS: ADR[] = [
     context: "Financial transactions require strict single-source-of-truth state transitions to prevent duplicate payments or unhandled UI states during network timeouts.",
     decision: "Adopted MVI (Model-View-Intent) pattern with immutable state flows for transaction checkout flows, backed by standard MVVM for non-stateful screens.",
     consequences: [
-      "Zero probability of invalid concurrent payment button clicks",
+      "Prevents duplicate concurrent payment submissions via single-flight state transitions",
       "Deterministic state playback for debugging production crashes",
       "Slightly increased boilerplate mitigated by custom LiveTemplates"
     ]
@@ -550,8 +539,8 @@ export const ARCHITECTURAL_DECISION_RECORDS: ADR[] = [
     context: "Field applications operating under 2G networks frequently lose power or experience OS process kills while syncing pending transactions.",
     decision: "Configured Room DB with Write-Ahead Logging (WAL) and explicit synchronous commit flags, paired with encrypted binary log rotation.",
     consequences: [
-      "100% recovery rate after sudden power outage or battery drain",
-      "Atomic transaction commits guarantee no half-written JSON payloads"
+      "Crash-safe recovery of committed offline entries after sudden power outage or battery drain",
+      "Atomic transaction commits prevent partially written transaction payloads"
     ]
   },
   {
@@ -572,35 +561,14 @@ export const ARCHITECTURAL_DECISION_RECORDS: ADR[] = [
     context: "Real-time merchant scanning and user authentication require immediate latency (<50ms) and must function offline, while complex reasoning queries require deep cloud LLM knowledge.",
     decision: "Deployed dual-tier AI topology: on-device LiteRT / ONNX models handle instant OCR, barcode parsing, and biometric verification locally; cloud AI streaming (SSE / gRPC) is invoked asynchronously for intelligent analytics and summaries.",
     consequences: [
-      "Instant sub-20ms feedback on edge camera viewfinders with zero network dependency",
+      "Sub-20ms feedback on edge camera viewfinders with no network dependency",
       "Graceful offline operation on low-connectivity POS terminals",
-      "Zero unnecessary cloud API costs for basic vision and classification tasks"
+      "Avoids cloud API round-trips and cost for routine on-device vision tasks"
     ]
   }
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
-  {
-    title: "Android App Development",
-    institute: "RR Foundation, Dhaka",
-    year: "2015",
-    topicsCovered: "Android SDK, Java OOP, SQLite Database, Intents, Threads, Basic UI design, Android Components, Performance Optimization, App Testing and Debugging",
-    badge: "Specialized"
-  },
-  {
-    title: "Project Management Fundamentals",
-    institute: "VUMI Bangladesh Ltd., Dhaka",
-    year: "2023",
-    topicsCovered: "Process Groups, Cost Management, Risk Management, Task Management, Project Constraints, Project Communication Management, Change Management",
-    badge: "Leadership"
-  },
-  {
-    title: "CCNA Routing & Switching",
-    institute: "New Horizon Computer Learning Center Of Bangladesh, Dhaka",
-    year: "2014",
-    topicsCovered: "Network Fundamentals, Network Services, LAN Switching, Access Control, Router Configuration, WAN Technologies, Network Device Security",
-    badge: "Networking"
-  },
   {
     title: "Claude 101: LLM & AI Agents",
     institute: "Anthropic (Credential ID: zhe8r9pm56o9)",
@@ -616,6 +584,13 @@ export const CERTIFICATIONS: CertificationItem[] = [
     badge: "Fintech Security"
   },
   {
+    title: "Project Management Fundamentals",
+    institute: "VUMI Bangladesh Ltd., Dhaka",
+    year: "2023",
+    topicsCovered: "Process Groups, Cost Management, Risk Management, Task Management, Project Constraints, Project Communication Management, Change Management",
+    badge: "Leadership"
+  },
+  {
     title: "C Programming Language",
     institute: "National Academy For Computer Training And Research (NACTAR), Bogura",
     year: "2020",
@@ -623,25 +598,18 @@ export const CERTIFICATIONS: CertificationItem[] = [
     badge: "Core Systems"
   },
   {
-    title: "Computer ICT",
-    institute: "Sunshine Institute Of IT, Bogura",
-    year: "2013",
-    topicsCovered: "Operating Systems, Basic Computer Troubleshooting, Email and Internet, Office Application Handling, IT Project Management, Information Systems",
-    badge: "Foundational"
+    title: "Android App Development",
+    institute: "RR Foundation, Dhaka",
+    year: "2015",
+    topicsCovered: "Android SDK, Java OOP, SQLite Database, Intents, Threads, Basic UI design, Android Components, Performance Optimization, App Testing and Debugging",
+    badge: "Specialized"
   },
   {
-    title: "Digital Marketing",
-    institute: "Creative IT Institute, Dhaka",
-    year: "2016",
-    topicsCovered: "Content Strategy, Facebook Marketing, YouTube Marketing, Campaign Creation",
-    badge: "Marketing"
-  },
-  {
-    title: "Affiliate Marketing",
-    institute: "BITM, SEIP Project BASIS, Dhaka",
-    year: "2016",
-    topicsCovered: "SEO, Email Marketing, Marketplace Analysis, Digital Marketing Techniques",
-    badge: "Growth & SEO"
+    title: "CCNA Routing & Switching",
+    institute: "New Horizon Computer Learning Center Of Bangladesh, Dhaka",
+    year: "2014",
+    topicsCovered: "Network Fundamentals, Network Services, LAN Switching, Access Control, Router Configuration, WAN Technologies, Network Device Security",
+    badge: "Networking"
   }
 ];
 
@@ -652,6 +620,12 @@ export const ADDITIONAL_TRAININGS: string[] = [
   "AWS EC2 and Lambda: Beginner's guide to cloud architect",
   "Introduction to Kali Linux Basics",
   "Introduction to PHP"
+];
+
+export const EARLIER_FOUNDATIONAL_COURSES: string[] = [
+  "Computer ICT — Sunshine Institute Of IT, Bogura (2013)",
+  "Digital Marketing — Creative IT Institute, Dhaka (2016)",
+  "Affiliate Marketing — BITM, SEIP Project BASIS, Dhaka (2016)"
 ];
 
 export interface RecognitionItem {

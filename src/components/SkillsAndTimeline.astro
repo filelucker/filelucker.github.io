@@ -1,5 +1,5 @@
 ---
-import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADDITIONAL_TRAININGS, RECOGNITIONS, VOLUNTEER_WORK, CONTACT_INFO } from '../data/portfolioData';
+import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADDITIONAL_TRAININGS, EARLIER_FOUNDATIONAL_COURSES, RECOGNITIONS, VOLUNTEER_WORK, CONTACT_INFO } from '../data/portfolioData';
 ---
 
 <div class="space-y-6">
@@ -193,7 +193,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
         </svg>
         <span>Certifications & Professional Accreditations</span>
       </h3>
-      <span class="text-xs font-mono text-[var(--text-muted)]">Verified Industry & Technical Credentials</span>
+      <span class="text-xs font-mono text-[var(--text-muted)]">Technical, Security & Leadership Credentials</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -234,13 +234,25 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
     <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
       {ADDITIONAL_TRAININGS.map((item) => (
         <span class="px-3 py-1.5 rounded-lg bg-[var(--bg-main)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:border-emerald-500/50 hover:text-[var(--text-primary)] transition-colors flex items-center space-x-1.5">
-          <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
           </svg>
           <span>{item}</span>
         </span>
       ))}
     </div>
+
+    <details class="pt-3 border-t border-[var(--border-color)] font-mono text-xs group">
+      <summary class="cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)] font-semibold select-none list-none flex items-center space-x-1.5">
+        <span class="text-emerald-700 dark:text-emerald-400 transition-transform group-open:rotate-90 inline-block">▸</span>
+        <span>Other Earlier Training ({EARLIER_FOUNDATIONAL_COURSES.length} foundational & non-engineering courses)</span>
+      </summary>
+      <ul class="mt-2.5 pl-4 space-y-1 text-[11px] text-[var(--text-muted)]">
+        {EARLIER_FOUNDATIONAL_COURSES.map((course) => (
+          <li>• {course}</li>
+        ))}
+      </ul>
+    </details>
   </div>
 
   <!-- 7. Honors, Recognitions & Community Leadership -->
@@ -388,11 +400,11 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
             <div class="flex items-center space-x-2.5 font-mono">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 pulse-dot shrink-0"></span>
               <h4 class="font-bold text-xs sm:text-sm md:text-base text-[var(--text-primary)] tracking-wide">
-                Direct Transmission / Consultation Request
+                Direct Consultation Inquiry
               </h4>
             </div>
             <span class="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
-              ENCRYPTED DIRECT CHANNEL
+              DIRECT INQUIRY
             </span>
           </div>
 
@@ -489,7 +501,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
                 </svg>
-                <span>SEND TRANSMISSION</span>
+                <span>SEND MESSAGE</span>
               </button>
 
               <span class="text-[11px] text-slate-600 dark:text-slate-400 text-center sm:text-right font-mono">
@@ -546,7 +558,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
     // 1. Anti-Bot Honeypot Trap Check
     if (honeyField && honeyField.value.trim() !== '') {
       console.warn('Bot detected via honeypot trap.');
-      showStatus('success', '✓ Transmission received.');
+      showStatus('success', '✓ Message received.');
       directForm.reset();
       return;
     }
@@ -566,14 +578,14 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
     const cooldownRemaining = Math.ceil((60000 - (now - lastSent)) / 1000);
 
     if (now - lastSent < 60000 && cooldownRemaining > 0) {
-      showStatus('warning', `⚠ Rate limit active. Please wait ${cooldownRemaining}s before sending another transmission, or reach out on <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank">WhatsApp</a>.`);
+      showStatus('warning', `⚠ Rate limit active. Please wait ${cooldownRemaining}s before sending another message, or reach out on <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank">WhatsApp</a>.`);
       return;
     }
 
     const todayStr = new Date().toISOString().slice(0, 10);
     const countData = JSON.parse(localStorage.getItem(STORAGE_KEY_COUNT) || '{"date":"","count":0}');
     if (countData.date === todayStr && countData.count >= 5) {
-      showStatus('warning', '⚠ Daily transmission limit reached. Please contact directly via email (<a href="mailto:contact@moniruz.dev" class="underline font-bold">contact@moniruz.dev</a>) or <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank">WhatsApp</a>.');
+      showStatus('warning', '⚠ Daily inquiry limit reached. Please contact directly via email (<a href="mailto:contact@moniruz.dev" class="underline font-bold">contact@moniruz.dev</a>) or <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank">WhatsApp</a>.');
       return;
     }
 
@@ -607,7 +619,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
       </svg>
-      <span>ENCRYPTING & DISPATCHING...</span>
+      <span>SENDING MESSAGE...</span>
     `;
 
     try {
@@ -632,7 +644,7 @@ import { SKILLS_MATRIX, OPEN_SOURCE_PACKAGES, WORK_TIMELINE, CERTIFICATIONS, ADD
       const result = await response.json();
 
       if (response.ok || result.success === "true" || result.success === true) {
-        showStatus('success', '✓ Transmission successfully delivered to Md Moniruzzaman! You will receive a response within 24 hours.');
+        showStatus('success', '✓ Message sent to Md Moniruzzaman! You will receive a response within 24 hours.');
         
         // Record rate limit timestamps
         localStorage.setItem(STORAGE_KEY_LAST, String(Date.now()));
