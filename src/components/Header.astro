@@ -23,10 +23,9 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
             <a href="/" class="font-extrabold text-base sm:text-lg tracking-tight text-[var(--text-primary)] hover:text-emerald-500 transition-colors whitespace-nowrap shrink-0">
               Md Moniruzzaman
             </a>
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-semibold whitespace-nowrap shrink-0">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold whitespace-nowrap shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 pulse-dot"></span>
-              <span class="hidden sm:inline">ACTIVE FOR CONSULTING</span>
-              <span class="sm:hidden">ACTIVE</span>
+              <span>OPEN TO CONSULT</span>
             </span>
           </div>
           <p class="text-[11px] text-[var(--text-muted)] font-mono truncate hidden md:block" title="Senior Mobile Engineer & Systems Architect | Mobile AI Engineer | POS & Fintech Specialist">
@@ -99,9 +98,10 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
           title="Download Resume (PDF)"
           class="sm:hidden w-9 h-9 flex items-center justify-center rounded-lg text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer shrink-0 active:scale-95"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
           </svg>
+          <span class="sr-only">Download Resume (PDF)</span>
         </a>
 
         <!-- Desktop Resume Download CTA -->
@@ -199,19 +199,19 @@ const mobileInactiveClass = "mobile-tab-btn shrink-0 px-3 py-1.5 text-center rou
   const TAB_META: Record<string, { title: string; description: string }> = {
     'overview-tab': {
       title: 'Md Moniruzzaman | Senior Mobile Engineer & Systems Architect',
-      description: 'Portfolio & System Architecture Playbook of Md Moniruzzaman. Senior Mobile Engineer & Systems Architect specializing in high-concurrency fintech platforms (1M+ installs), Point of Sale (POS) hardware fleets (10K+ terminals), PCI-DSS v4.0.1 security, and applied Mobile AI.'
+      description: 'Senior Mobile Engineer & Systems Architect specializing in Fintech (1M+ installs), POS fleets (10K+ terminals), PCI-DSS v4.0.1, and applied Mobile AI.'
     },
     'flagship-tab': {
       title: 'Flagship Projects & Architectures | Md Moniruzzaman',
-      description: 'Flagship production mobile architectures by Md Moniruzzaman: MYCash DFS (1M+ installs), DGePay (10K+ POS terminals), Sarkari Kroy Dorpon (CPTU e-GP), UNICEF Adolescent Health, Visual Compliance, and praniSheba IoT.'
+      description: 'Flagship mobile systems by Md Moniruzzaman: MYCash (1M+ installs), DGePay (10K+ POS terminals), CPTU e-GP, UNICEF Health, Visual Compliance & praniSheba.'
     },
     'skills-tab': {
       title: 'Skills Matrix & Career Timeline | Md Moniruzzaman',
-      description: 'Technical skills matrix, open-source packages, verified certifications (PCI-DSS v4.0.1, Claude AI, CCNA), and 8+ years engineering timeline of Md Moniruzzaman.'
+      description: 'Technical skills matrix, open-source packages, certifications (PCI-DSS v4.0.1, Claude AI, CCNA), and 8+ years engineering timeline of Md Moniruzzaman.'
     },
     'playbook-tab': {
       title: 'System Architecture Playbook | Md Moniruzzaman',
-      description: 'System Architecture Playbook: Architectural Decision Records (ADRs), system latency benchmarks, hardware abstraction layers, and offline-first SQLite WAL patterns.'
+      description: 'System Architecture Playbook: Architectural Decision Records (ADRs), device benchmarks, hardware abstraction layers, and offline-first SQLite WAL patterns.'
     }
   };
 
