@@ -1,0 +1,43 @@
+---
+import { OPEN_SOURCE_PACKAGES } from '../../data/projects';
+---
+
+<div class="space-y-4">
+  <h3 class="text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
+    <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+    </svg>
+    <span>Open Source & Pub.dev Ecosystem</span>
+  </h3>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {OPEN_SOURCE_PACKAGES.map((pkg) => (
+      <div class="terminal-card p-5 space-y-3 border border-[var(--border-color)] flex flex-col justify-between hover:border-cyan-500/40 transition-colors">
+        <div>
+          <div class="flex items-center justify-between font-mono text-xs mb-2">
+            <span class="text-cyan-700 dark:text-cyan-400 font-bold">{pkg.platform}</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold">{pkg.downloads}</span>
+          </div>
+
+          <h4 class="text-lg font-bold text-[var(--text-primary)] font-mono mb-2">{pkg.name}</h4>
+          <p class="text-xs text-[var(--text-secondary)] font-mono leading-relaxed">{pkg.description}</p>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--border-color)] flex justify-between items-center font-mono text-xs">
+          <span class="text-emerald-700 dark:text-emerald-400 font-bold">{pkg.stars}</span>
+          <a
+            href={pkg.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 font-bold flex items-center space-x-1"
+          >
+            <span>{pkg.link.includes('github.com') ? 'View Repository' : 'View on Pub.dev'}</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

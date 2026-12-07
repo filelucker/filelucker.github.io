@@ -1,0 +1,51 @@
+---
+---
+
+<div
+  id="game404-summary-card"
+  class="hidden terminal-card p-5 sm:p-6 border border-[var(--border-color)] space-y-5"
+>
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+    <div class="space-y-1">
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent-emerald)] font-semibold">
+        Run Score Summary
+      </div>
+      <div class="flex items-baseline gap-3">
+        <span id="game404-summary-total" class="text-3xl sm:text-4xl font-extrabold font-mono text-[var(--text-primary)]">
+          0
+        </span>
+        <span class="text-xs font-mono text-[var(--text-muted)]">POINTS</span>
+        <span
+          id="game404-best-badge"
+          class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30"
+        >
+          Personal Best: 0
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+      <div class="px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)]">
+        <div id="game404-break-skills" class="text-sm sm:text-base font-bold font-mono text-[var(--text-primary)]">+0</div>
+        <div class="text-[10px] font-mono text-[var(--text-muted)]">Skills (×100)</div>
+      </div>
+      <div class="px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)]">
+        <div id="game404-break-gate" class="text-sm sm:text-base font-bold font-mono text-[var(--text-primary)]">+0</div>
+        <div class="text-[10px] font-mono text-[var(--text-muted)]">Finish Gate</div>
+      </div>
+      <div class="px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)]">
+        <div id="game404-break-lives" class="text-sm sm:text-base font-bold font-mono text-[var(--text-primary)]">+0</div>
+        <div class="text-[10px] font-mono text-[var(--text-muted)]">Lives (×200)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <div class="text-xs font-mono text-[var(--text-secondary)] font-semibold">
+      Skills Caught This Run
+    </div>
+    <div id="game404-collected-list" class="flex flex-wrap gap-2">
+      <span class="text-xs font-mono text-[var(--text-muted)]">No skills caught yet—try jumping for the floating icons!</span>
+    </div>
+  </div>
+</div>

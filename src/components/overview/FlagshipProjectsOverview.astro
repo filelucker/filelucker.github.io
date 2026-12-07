@@ -1,5 +1,5 @@
 ---
-import { FLAGSHIP_PROJECTS } from '../data/portfolioData';
+import { FLAGSHIP_PROJECTS } from '../../data/projects';
 
 const FEATURED_OVERVIEW_PROJECTS = FLAGSHIP_PROJECTS.slice(0, 6);
 const totalProjectsCount = FLAGSHIP_PROJECTS.length;
@@ -146,23 +146,3 @@ const totalProjectsCount = FLAGSHIP_PROJECTS.length;
   )}
 
 </section>
-
-<script>
-  // Link project cards to specific project section in Flagship Deep Dive tab
-  const projectBtns = document.querySelectorAll('[data-open-project]');
-  projectBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const projectId = btn.getAttribute('data-open-project');
-      const flagshipTabBtn = document.querySelector('[data-tab-target="flagship-tab"]');
-      if (flagshipTabBtn instanceof HTMLElement) {
-        flagshipTabBtn.click();
-        if (projectId) {
-          requestAnimationFrame(() => {
-            const targetCard = document.getElementById(`project-${projectId}`);
-            targetCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-        }
-      }
-    });
-  });
-</script>

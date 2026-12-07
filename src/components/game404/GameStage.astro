@@ -1,0 +1,153 @@
+---
+---
+
+<div class="space-y-3">
+  <div
+    id="game404-stage"
+    class="relative w-full h-[min(62vh,460px,78vw)] min-h-[300px] rounded-3xl overflow-hidden border border-slate-700/70 dark:border-slate-700/80 bg-[#090e26] shadow-2xl shadow-slate-900/20 dark:shadow-black/50 select-none touch-manipulation"
+  >
+    <canvas
+      id="game404-canvas"
+      class="block w-full h-full cursor-pointer"
+      aria-label="404 Dhaka runner game. Tap or press Space to jump, press twice to double jump."
+    ></canvas>
+
+    <!-- Top-Left HUD: 3 Hearts -->
+    <div
+      id="game404-hearts"
+      class="pointer-events-none absolute top-4 left-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/10"
+      aria-label="Lives remaining"
+    >
+      {[0, 1, 2].map(() => (
+        <svg class="heart-icon w-4 h-4 text-rose-500 drop-shadow-[0_0_6px_rgba(244,63,94,0.6)] transition-all duration-200" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      ))}
+    </div>
+
+    <!-- Top-Right HUD: Speed Pill + Score Pill + Mute Toggle -->
+    <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+      <div
+        id="game404-speed-pill"
+        class="hidden pointer-events-none items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-950/65 backdrop-blur-md border border-cyan-400/25 text-xs font-mono font-bold text-cyan-300 shadow-lg"
+      >
+        <span aria-hidden="true">⚡</span>
+        <span id="game404-hud-speed">1.0x</span>
+      </div>
+
+      <div
+        id="game404-score-pill"
+        class="pointer-events-none flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/65 backdrop-blur-md border border-white/15 text-xs font-mono font-bold text-amber-200 shadow-lg"
+      >
+        <span aria-hidden="true">✨</span>
+        <span id="game404-hud-skills">0 Skills</span>
+        <span class="text-white/40">·</span>
+        <span id="game404-hud-score" class="text-white">0</span>
+      </div>
+
+      <button
+        id="game404-mute-btn"
+        type="button"
+        class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-950/65 hover:bg-slate-900/90 backdrop-blur-md border border-white/15 text-slate-200 hover:text-white transition-colors cursor-pointer"
+        aria-label="Toggle sound effects"
+        title="Toggle sound effects"
+      >
+        <svg id="game404-icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="game404-icon-sound-off" class="w-4 h-4 hidden text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Start Overlay -->
+    <div
+      id="game404-start-overlay"
+      class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/25 transition-opacity duration-200"
+    >
+      <button
+        id="game404-start-btn"
+        type="button"
+        class="game404-bob group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-extrabold text-base sm:text-lg tracking-tight shadow-[0_0_32px_rgba(251,191,36,0.55)] border-2 border-amber-200/80 transition-transform active:scale-95 cursor-pointer"
+      >
+        <span class="text-sm sm:text-base transition-transform group-hover:translate-x-0.5" aria-hidden="true">▶</span>
+        <span>Start Game</span>
+      </button>
+      <p class="mt-3 px-3 py-1 rounded-full bg-slate-950/60 backdrop-blur-sm text-[11px] sm:text-xs font-mono text-slate-200">
+        Press Space or Tap to jump · Double-jump mid-air
+      </p>
+    </div>
+
+    <!-- End Overlay -->
+    <div
+      id="game404-end-overlay"
+      class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-4 bg-slate-950/55 backdrop-blur-[2px] text-center"
+    >
+      <div class="max-w-sm w-full rounded-2xl bg-slate-900/90 border border-white/15 p-5 sm:p-6 shadow-2xl space-y-3">
+        <div id="game404-end-badge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+          Run Ended
+        </div>
+        <h2 id="game404-end-title" class="text-xl sm:text-2xl font-extrabold text-white">
+          Oops, you tripped!
+        </h2>
+        <p id="game404-end-subtitle" class="text-xs sm:text-sm text-slate-300">
+          You caught 0 skills and scored 0 points.
+        </p>
+        <div class="pt-1 flex items-center justify-center gap-3">
+          <button
+            id="game404-retry-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition-transform active:scale-95 cursor-pointer"
+          >
+            <span aria-hidden="true">↻</span>
+            <span>Play Again</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Center Skill Unlock Toast -->
+    <div
+      id="game404-toast"
+      class="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-0 translate-y-3 transition-all duration-250 max-w-[92%]"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 shadow-xl text-xs sm:text-sm whitespace-nowrap">
+        <span id="game404-toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="game404-toast-title" class="font-bold text-white">Skill Unlocked!</span>
+        <span class="hidden sm:inline text-white/35">·</span>
+        <span id="game404-toast-tagline" class="hidden sm:inline text-slate-300">Keep running!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Control Hint Bar -->
+  <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--text-muted)] text-center">
+    <span>Tap or <kbd class="px-1.5 py-0.5 rounded border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] font-semibold">Space</kbd> = Jump</span>
+    <span aria-hidden="true">·</span>
+    <span>Twice = Double Jump</span>
+    <span aria-hidden="true">·</span>
+    <span>Catch icons to unlock skills</span>
+  </div>
+</div>
+
+<style>
+  @keyframes game404Bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .game404-bob {
+    animation: game404Bob 1.9s ease-in-out infinite;
+  }
+  :global(.heart-lost) {
+    opacity: 0.25;
+    transform: scale(0.85);
+    filter: grayscale(1);
+  }
+</style>

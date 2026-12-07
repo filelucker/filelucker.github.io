@@ -1,0 +1,123 @@
+---
+import { NAV_TABS } from '../../data/siteMeta';
+
+interface Props {
+  activeTab?: string;
+}
+
+const { activeTab = 'overview-tab' } = Astro.props;
+
+const desktopActiveClass =
+  'tab-btn px-2.5 py-1.5 rounded-md font-bold transition-all text-emerald-600 dark:text-emerald-400 bg-[var(--bg-card)] shadow-xs border border-[var(--border-color)] cursor-pointer whitespace-nowrap text-[11px]';
+const desktopInactiveClass =
+  'tab-btn px-2.5 py-1.5 rounded-md font-medium transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer whitespace-nowrap text-[11px]';
+
+const mobileActiveClass =
+  'mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-bold transition-all bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-pointer text-xs whitespace-nowrap';
+const mobileInactiveClass =
+  'mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-medium transition-all text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer text-xs whitespace-nowrap';
+---
+
+<header class="sticky top-0 z-50 glass-panel border-b border-[var(--border-color)] transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-3">
+      <!-- Brand & Title -->
+      <div class="flex items-center min-w-0 flex-1 overflow-hidden">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <a href="/" class="font-extrabold text-base sm:text-lg tracking-tight text-[var(--text-primary)] hover:text-emerald-500 transition-colors whitespace-nowrap shrink-0">
+              Md Moniruzzaman
+            </a>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold whitespace-nowrap shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 pulse-dot"></span>
+              <span>OPEN TO CONSULT</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-[var(--text-muted)] font-mono truncate hidden md:block" title="Senior Mobile Engineer & Systems Architect | Mobile AI Engineer | POS & Fintech Specialist">
+            Senior Mobile & AI Systems Architect • POS & Fintech
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls & Navigation -->
+      <div class="flex items-center gap-2 shrink-0">
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center space-x-1 font-mono text-[11px] bg-[var(--bg-main)] p-1 rounded-lg border border-[var(--border-color)] shrink-0">
+          {NAV_TABS.map((tab) => (
+            <a
+              href={tab.href}
+              data-tab-target={tab.id}
+              aria-current={activeTab === tab.id ? 'page' : undefined}
+              class={activeTab === tab.id ? desktopActiveClass : desktopInactiveClass}
+            >
+              {tab.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle Theme"
+          class="w-9 h-9 flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)] transition-colors border border-[var(--border-color)] cursor-pointer shrink-0"
+        >
+          <svg id="theme-toggle-light-icon" class="hidden w-4 h-4 sm:w-4.5 sm:h-4.5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+          </svg>
+          <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4 sm:w-4.5 sm:h-4.5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Resume Download CTA -->
+        <a
+          id="open-resume-modal-mobile"
+          href="/Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf"
+          download="Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf"
+          aria-label="Download Resume PDF"
+          title="Download Resume (PDF)"
+          class="sm:hidden w-9 h-9 flex items-center justify-center rounded-lg text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer shrink-0 active:scale-95"
+        >
+          <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span class="sr-only">Download Resume (PDF)</span>
+        </a>
+
+        <!-- Desktop Resume Download CTA -->
+        <a
+          id="open-resume-modal"
+          href="/Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf"
+          download="Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf"
+          class="hidden sm:inline-flex items-center justify-center space-x-1.5 h-9 px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-500/20 active:scale-95 cursor-pointer shrink-0"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span class="whitespace-nowrap">RESUME (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile & Tablet Navigation -->
+  <nav aria-label="Mobile navigation" class="xl:hidden border-t border-[var(--border-color)] bg-[var(--bg-main)] px-2 sm:px-4 py-1.5">
+    <div class="flex items-center gap-1.5 font-mono text-xs overflow-x-auto no-scrollbar py-0.5">
+      {NAV_TABS.map((tab) => (
+        <a
+          href={tab.href}
+          data-tab-target={tab.id}
+          aria-current={activeTab === tab.id ? 'page' : undefined}
+          class={activeTab === tab.id ? mobileActiveClass : mobileInactiveClass}
+        >
+          {tab.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  import { initHeaderController } from '../../lib/navigation/headerController';
+  initHeaderController();
+</script>

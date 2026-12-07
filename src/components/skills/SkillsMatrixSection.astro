@@ -1,0 +1,40 @@
+---
+import { SKILLS_MATRIX } from '../../data/skills';
+---
+
+<div class="space-y-4">
+  <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
+    <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+    </svg>
+    <span>Technical Skills Matrix</span>
+  </h3>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+    {SKILLS_MATRIX.map((cat) => (
+      <div class="terminal-card p-4 sm:p-6 space-y-4 border border-[var(--border-color)]">
+        <div class="flex items-center justify-between pb-3 border-b border-[var(--border-color)] font-mono">
+          <h4 class="text-base font-bold text-emerald-500">{cat.category}</h4>
+          <span class="text-xs text-[var(--text-muted)]">CORE SPECS</span>
+        </div>
+
+        <div class="space-y-3 font-mono text-xs">
+          {cat.skills.map((skill) => (
+            <div class="p-3 rounded bg-[var(--bg-main)] border border-[var(--border-color)] space-y-1">
+              <div class="flex flex-wrap justify-between items-baseline gap-1">
+                <span class="font-bold text-[var(--text-primary)] flex items-center">
+                  {skill.isCore && <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2 shrink-0"></span>}
+                  <span>{skill.name}</span>
+                </span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
+                  {skill.level}
+                </span>
+              </div>
+              <p class="text-[11px] text-[var(--text-muted)]">{skill.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

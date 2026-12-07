@@ -1,0 +1,43 @@
+---
+import GameStage from './GameStage.astro';
+import RunSummaryCard from './RunSummaryCard.astro';
+import GameUtilityBar from './GameUtilityBar.astro';
+---
+
+<section class="w-full max-w-5xl mx-auto space-y-6 animate-fadeIn">
+  <div class="text-center space-y-3">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] shadow-xs">
+      <span class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+      <span>Broken Link · 404</span>
+    </div>
+
+    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+      This page got lost, but the run goes on!
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+      Take a quick twilight sprint through Dhaka. Catch skill icons along the way to rack up points—or jump straight back using the links below.
+    </p>
+  </div>
+
+  <GameStage />
+  <RunSummaryCard />
+  <GameUtilityBar />
+</section>
+
+<script>
+  let cleanup: (() => void) | null = null;
+
+  async function bootGame() {
+    const { mountNotFoundGame } = await import('../../lib/game404/index');
+    cleanup = mountNotFoundGame();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { void bootGame(); }, { once: true });
+  } else {
+    void bootGame();
+  }
+
+  window.addEventListener('beforeunload', () => cleanup?.());
+</script>

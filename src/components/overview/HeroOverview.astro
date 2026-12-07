@@ -1,5 +1,5 @@
 ---
-import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/portfolioData';
+import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../../data/profile';
 ---
 
 <section class="py-4 lg:py-6 border-b border-[var(--border-color)]">
@@ -111,6 +111,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
         <!-- Copy Email Button -->
         <button 
           id="copy-email-btn"
+          data-copy-email={CONTACT_INFO.email}
           class="inline-flex items-center space-x-1.5 px-3 py-2.5 rounded-lg font-mono text-xs text-[var(--text-muted)] hover:text-emerald-500 transition-colors cursor-pointer max-w-full"
           title="Click to copy email address"
         >
@@ -272,45 +273,7 @@ import { HERO_METRICS, INDUSTRY_ROLE_PROFILES, CONTACT_INFO } from '../data/port
 
 </section>
 
-<script is:inline define:vars={{ contactEmail: CONTACT_INFO.email }}>
-  // Copy Email Script
-  const copyBtn = document.getElementById('copy-email-btn');
-  const emailText = document.getElementById('email-text');
-
-  copyBtn?.addEventListener('click', () => {
-    navigator.clipboard.writeText(contactEmail).then(() => {
-      if (emailText) {
-        const originalText = emailText.textContent;
-        emailText.textContent = 'COPIED TO CLIPBOARD!';
-        emailText.classList.add('text-emerald-700', 'dark:text-emerald-400', 'font-bold');
-        setTimeout(() => {
-          emailText.textContent = originalText;
-          emailText.classList.remove('text-emerald-700', 'dark:text-emerald-400', 'font-bold');
-        }, 2000);
-      }
-    });
-  });
-
-  // Hero CTA to Tab Switcher
-  const flagshipBtn = document.querySelectorAll('[data-tab-trigger="flagship-tab"]');
-  flagshipBtn.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const flagshipTabBtn = document.querySelector('[data-tab-target="flagship-tab"]');
-      if (flagshipTabBtn instanceof HTMLElement) {
-        flagshipTabBtn.click();
-      }
-    });
-  });
-
-  // Direct Consult / Contact CTA -> switch to skills tab & scroll to form
-  const heroContactBtn = document.getElementById('hero-contact-cta');
-  heroContactBtn?.addEventListener('click', () => {
-    const skillsTabBtn = document.querySelector('[data-tab-target="skills-tab"]');
-    if (skillsTabBtn instanceof HTMLElement) {
-      skillsTabBtn.click();
-      requestAnimationFrame(() => {
-        document.getElementById('contact-form-container')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }
-  });
+<script>
+  import { initOverviewController } from '../../lib/overview/overviewController';
+  initOverviewController();
 </script>

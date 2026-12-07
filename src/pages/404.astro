@@ -1,80 +1,28 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import SeoHead from '../components/layout/SeoHead.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import NotFoundGame from '../components/game404/NotFoundGame.astro';
 import '../styles/global.css';
 ---
 
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page Not Found | Md Moniruzzaman</title>
-    <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#f8fafc" />
-
-    <!-- Google Analytics (GA4) -->
-    <GoogleAnalytics />
-
-    <!-- Favicon & App Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-    <script is:inline>
-      // Theme initialization to prevent flicker (defaults to light theme)
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('color-theme')) {
-          return localStorage.getItem('color-theme');
-        }
-        return 'light';
-      })();
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#090d16');
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f8fafc');
-      }
-
-      // Single-Page Application (SPA) redirect helper for GitHub Pages
-      const path = window.location.pathname.replace(/^\/|\/$/g, '');
-      const validTabs = ['overview', 'flagship', 'projects', 'skills', 'timeline', 'playbook', 'deep-dives'];
-      if (validTabs.includes(path)) {
-        window.location.replace('/' + path + '/');
-      }
-    </script>
-  </head>
+  <SeoHead
+    title="Page Not Found | Md Moniruzzaman"
+    robots="noindex, follow"
+    enableSpaRedirect={true}
+  />
 
   <body class="min-h-screen flex flex-col cyber-grid relative selection:bg-emerald-500 selection:text-white">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-600 focus:text-white focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg">
       Skip to main content
     </a>
+
     <Header activeTab="overview-tab" />
 
-    <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center text-center space-y-6 focus:outline-none">
-      <div class="terminal-card p-10 max-w-lg border border-[var(--border-color)] space-y-4">
-        <div class="text-6xl font-bold font-mono text-emerald-500">404</div>
-        <h1 class="text-2xl font-bold font-mono text-[var(--text-primary)]">ROUTE NOT FOUND</h1>
-        <p class="text-xs font-mono text-[var(--text-secondary)] leading-relaxed">
-          The requested system route does not exist or has been decommissioned.
-        </p>
-        <div class="pt-4">
-          <a 
-            href="/"
-            class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-500/20"
-          >
-            <span>RETURN TO OVERVIEW</span>
-          </a>
-        </div>
-      </div>
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col items-center justify-center focus:outline-none">
+      <NotFoundGame />
     </main>
 
     <Footer />
