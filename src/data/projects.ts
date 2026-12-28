@@ -1,4 +1,4 @@
-import type { OpenSourcePackageItem, ProjectItem } from './types';
+import type { OpenSourcePackageItem, ProductionAppItem, ProjectItem } from './types';
 
 export const FLAGSHIP_PROJECTS: ProjectItem[] = [
   {
@@ -230,5 +230,43 @@ export const OPEN_SOURCE_PACKAGES: OpenSourcePackageItem[] = [
     description:
       'Official shurjoPay Android plugin connecting merchants to the payment gateway, managing automated token acquisition, checkout lifecycle, and transaction verification.',
     link: 'https://github.com/shurjopay-plugins/sp-plugin-android',
+  },
+];
+
+export const GOOGLE_PLAY_DEV_URL =
+  'https://play.google.com/store/apps/developer?id=Md.+Moniruzzaman';
+
+export const INDEPENDENT_APPS: ProductionAppItem[] = [
+  {
+    id: 'sanchoy-tracker',
+    title: 'Sanchoy Tracker',
+    category: 'Android Finance Utility',
+    badge: 'Offline-first',
+    description:
+      'AES-256 SQLCipher-encrypted personal finance and net worth tracker for Bangladesh (Sanchayapatra, DPS, FDR, gold, MFS, stocks) with NBR Section 44 tax rebate math, PDF reports, AIT/TDS, and Zakat calculation.',
+    tags: ['SQLCipher', 'AES-256', 'PDF Reports', 'Bilingual'],
+    appLinks: [
+      {
+        type: 'playstore',
+        url: 'https://play.google.com/store/apps/details?id=com.sanchoy.tracker',
+        label: 'Google Play',
+      },
+    ],
+  },
+  {
+    id: 'sim-offers-bd',
+    title: 'SIM Offers BD',
+    category: 'Android Utility',
+    badge: 'Ad-free',
+    description:
+      'Offline-first bilingual comparator for mobile data, minute, combo, and SMS packs across GP, Cirkel (Robi), Banglalink, and Teletalk, with automatic value-per-GB calculation and one-tap USSD dial/copy.',
+    tags: ['Offline-first', 'USSD', 'Bilingual', 'Dark Mode'],
+    appLinks: [
+      {
+        type: 'playstore',
+        url: 'https://play.google.com/store/apps/details?id=com.simoffersbd.app',
+        label: 'Google Play',
+      },
+    ],
   },
 ];

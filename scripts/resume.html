@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Md Moniruzzaman — Senior Mobile Engineer &amp; Systems Architect</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.32in 0.42in 0.32in 0.42in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #111317;
+      background: #ffffff;
+      font-size: 8.2pt;
+      line-height: 1.29;
+      hyphens: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .mono {
+      font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1.5px solid #111317;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .header-left h1 {
+      font-size: 19pt;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: #111317;
+    }
+
+    .header-left .tagline {
+      margin-top: 2px;
+      font-size: 8.6pt;
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 7.7pt;
+      line-height: 1.4;
+      color: #4a5260;
+      white-space: nowrap;
+    }
+
+    .header-right a {
+      color: #0f766e;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 7.7pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f766e;
+      border-bottom: 1px solid #d5dbe2;
+      padding-bottom: 2px;
+      margin-bottom: 4.5px;
+    }
+
+    p.summary {
+      font-size: 8.15pt;
+      line-height: 1.36;
+      color: #272d37;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .skill-row {
+      display: table-row;
+    }
+
+    .skill-label {
+      display: table-cell;
+      width: 122px;
+      padding: 1px 8px 1px 0;
+      font-weight: 700;
+      font-size: 7.8pt;
+      color: #111317;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .skill-val {
+      display: table-cell;
+      padding: 1px 0;
+      font-size: 7.8pt;
+      color: #2d3440;
+      vertical-align: top;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-size: 8.7pt;
+      font-weight: 700;
+      color: #111317;
+    }
+
+    .entry-title .muted-role {
+      font-weight: 500;
+      color: #4a5260;
+      font-size: 7.8pt;
+    }
+
+    .entry-date {
+      font-size: 7.5pt;
+      color: #4a5260;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 7.9pt;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 0.5px;
+    }
+
+    .entry-sub .loc {
+      font-weight: 400;
+      color: #525b68;
+      font-size: 7.5pt;
+      white-space: nowrap;
+    }
+
+    .stack-line {
+      font-size: 7.3pt;
+      color: #525b68;
+      margin-top: 1px;
+      margin-bottom: 1.5px;
+    }
+
+    ul.bullets {
+      padding-left: 13px;
+      margin-top: 1.5px;
+    }
+
+    ul.bullets li {
+      font-size: 7.95pt;
+      line-height: 1.3;
+      color: #272d37;
+      margin-bottom: 1.2px;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Links inline */
+    .inline-links {
+      font-size: 8pt;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .inline-links span.sep {
+      color: #9aa3b0;
+      margin: 0 3px;
+    }
+
+    /* Two-column compact blocks */
+    .two-col {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .two-col-cell {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+      padding-right: 12px;
+    }
+
+    .two-col-cell:last-child {
+      padding-right: 0;
+      padding-left: 12px;
+    }
+
+    .compact-item {
+      margin-bottom: 3.5px;
+      font-size: 7.9pt;
+      line-height: 1.29;
+    }
+
+    .compact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-item .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .compact-item strong {
+      color: #111317;
+    }
+
+    .compact-item .sub {
+      color: #4a5260;
+      font-size: 7.6pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .metrics-strip {
+      display: table;
+      width: 100%;
+      border-top: 1px solid #d5dbe2;
+      border-bottom: 1px solid #d5dbe2;
+      padding: 4.5px 0;
+      margin-bottom: 8px;
+    }
+
+    .metric-cell {
+      display: table-cell;
+      width: 25%;
+      padding-right: 8px;
+      vertical-align: top;
+    }
+
+    .metric-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111317;
+      line-height: 1.15;
+    }
+
+    .metric-lbl {
+      font-size: 7.2pt;
+      color: #525b68;
+      margin-top: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <header>
+    <div class="header-left">
+      <h1>Md Moniruzzaman</h1>
+      <div class="tagline">Senior Mobile Engineer: Banking, POS, and Edge AI</div>
+    </div>
+    <div class="header-right">
+      <div>Dhaka, Bangladesh (UTC+6)</div>
+      <div><a href="mailto:contact@moniruz.dev">contact@moniruz.dev</a> &nbsp;|&nbsp; <span class="mono">+8801721915013</span></div>
+      <div>
+        <a href="https://moniruz.dev">moniruz.dev</a> &nbsp;|&nbsp;
+        <a href="https://github.com/filelucker">GitHub</a> &nbsp;|&nbsp;
+        <a href="https://www.linkedin.com/in/mon000">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      Senior Mobile Engineer and Systems Architect with <strong>8+ years</strong> building banking, Point of Sale (POS), and offline-first mobile systems in Kotlin, Flutter, Swift, React Native, and C++. Led production platforms serving <strong>1M+ consumer installs</strong>, <strong>10K+ active merchant POS terminals</strong> across 45+ hardware models, and <strong>100K+ field and procurement users</strong>. Experienced in PCI-DSS v4.0.1 compliance, hardware-backed cryptography (TEE / Secure Enclave), SQLite WAL sync queues, and on-device computer vision.
+    </p>
+  </section>
+
+  <div class="metrics-strip">
+    <div class="metric-cell">
+      <div class="metric-num mono">1M+</div>
+      <div class="metric-lbl">Consumer installs (MYCash)</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-num mono">10K+</div>
+      <div class="metric-lbl">POS terminals (45+ models)</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-num mono">99.98%</div>
+      <div class="metric-lbl">Crash-free stability (MYCash)</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-num mono">-30%</div>
+      <div class="metric-lbl">Latency via C++ NDK bridge</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <div class="skill-label">Languages</div>
+        <div class="skill-val">Kotlin, Dart, Java, Swift, C/C++ (NDK), C#, Rust, SQL, Bash</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Mobile &amp; Cross-Platform</div>
+        <div class="skill-val">Android SDK, Jetpack Compose, Coroutines, Flow, Hilt, WorkManager, Flutter (BLoC, FFI, Isolates), SwiftUI, React Native, Xamarin</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">POS &amp; Hardware HAL</div>
+        <div class="skill-val">Sunmi / Pax / Ingenico / Verifone / Telpo SDKs, ESC/POS Thermal Printing (BLE, USB OTG, Serial RS232), EMVCo QR, NFC (ISO 14443), Optical Biometrics</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Security &amp; Architecture</div>
+        <div class="skill-val">PCI-DSS v4.0.1, Hardware Keystore / TEE, Secure Enclave, AES-256 GCM, SQLCipher, ISO 8583 / 20022, OAuth2 / PKCE, Clean / MVI, ProGuard / R8</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Data &amp; Offline Sync</div>
+        <div class="skill-val">SQLite WAL, Room, Drift, Realm, Protocol Buffers, CRDTs, Store-and-Forward Queues, Firebase, REST, gRPC, SSE / WebSockets</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Mobile AI &amp; Edge Vision</div>
+        <div class="skill-val">OpenCV, ML Kit, LiteRT (TFLite), ONNX Mobile (INT8/FP16), CoreML / Metal, Streaming LLM UX, Tool Use &amp; Local Fallbacks</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">DevOps, QA &amp; Cloud</div>
+        <div class="skill-val">GitHub Actions, GitLab CI, Bitrise, Fastlane, Jenkins, JUnit, Mockito, Espresso, Detekt, SonarQube, Android Profiler, Crashlytics, Docker, AWS (S3, EC2, Lambda)</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Senior App Developer</div>
+        <div class="entry-date mono">Jan 2025 - Present</div>
+      </div>
+      <div class="entry-sub">
+        <span>DG INFOTECH LTD (DGePay, Concern of Dipon Group)</span>
+        <span class="loc">Dhaka, Bangladesh</span>
+      </div>
+      <div class="stack-line mono">Flutter · Dart · React Native · Android · iOS · C++ · PCI-DSS v4.0.1 · POS HAL</div>
+      <ul class="bullets">
+        <li>Led end-to-end development of DGePay Bekti and Saudagor / Bebshayi apps, scaling the active fleet to <strong>10,000+ merchant POS terminals</strong> and <strong>5,000+ consumer accounts</strong>.</li>
+        <li>Managed client relationships and enterprise rollouts, accelerating merchant terminal adoption by <strong>25% within 6 months</strong>.</li>
+        <li>Maintained <strong>PCI-DSS v4.0.1</strong> compliant payment operations with <strong>99.9% uptime</strong> across the national White Label Merchant Acquiring network.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">App Developer</div>
+        <div class="entry-date mono">Aug 2023 - Dec 2024</div>
+      </div>
+      <div class="entry-sub">
+        <span>DG INFOTECH LTD (DGePay, Concern of Dipon Group)</span>
+        <span class="loc">Dhaka, Bangladesh</span>
+      </div>
+      <div class="stack-line mono">Flutter · React Native · Kotlin · Java · Mobile POS · Interoperable QR · Clean Architecture</div>
+      <ul class="bullets">
+        <li>Digitized POS checkout and QR workflows across <strong>1,000+ retail and restaurant terminals</strong> during early nationwide rollout.</li>
+        <li>Built multi-channel interoperable payment acquiring (Dynamic EMVCo QR, digital wallet, bank transfer) with one-tap merchant flows.</li>
+        <li>Cut app crash rate by <strong>30%</strong> through improved QA processes, profiling, and clean architectural refactoring.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Sr. Software Engineer</div>
+        <div class="entry-date mono">Dec 2022 - Jul 2023</div>
+      </div>
+      <div class="entry-sub">
+        <span>shurjoMukhi Limited</span>
+        <span class="loc">Dhaka, Bangladesh</span>
+      </div>
+      <div class="stack-line mono">Kotlin · Java · Flutter · iOS · Payment Gateway SDKs · Performance Profiling</div>
+      <ul class="bullets">
+        <li>Architected and maintained shurjoPay payment gateway applications and plugins across Android, iOS, Web, and Desktop.</li>
+        <li>Set coding standards and review practices, achieving <strong>95% on-time sprint delivery</strong> while mentoring <strong>5+ developers</strong>.</li>
+        <li>Reduced startup and screen load time by <strong>20%</strong> and cut manual reporting effort by <strong>40%</strong> through automation.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Software Engineer</div>
+        <div class="entry-date mono">Jan 2021 - Nov 2022</div>
+      </div>
+      <div class="entry-sub">
+        <span>Dnet - A Social Enterprise</span>
+        <span class="loc">Dhaka, Bangladesh</span>
+      </div>
+      <div class="stack-line mono">Android SDK · Flutter · Room DB · SQLite WAL · Offline-First Sync · REST APIs</div>
+      <ul class="bullets">
+        <li>Built UNICEF's Adolescent Health and Kala-azar epidemic tracking mobile apps supporting <strong>100,000+ users</strong> nationwide.</li>
+        <li>Engineered crash-safe offline-first data capture and synchronization for remote areas without internet connectivity.</li>
+        <li>Shortened bug resolution cycles by <strong>40%</strong> through structured QA and direct collaboration with international stakeholders.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Software Engineer</div>
+        <div class="entry-date mono">May 2018 - Dec 2020</div>
+      </div>
+      <div class="entry-sub">
+        <span>HAL Technologies Ltd.</span>
+        <span class="loc">Dhaka, Bangladesh</span>
+      </div>
+      <div class="stack-line mono">Android SDK · Java · C# · MYCash DFS · ATM/CDM HAL · ESC/POS · SQLite</div>
+      <ul class="bullets">
+        <li>Engineered core mobile features for <strong>MYCash DFS</strong> (1M+ consumer installs): biometric verification, QR payouts, and secure daily transactions.</li>
+        <li>Improved transaction processing latency by <strong>30%</strong> and reduced failed transactions by <strong>25%</strong> via API and caching optimization.</li>
+        <li>Integrated ATMs, CDMs, optical fingerprint scanners, and ESC/POS thermal printers, cutting invoice turnaround by <strong>60%</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+
+  <section>
+    <h2>Key Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">MYCash Mobile Banking Platform <span class="muted-role">| Kotlin, Android NDK, SQLite WAL</span></div>
+        <div class="inline-links">
+          <a href="https://play.google.com/store/apps/details?id=com.mycash">Google Play</a><span class="sep">|</span><a href="https://apps.apple.com/us/app/mycash/id1658736258">App Store</a>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Serves <strong>1M+ consumer installs</strong>, <strong>650,000+ daily transactions</strong>, <strong>99.98% crash-free rate</strong>, and <strong>&lt;80ms sync latency</strong> (built at HAL Technologies).</li>
+        <li>Implemented hardware-backed AES-GCM 256-bit key derivation, optimized ISO 8583 parsing, and SMS payload relay fallback when data drops.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">DGePay Interoperable Merchant &amp; POS Fleet <span class="muted-role">| Flutter, React Native, C++ Native, EMVCo QR</span></div>
+        <div class="inline-links">
+          <a href="https://play.google.com/store/apps/details?id=com.dgepaycustomer">Play (Bekti)</a><span class="sep">|</span><a href="https://play.google.com/store/apps/details?id=com.dgepaymerchant">Play (Merchant)</a><span class="sep">|</span><a href="https://apps.apple.com/us/app/dgepay-bekti/id6456410767">iOS</a>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Powers <strong>10K+ active POS terminals</strong> across <strong>45+ hardware models</strong> (Sunmi, Pax, Ingenico) with <strong>&lt;60ms</strong> end-to-end QR scanning (1.4ms raw C++ SIMD parse) and &lt;1.2s settlement.</li>
+        <li>Built universal ESC/POS thermal printer drivers (BLE / USB OTG), dual-display support, and signature-chained SQLite WAL ledgers.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Sarkari Kroy Dorpon (CPTU e-GP) <span class="muted-role">| Kotlin, Clean Architecture, OAuth2 / PKCE</span></div>
+        <div class="inline-links">
+          <a href="https://play.google.com/store/apps/details?id=com.cptu">Google Play</a>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Government of Bangladesh e-procurement mobile client supporting <strong>100,000+ bidders</strong> and <strong>50,000+ daily audits</strong> with AES-256 encrypted document vaults.</li>
+        <li>Built delta sync cutting download payloads by <strong>40%</strong> and multi-factor biometric approval workflows for high-value tenders.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">UNICEF Health &amp; Field Tech Applications <span class="muted-role">| Flutter, Android, Room DB, Protobuf</span></div>
+        <div class="inline-links">
+          <a href="https://play.google.com/store/apps/details?id=com.dnet.unicef.adolescent">Google Play</a><span class="sep">|</span><a href="https://apps.apple.com/us/app/adolescent-health/id1569604494">App Store</a>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Reaches <strong>100,000+ users</strong> across rural Bangladesh with <strong>2.5M+ health records</strong>, <strong>&lt;15MB RAM footprint</strong>, and crash-safe offline sync queuing 50,000 records.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">praniSheba IoT &amp; Cattle Vision AI <span class="muted-role">| Android, Flutter, Computer Vision, RFID</span></div>
+        <div class="inline-links">
+          <a href="https://play.google.com/store/apps/details?id=com.pranisheba.apsCattle">ApS Prani</a><span class="sep">|</span><a href="https://play.google.com/store/apps/details?id=com.pranisheba.apsCattleWeight">Cattle Weight</a>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Shipped contour and perspective-based camera vision for cattle weight estimation alongside Bluetooth RFID drivers and agri-lending workflows.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Descartes Visual Compliance <span class="muted-role">| Xamarin / C#, iOS, Android</span></div>
+        <div class="inline-links">
+          <a href="https://apps.apple.com/us/app/descartes-visual-compliance/id1573783267">App Store</a><span class="sep">|</span><a href="https://play.google.com/store/apps/details?id=com.descartes.VisualCompliance">Google Play</a>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Enterprise aviation compliance app built for Descartes (Canada) with RBAC, isolated on-device storage, and hardened session controls.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Probashi Ovijog (ILO &amp; BMET) <span class="muted-role">| Android, Java / Kotlin, Encrypted REST API</span></div>
+        <div class="inline-links"><span style="color:#525b68">Enterprise / Govt. Distribution</span></div>
+      </div>
+      <ul class="bullets">
+        <li>Confidential migrant worker grievance and case resolution platform featuring offline draft caching and real-time status notifications.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open Source, Published SDKs &amp; Independent Apps</h2>
+    <div class="two-col">
+      <div class="two-col-cell">
+        <div class="compact-item">
+          <div class="row-top"><strong><a href="https://pub.dev/packages/dgepay">dgepay</a></strong><span class="mono sub">Pub.dev · v1.0.0</span></div>
+          <div class="sub">Official merchant payment SDK for DGePay, Bangladesh Bank's first licensed Payment System Operator (PSO).</div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong><a href="https://pub.dev/packages/chip_radio_button">chip_radio_button</a></strong><span class="mono sub">Pub.dev · v1.1.3</span></div>
+          <div class="sub">Flutter chip-based radio selection widget supporting vertical/horizontal layouts and null states (MIT).</div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong><a href="https://github.com/shurjopay-plugins/sp-plugin-android">sp-plugin-android</a></strong><span class="mono sub">GitHub · Kotlin</span></div>
+          <div class="sub">Official shurjoPay Android payment gateway plugin for token acquisition, checkout, and verification.</div>
+        </div>
+      </div>
+      <div class="two-col-cell">
+        <div class="compact-item">
+          <div class="row-top"><strong><a href="https://github.com/filelucker/english-date-to-bangla-date">english-date-to-bangla-date</a></strong><span class="mono sub">JitPack · Java</span></div>
+          <div class="sub">Gregorian-to-Bengali date conversion library with astronomical calculation and leap-year handling.</div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong><a href="https://play.google.com/store/apps/details?id=com.sanchoy.tracker">Sanchoy Tracker</a></strong><span class="mono sub">Google Play</span></div>
+          <div class="sub">Offline-first AES-256 SQLCipher finance tracker for Bangladesh with NBR Sec. 44 tax rebate math and PDF export.</div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong><a href="https://play.google.com/store/apps/details?id=com.simoffersbd.app">SIM Offers BD</a></strong><span class="mono sub">Google Play</span></div>
+          <div class="sub">Offline-first, ad-free bilingual telecom pack comparator with per-GB value math and one-tap USSD dial.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="compact-item">
+      <div class="row-top"><strong>B.Sc. in Computer Science &amp; Engineering</strong><span class="mono sub">2016 - 2018</span></div>
+      <div class="sub">Daffodil International University (DIU), Dhaka</div>
+    </div>
+    <div class="compact-item">
+      <div class="row-top"><strong>Diploma in Engineering (Computer Technology)</strong><span class="mono sub">2011 - 2015</span></div>
+      <div class="sub">Bogura Polytechnic Institute, Bogura</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Certifications &amp; Accreditations</h2>
+    <div class="two-col">
+      <div class="two-col-cell">
+        <div class="compact-item">
+          <div class="row-top"><strong>Claude 101: LLM &amp; AI Agents</strong><span class="mono sub">2026</span></div>
+          <div class="sub">Anthropic · Credential ID: <span class="mono">zhe8r9pm56o9</span></div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong>PCI-DSS v4.0.1 Compliance</strong><span class="mono sub">2025</span></div>
+          <div class="sub">DGePay Services Ltd / EIC Limited</div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong>Project Management Fundamentals</strong><span class="mono sub">2023</span></div>
+          <div class="sub">VUMI Bangladesh Ltd., Dhaka</div>
+        </div>
+      </div>
+      <div class="two-col-cell">
+        <div class="compact-item">
+          <div class="row-top"><strong>C Programming Language</strong><span class="mono sub">2020</span></div>
+          <div class="sub">NACTAR, Bogura</div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong>Android App Development</strong><span class="mono sub">2015</span></div>
+          <div class="sub">RR Foundation, Dhaka</div>
+        </div>
+        <div class="compact-item">
+          <div class="row-top"><strong>CCNA Routing &amp; Switching</strong><span class="mono sub">2014</span></div>
+          <div class="sub">New Horizon Computer Learning Center, Dhaka</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honors, Leadership &amp; Languages</h2>
+    <div class="compact-item">
+      <div class="row-top"><strong>Awarded for Mobile App Development</strong><span class="mono sub">2015</span></div>
+      <div class="sub">Bogura DC Office (Government of Bangladesh)</div>
+    </div>
+    <div class="compact-item">
+      <div class="row-top"><strong>Technical Advisor &amp; Contributor</strong><span class="mono sub">2015</span></div>
+      <div class="sub">Digital Innovation Fair 2015, Bangladesh</div>
+    </div>
+    <div class="compact-item" style="margin-top:5px;">
+      <strong>Languages:</strong> <span class="sub">English (Professional), Bengali (Native), Hindi (Spoken), Urdu (Spoken)</span>
+    </div>
+  </section>
+
+  <section style="margin-bottom:0;">
+    <h2>Additional Training</h2>
+    <div class="compact-item sub">
+      Artificial Intelligence Beginners Guide, Machine Learning using Python, Amazon S3 Storage Classes, AWS EC2 and Lambda (Cloud Architecture), Kali Linux Basics, PHP.
+    </div>
+  </section>
+</body>
+</html>

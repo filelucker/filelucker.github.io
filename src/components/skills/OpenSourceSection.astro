@@ -1,37 +1,89 @@
 ---
-import { OPEN_SOURCE_PACKAGES } from '../../data/projects';
+import { GOOGLE_PLAY_DEV_URL, INDEPENDENT_APPS, OPEN_SOURCE_PACKAGES } from '../../data/projects';
 ---
 
-<section class="space-y-5">
-  <h2 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight border-b border-[var(--border-color)] pb-3">
-    Open source &amp; pub.dev
-  </h2>
+<section class="space-y-10">
+  <div class="space-y-5">
+    <h2 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight border-b border-[var(--border-color)] pb-3">
+      Open source &amp; pub.dev
+    </h2>
 
-  <div class="divide-y divide-[var(--border-color)] border-b border-[var(--border-color)]">
-    {OPEN_SOURCE_PACKAGES.map((pkg) => (
-      <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
-        <div class="md:col-span-4 space-y-0.5">
-          <div class="text-sm font-semibold font-mono text-[var(--text-primary)]">{pkg.name}</div>
-          <div class="text-xs font-mono text-[var(--text-muted)]">{pkg.platform}</div>
+    <div class="divide-y divide-[var(--border-color)] border-b border-[var(--border-color)]">
+      {OPEN_SOURCE_PACKAGES.map((pkg) => (
+        <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+          <div class="md:col-span-4 space-y-0.5">
+            <div class="text-sm font-semibold font-mono text-[var(--text-primary)]">{pkg.name}</div>
+            <div class="text-xs font-mono text-[var(--text-muted)]">{pkg.platform}</div>
+          </div>
+          <p class="md:col-span-5 text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+            {pkg.description}
+          </p>
+          <div class="md:col-span-3 flex md:flex-col md:items-end justify-between gap-1 text-xs">
+            <span class="font-mono text-[var(--text-muted)] tnum">{pkg.downloads} · {pkg.stars}</span>
+            <a
+              href={pkg.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--accent-text)] hover:underline font-medium inline-flex items-center gap-1"
+            >
+              <span>{pkg.link.includes('github.com') ? 'View repository' : 'View on pub.dev'}</span>
+              <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
         </div>
-        <p class="md:col-span-5 text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
-          {pkg.description}
-        </p>
-        <div class="md:col-span-3 flex md:flex-col md:items-end justify-between gap-1 text-xs">
-          <span class="font-mono text-[var(--text-muted)] tnum">{pkg.downloads} · {pkg.stars}</span>
-          <a
-            href={pkg.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[var(--accent-text)] hover:underline font-medium inline-flex items-center gap-1"
-          >
-            <span>{pkg.link.includes('github.com') ? 'View repository' : 'View on pub.dev'}</span>
-            <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-          </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Independent Solo Apps -->
+  <div class="space-y-5">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-color)] pb-3">
+      <h2 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight">
+        Independent apps
+      </h2>
+      <a
+        href={GOOGLE_PLAY_DEV_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-medium text-[var(--accent-text)] hover:underline inline-flex items-center gap-1 shrink-0"
+      >
+        <span>More apps on Google Play</span>
+        <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="divide-y divide-[var(--border-color)] border-b border-[var(--border-color)]">
+      {INDEPENDENT_APPS.map((app) => (
+        <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+          <div class="md:col-span-4 space-y-0.5">
+            <div class="text-sm font-semibold text-[var(--text-primary)]">{app.title}</div>
+            <div class="text-xs font-mono text-[var(--text-muted)]">{app.category}</div>
+          </div>
+          <p class="md:col-span-5 text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+            {app.description}
+          </p>
+          <div class="md:col-span-3 flex md:flex-col md:items-end justify-between gap-1 text-xs">
+            <span class="font-mono text-[var(--text-muted)]">{app.tags.join(', ')}</span>
+            {app.appLinks[0] && (
+              <a
+                href={app.appLinks[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--accent-text)] hover:underline font-medium inline-flex items-center gap-1"
+              >
+                <span>{app.appLinks[0].label}</span>
+                <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </a>
+            )}
+          </div>
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 </section>

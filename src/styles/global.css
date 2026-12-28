@@ -26,11 +26,6 @@
     --accent-soft: rgba(15, 118, 110, 0.08);
     --accent-border: rgba(15, 118, 110, 0.24);
     --accent-emerald: var(--accent-text);
-    --accent-cyan: var(--accent-text);
-    --code-bg: #111317;
-    --code-text: #f1f3f5;
-    --badge-bg: var(--accent-soft);
-    --badge-text: var(--accent-text);
   }
 
   .dark {
@@ -51,11 +46,6 @@
     --accent-soft: rgba(20, 184, 166, 0.12);
     --accent-border: rgba(103, 223, 210, 0.26);
     --accent-emerald: var(--accent-text);
-    --accent-cyan: var(--accent-text);
-    --code-bg: #0c0e12;
-    --code-text: #f1f3f5;
-    --badge-bg: var(--accent-soft);
-    --badge-text: var(--accent-text);
   }
 
   body {
@@ -79,13 +69,7 @@
   }
 }
 
-/* Monochrome surfaces: crisp hairlines, no ambient glow or heavy shadows */
-.glass-panel {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
+/* Monochrome card surface (used by 404 game panels) */
 .terminal-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -97,16 +81,11 @@
   border-color: var(--border-strong);
 }
 
-/* Keep hook class flat for monochrome calm surface */
-.cyber-grid {
-  background-image: none;
-}
-
 .tnum {
   font-variant-numeric: tabular-nums;
 }
 
-/* Accent button & text helpers */
+/* Accent button helper */
 .btn-accent {
   background-color: var(--accent);
   color: var(--accent-fg);
@@ -118,9 +97,6 @@
 .btn-accent:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
-}
-.text-accent {
-  color: var(--accent-text);
 }
 
 /* Tab & panel fade-in animation */
