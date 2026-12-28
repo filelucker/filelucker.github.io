@@ -7,7 +7,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     category: 'Fintech & Mobile Banking (HAL Technologies)',
     badgeText: '1M+ Active Users',
     description:
-      'Engineered at HAL Technologies — core mobile banking suite serving 1M+ consumer installs with biometric authentication, dynamic QR payouts, and offline payload integrity.',
+      'Engineered at HAL Technologies: core mobile banking suite serving 1M+ consumer installs with biometric authentication, dynamic QR payouts, and offline payload integrity.',
     fullDescription:
       'Built during tenure at HAL Technologies for MYCash Digital Financial Service (DFS). Engineered the secure mobile client layer, hardware-backed key derivation for PIN protection, instant QR code rendering, and resilient background synchronization over low-bandwidth 2G/3G networks.',
     impactMetrics: [
@@ -56,7 +56,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     architectureHighlights: [
       'Hardware abstraction layer (HAL) for universal thermal printers and barcode scanners across 45+ POS hardware models',
       'Native C++ QR decoding engine delivering <60ms end-to-end camera scan recognition (1.4ms raw kernel parse)',
-      'Local audit ledger with cryptographic signature chaining and SQLite Write-Ahead Logging (WAL) for zero-loss offline sales',
+      'Local audit ledger with cryptographic signature chaining and SQLite Write-Ahead Logging (WAL) for crash-safe offline sales',
       'Dual-display customer mirror support and direct ESC/POS byte streaming via Bluetooth LE & USB OTG',
     ],
     appLinks: [
@@ -97,7 +97,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     category: 'Humanitarian Tech & Offline Field',
     badgeText: 'Humanitarian Impact',
     description:
-      'Field tech data collection suite deployed in rural Bangladesh for maternal & adolescent health tracking with guaranteed zero-loss offline sync.',
+      'Field tech data collection suite deployed in rural Bangladesh for maternal and adolescent health tracking with crash-safe offline sync.',
     fullDescription:
       'Developed specialized low-power field survey tools used by thousands of healthcare workers in remote regions without internet connectivity. Features compressed data stores and multi-device local p2p syncing.',
     impactMetrics: [
@@ -110,7 +110,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     architectureHighlights: [
       'Protocol Buffers binary payload compression reducing field transmission times',
       'Background sync engine capable of queuing 50,000 records without dropping frames',
-      'Ultra-low RAM optimization ensuring smooth operation on entry-level $50 smartphones',
+      'Low-RAM tuning (<15MB) for entry-level Android devices in rural field deployments',
     ],
     appLinks: [
       { type: 'playstore', url: 'https://play.google.com/store/apps/details?id=com.dnet.unicef.adolescent', label: 'Adolescent (Play Store)' },
@@ -125,7 +125,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     description:
       'Canadian enterprise cross-platform mobile suite for airline personnel compliance screening, regulatory clearance, and offense monitoring.',
     fullDescription:
-      'Enterprise cross-platform mobile client built for Descartes (Canada) supporting aviation compliance workflows. Enables authorized personnel to manage regulatory clearance lookups, compliance checks, and incident reporting under strict enterprise security controls.',
+      'Enterprise cross-platform mobile client built for Descartes (Canada) supporting aviation compliance workflows. Enables authorized personnel to manage regulatory clearance lookups, compliance checks, and incident reporting with RBAC, isolated storage, and hardened session controls.',
     impactMetrics: [
       { label: 'Access Model', value: 'Enterprise RBAC' },
       { label: 'Platforms', value: 'iOS & Android' },
@@ -177,7 +177,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     description:
       'Interactive complaint registration, inquiry, and case resolution tracking platform for Bangladeshi migrant workers initiated with ILO.',
     fullDescription:
-      'Developed in partnership with ILO and BMET to empower Bangladeshi migrant workers with a transparent, accessible digital grievance platform. Workers can submit confidential complaints, request legal or welfare assistance, and track real-time case resolution status from anywhere.',
+      'Developed in partnership with ILO and BMET to give Bangladeshi migrant workers a digital grievance platform. Workers can submit confidential complaints, request legal or welfare assistance, and track real-time case resolution status from anywhere.',
     impactMetrics: [
       { label: 'Target Beneficiaries', value: 'Migrant Workers' },
       { label: 'Initiative Partner', value: 'ILO & BMET' },
@@ -198,34 +198,34 @@ export const OPEN_SOURCE_PACKAGES: OpenSourcePackageItem[] = [
   {
     name: 'chip_radio_button',
     platform: 'Pub.dev (Flutter / Dart)',
-    stars: 'v1.1.3 • MIT',
+    stars: 'v1.1.3, MIT',
     downloads: 'Pub.dev Package',
     description:
-      'Flutter UI package providing an alternative, modern chip-based presentation for radio button selections with support for horizontal/vertical layouts and unselected/null states.',
+      'Flutter UI package offering chip-based radio button selections with horizontal or vertical layouts and unselected/null state support.',
     link: 'https://pub.dev/packages/chip_radio_button',
   },
   {
     name: 'dgepay',
     platform: 'Pub.dev (Flutter / Dart)',
-    stars: 'v1.0.0 • Licensed PSO',
+    stars: 'v1.0.0, Licensed PSO',
     downloads: 'Official Fintech SDK',
     description:
-      'Official merchant payment integration SDK for DGePay—the first licensed Payment System Operator (PSO) in Bangladesh from Bangladesh Bank for White Label Merchant Acquiring (WLMA).',
+      'Official merchant payment integration SDK for DGePay, the first Payment System Operator (PSO) licensed by Bangladesh Bank for White Label Merchant Acquiring (WLMA).',
     link: 'https://pub.dev/packages/dgepay',
   },
   {
     name: 'english-date-to-bangla-date',
     platform: 'Android (Java / JitPack)',
-    stars: 'JitPack • Open Source',
+    stars: 'JitPack, Open Source',
     downloads: 'Calendar Library',
     description:
-      'Reliable and efficient date conversion library translating Gregorian / English calendar dates to the Bengali calendar system with accurate astronomical calculation and leap year handling.',
+      'Gregorian-to-Bengali date conversion library with astronomical calculation and leap-year handling.',
     link: 'https://github.com/filelucker/english-date-to-bangla-date',
   },
   {
     name: 'sp-plugin-android',
     platform: 'Android (Kotlin / JitPack)',
-    stars: 'shurjoMukhi Ltd • Open Source',
+    stars: 'shurjoMukhi Ltd, Open Source',
     downloads: 'Payment Gateway Plugin',
     description:
       'Official shurjoPay Android plugin connecting merchants to the payment gateway, managing automated token acquisition, checkout lifecycle, and transaction verification.',

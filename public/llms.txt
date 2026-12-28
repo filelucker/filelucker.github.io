@@ -11,7 +11,7 @@
 - Portfolio: https://moniruz.dev/
 
 ## Professional Summary
-Seasoned Senior Mobile Application Engineer and Systems Architect with 8+ years of experience in system design and architecture, specializing in scalable mobile systems, on-device AI inference (LiteRT, ONNX, CoreML), biometric hardware integrations, Point of Sale (POS) terminal fleets (10,000+ devices), and high-concurrency fintech platforms (1M+ consumer installs).
+Senior Mobile Application Engineer and Systems Architect with 8+ years of experience in system design and architecture, specializing in scalable mobile systems, on-device AI inference (LiteRT, ONNX, CoreML), biometric hardware integrations, POS terminal fleets (10,000+ devices), and high-concurrency fintech platforms (1M+ consumer installs).
 
 ## Core Architectural Pillars
 1. On-Device AI Inference: INT8 quantized LiteRT & ONNX runtime integration for sub-20ms edge classification and OCR.
@@ -25,7 +25,7 @@ Seasoned Senior Mobile Application Engineer and Systems Architect with 8+ years 
 - Sarkari Kroy Dorpon (CPTU e-GP): Central procurement client for the Government of Bangladesh supporting 100K+ contractors and encrypted tender submissions.
 - UNICEF Adolescent Health (Dnet): Nationwide healthcare application reaching 100K+ users with robust offline-first synchronization across remote Bangladesh regions.
 - Descartes Visual Compliance (Aviation Compliance): Cross-platform enterprise compliance suite (Xamarin/C#, iOS & Android) for authorized aviation personnel.
-- praniSheba — ApS Prani & ApS Cattle Weight (IoT & AgriTech): Cattle biometric, RFID, and camera computer-vision weight estimation platform live on Google Play.
+- praniSheba (ApS Prani & ApS Cattle Weight, IoT & AgriTech): Cattle biometric, RFID, and camera computer-vision weight estimation platform live on Google Play.
 - Probashi Ovijog (ILO & BMET): Migrant worker grievance registration and real-time case resolution platform (enterprise/government distribution).
 
 ## Honors & Certifications

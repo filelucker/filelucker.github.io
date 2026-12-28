@@ -12,7 +12,7 @@ export const WORK_TIMELINE: TimelineItem[] = [
       'Ensured PCI-DSS v4.0.1 compliant payment operations with 99.9% uptime across the national White Label Merchant Acquiring network.',
     ],
     skillsUsed: ['Flutter', 'Dart', 'React Native', 'Android', 'iOS', 'PCI-DSS v4.0.1', 'FinTech & POS'],
-    metrics: '10K+ Merchant POS Terminals • 99.9% Uptime',
+    metrics: '10K+ Merchant POS Terminals, 99.9% Uptime',
   },
   {
     role: 'App Developer',
@@ -21,11 +21,11 @@ export const WORK_TIMELINE: TimelineItem[] = [
     location: 'Dhaka, Bangladesh',
     achievements: [
       'Digitized initial POS checkout and QR workflows across 1,000+ retail and restaurant merchant terminals during early nationwide rollout.',
-      'Facilitated multi-channel interoperable payment acquiring (Dynamic QR, digital wallet, bank transfer) through intuitive one-tap flows.',
+      'Facilitated multi-channel interoperable payment acquiring (Dynamic QR, digital wallet, bank transfer) through one-tap flows.',
       'Reduced app crash rate by 30% through improved QA processes, proactive debugging, and clean architectural refactoring.',
     ],
     skillsUsed: ['Flutter', 'React Native', 'Kotlin', 'Java', 'Mobile POS', 'Interoperable QR', 'Clean Architecture'],
-    metrics: '1,000+ Initial POS Rollouts • -30% Crash Rate',
+    metrics: '1,000+ Initial POS Rollouts, -30% Crash Rate',
   },
   {
     role: 'Sr. Software Engineer',
@@ -34,7 +34,7 @@ export const WORK_TIMELINE: TimelineItem[] = [
     location: 'Dhaka, Bangladesh',
     achievements: [
       'Architected, developed, and maintained shurjoPay payment gateway applications across Android, iOS, Web, and Desktop.',
-      'Enforced strict engineering best practices and coding standards, securing 95% on-time delivery across sprint goals.',
+      'Set coding standards and review practices, hitting 95% on-time sprint delivery.',
       'Mentored a team of 5+ developers in cross-platform mobile patterns, API reliability, and modern reactive state management.',
       'Optimized application performance, slashing startup/screen load time by 20% and reducing manual reporting time by 40% through automation.',
     ],
@@ -63,7 +63,7 @@ export const WORK_TIMELINE: TimelineItem[] = [
     achievements: [
       'Engineered core mobile features for the MYCash Digital Financial Service (DFS) platform, supporting secured daily transactions, biometric verification, and QR payouts for a mass-market consumer base.',
       'Improved transaction processing time by 30% through optimized API communication and caching strategies, reducing failed transaction occurrences by 25%.',
-      'Collaborated on fintech, POS, and biometric attendance systems—integrating with ATMs, CDMs, optical fingerprint scanners, and ESC/POS thermal printers to cut invoice generation turnaround by 60%.',
+      'Collaborated on fintech, POS, and biometric attendance systems, integrating ATMs, CDMs, optical fingerprint scanners, and ESC/POS thermal printers to cut invoice generation turnaround by 60%.',
     ],
     skillsUsed: ['Android SDK', 'Java', 'C#', 'MYCash DFS', 'Hardware HAL (ATM/CDM)', 'ESC/POS Thermal Printing', 'SQLite'],
     metrics: 'MYCash DFS, -30% Latency, -25% Failed Txns, 60% Faster Invoicing',
@@ -77,7 +77,7 @@ export const RECOGNITIONS: RecognitionItem[] = [
     year: '2015',
     category: 'Government Recognition & Award',
     description:
-      "Honored by the Deputy Commissioner's (DC) Office, Bogura (Government of the People's Republic of Bangladesh) for exceptional mobile application engineering and technological innovation.",
+      "Honored by the Deputy Commissioner's (DC) Office, Bogura (Government of the People's Republic of Bangladesh) for mobile application development.",
     badge: 'Government Award',
   },
 ];

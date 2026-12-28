@@ -11,13 +11,13 @@ export const HERO_METRICS: MetricItem[] = [
     value: '10K+',
     label: 'Active Merchant Terminals',
     sublabel: 'DGePay Interoperable POS & QR Fleet',
-    trend: '99.9% Uptime',
+    trend: '45+ POS Models',
   },
   {
     value: '99.9%+',
     label: 'Offline Pipeline Uptime',
-    sublabel: 'Zero-Downtime Store-and-Forward Engine',
-    trend: '24/7 Resilience',
+    sublabel: 'Crash-safe Store-and-Forward Queue',
+    trend: '24/7 Operations',
   },
   {
     value: '-30%',
@@ -53,17 +53,17 @@ export const INDUSTRY_ROLE_PROFILES: IndustryRoleProfile[] = [
   },
   {
     id: 'pos-systems-architect',
-    role: 'Point of Sale (POS) Systems Architect',
+    role: 'POS Systems Architect',
     badge: 'Merchant Hardware & HAL',
     industryPerception:
-      'Architecting hardware-integrated Point of Sale (POS) solutions—combining universal hardware abstraction layers (HAL), thermal printing, barcode scanning, EMV/NFC payments, and offline ledgers.',
+      'Architecting hardware-integrated POS solutions that combine universal hardware abstraction layers (HAL), thermal printing, barcode scanning, EMV/NFC payments, and offline ledgers.',
     summary:
-      'Scaled interoperable merchant Point of Sale (POS) terminal fleets to 10,000+ active devices across retail, restaurant, and distribution counters.',
+      'Scaled interoperable merchant POS terminal fleets to 10,000+ active devices across retail, restaurant, and distribution counters.',
     highlights: [
       'Universal Hardware Abstraction Layer (HAL) across 45+ POS models (Sunmi, Pax, Ingenico, Telpo)',
       'ESC/POS thermal printer drivers over Bluetooth LE, USB OTG, and Serial RS232',
       'EMVCo QR parsing, customer-facing mirror displays, and high-speed barcode decoding',
-      'Zero-loss offline store-and-forward transaction queue backed by SQLite WAL',
+      'Crash-safe offline store-and-forward transaction queue backed by SQLite WAL',
     ],
     techPillars: [
       'Android POS HAL',
