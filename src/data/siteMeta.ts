@@ -67,7 +67,7 @@ export const TAB_META: Record<string, { title: string; description: string }> = 
   'skills-tab': {
     title: 'Skills Matrix & Career Timeline | Md Moniruzzaman',
     description:
-      'Technical skills matrix, open-source packages, certifications (PCI-DSS v4.0.1, Claude AI, CCNA), and 8+ years engineering timeline of Md Moniruzzaman.',
+      'Skills matrix, open-source SDKs, independent apps, certifications (PCI-DSS v4.0.1, Claude AI, CCNA), and 8+ years engineering timeline of Md Moniruzzaman.',
   },
   'playbook-tab': {
     title: 'System Architecture Playbook | Md Moniruzzaman',

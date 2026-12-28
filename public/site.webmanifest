@@ -1,11 +1,11 @@
 {
   "name": "Md Moniruzzaman Portfolio",
   "short_name": "Moniruzzaman",
-  "description": "Senior Mobile Engineer, Mobile AI Engineer & Systems Architect",
+  "description": "Senior Mobile Engineer: Banking, POS, and Edge AI",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#f8fafc",
+  "background_color": "#fafafa",
+  "theme_color": "#fafafa",
   "icons": [
     {
       "src": "/icon-192x192.png",
