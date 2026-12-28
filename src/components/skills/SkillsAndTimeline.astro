@@ -4,14 +4,21 @@ import OpenSourceSection from './OpenSourceSection.astro';
 import TimelineAndEducationSection from './TimelineAndEducationSection.astro';
 import CredentialsAndHonorsSection from './CredentialsAndHonorsSection.astro';
 import ContactSection from './ContactSection.astro';
+
+interface Props {
+  isActive?: boolean;
+}
+
+const { isActive = false } = Astro.props;
+const HeadingTag = isActive ? 'h1' : 'h2';
 ---
 
 <div class="space-y-12">
   <div class="border-b border-[var(--border-color)] pb-4 space-y-1">
     <div class="text-xs font-mono text-[var(--accent-text)] font-medium">Technical capabilities &amp; career trajectory</div>
-    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+    <HeadingTag class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
       Skills, timeline &amp; contact
-    </h1>
+    </HeadingTag>
     <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
       Breakdown of mobile engineering competencies, open-source packages, career history, credentials, and direct consultation inquiries.
     </p>

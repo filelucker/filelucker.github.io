@@ -1,14 +1,21 @@
 ---
 import { FLAGSHIP_PROJECTS } from '../../data/projects';
+
+interface Props {
+  isActive?: boolean;
+}
+
+const { isActive = false } = Astro.props;
+const HeadingTag = isActive ? 'h1' : 'h2';
 ---
 
 <div class="space-y-10">
   <!-- Section Header -->
   <div class="border-b border-[var(--border-color)] pb-4 space-y-1">
     <div class="text-xs font-mono text-[var(--accent-text)] font-medium">Production platforms &amp; case studies</div>
-    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+    <HeadingTag class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
       Flagship projects
-    </h1>
+    </HeadingTag>
     <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
       Architectural breakdowns, production scale metrics, technical constraints, and live Play Store / App Store channels.
     </p>

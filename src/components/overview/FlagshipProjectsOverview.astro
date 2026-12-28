@@ -70,6 +70,7 @@ const totalProjectsCount = FLAGSHIP_PROJECTS.length;
                   aria-label={app.label}
                   class="p-2 min-w-8 min-h-8 rounded-md bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:border-[var(--accent-border)] border border-[var(--border-color)] transition-colors inline-flex items-center justify-center"
                 >
+                  <span class="sr-only">{app.label}</span>
                   {app.type === 'playstore' && (
                     <svg class="w-3.5 h-3.5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M3.609 1.814L13.792 12 3.61 22.186a2.008 2.008 0 0 1-.61-1.42V3.234c0-.54.225-1.047.61-1.42zM15.207 13.414l2.586 2.586-11.517 6.65 8.931-9.236zm0-2.828L6.276 1.35l11.517 6.65-2.586 2.586zm1.414 1.414l3.535 2.042c1.125.65 1.125 1.71 0 2.36l-3.535 2.041-2.122-2.121 2.122-2.322z"/>

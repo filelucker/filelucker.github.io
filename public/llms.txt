@@ -16,7 +16,7 @@ Senior Mobile Application Engineer and Systems Architect with 8+ years of experi
 ## Core Architectural Pillars
 1. On-Device AI Inference: INT8 quantized LiteRT & ONNX runtime integration for sub-20ms edge classification and OCR.
 2. High-Concurrency POS Systems: Multi-channel interoperable QR (EMVCo), hardware abstraction layers for 45+ POS models, and thermal printing via ESC/POS byte streaming.
-3. Offline-First Resilience: Write-Ahead Logging (WAL) with SQLite/Room DB, binary audit trails, and zero-loss background syncing.
+3. Offline-First Resilience: Write-Ahead Logging (WAL) with SQLite/Room DB, binary audit trails, and crash-safe background syncing.
 4. Security & Compliance: PCI-DSS v4.0.1 compliance, AES-256 encrypted local vaults, biometric authentication, and hardware-backed keystore attestation.
 
 ## Flagship Production Systems
@@ -27,6 +27,14 @@ Senior Mobile Application Engineer and Systems Architect with 8+ years of experi
 - Descartes Visual Compliance (Aviation Compliance): Cross-platform enterprise compliance suite (Xamarin/C#, iOS & Android) for authorized aviation personnel.
 - praniSheba (ApS Prani & ApS Cattle Weight, IoT & AgriTech): Cattle biometric, RFID, and camera computer-vision weight estimation platform live on Google Play.
 - Probashi Ovijog (ILO & BMET): Migrant worker grievance registration and real-time case resolution platform (enterprise/government distribution).
+
+## Published SDKs, Open Source & Independent Apps
+- dgepay (Pub.dev): Official merchant payment SDK for DGePay, Bangladesh Bank's first licensed Payment System Operator (PSO).
+- chip_radio_button (Pub.dev): Flutter chip-based radio button selection widget (MIT).
+- sp-plugin-android (GitHub): Official shurjoPay Android payment gateway plugin.
+- english-date-to-bangla-date (JitPack): Gregorian-to-Bengali date conversion library.
+- Sanchoy Tracker (Google Play): Offline-first AES-256 SQLCipher finance tracker for Bangladesh with NBR Sec. 44 tax rebate math and PDF export.
+- SIM Offers BD (Google Play): Offline-first, ad-free bilingual telecom pack comparator with per-GB value math and one-tap USSD dial.
 
 ## Honors & Certifications
 - Awarded for Mobile App Development by Bogura DC Office (Govt. of Bangladesh), 2015.

@@ -152,7 +152,7 @@ export function initContactFormController() {
       const mailtoUrl = `mailto:contact@moniruz.dev?subject=${encodeURIComponent('[Inquiry] ' + scope)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
       showStatus(
         'error',
-        `⚠ Network dispatch timeout. Please <a href="${mailtoUrl}" class="underline font-bold text-red-900 dark:text-white">click here to send via your email client directly</a> or message via <a href="https://wa.me/8801721915013" class="underline font-bold text-red-900 dark:text-white" target="_blank">WhatsApp (+8801721915013)</a>.`
+        `⚠ Network dispatch timeout. Please <a href="${mailtoUrl}" class="underline font-bold text-red-900 dark:text-white">send via your email client directly</a> or message via <a href="https://wa.me/8801721915013" class="underline font-bold text-red-900 dark:text-white" target="_blank" rel="noopener noreferrer">WhatsApp (+8801721915013)</a>.`
       );
     } finally {
       directSubmitBtn.removeAttribute('disabled');

@@ -53,21 +53,21 @@ const jsonLd = buildPortfolioJsonLd({
 
     <main id="main-content" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 focus:outline-none">
       <div id="overview-tab" class={`tab-content space-y-4 ${initialTab === 'overview-tab' ? '' : 'hidden'}`}>
-        <HeroOverview />
+        <HeroOverview isActive={initialTab === 'overview-tab'} />
         <FlagshipProjectsOverview />
         <CleanArchitectureDiagram />
       </div>
 
       <div id="flagship-tab" class={`tab-content ${initialTab === 'flagship-tab' ? '' : 'hidden'}`}>
-        <FlagshipDeepDives />
+        <FlagshipDeepDives isActive={initialTab === 'flagship-tab'} />
       </div>
 
       <div id="skills-tab" class={`tab-content ${initialTab === 'skills-tab' ? '' : 'hidden'}`}>
-        <SkillsAndTimeline />
+        <SkillsAndTimeline isActive={initialTab === 'skills-tab'} />
       </div>
 
       <div id="playbook-tab" class={`tab-content ${initialTab === 'playbook-tab' ? '' : 'hidden'}`}>
-        <SystemDeepDives />
+        <SystemDeepDives isActive={initialTab === 'playbook-tab'} />
       </div>
     </main>
 
