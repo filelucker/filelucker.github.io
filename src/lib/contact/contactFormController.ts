@@ -31,7 +31,7 @@ export function initContactFormController() {
   });
 
   const showStatus = (type: StatusKind, html: string) => {
-    directStatus.className = 'p-4 rounded-xl text-xs font-bold border font-mono transition-all';
+    directStatus.className = 'p-4 rounded-xl text-xs font-bold border font-mono transition-colors';
     if (type === 'success') {
       directStatus.classList.add('bg-emerald-500/15', 'text-emerald-800', 'dark:text-emerald-300', 'border-emerald-500/40');
     } else if (type === 'warning') {
@@ -61,22 +61,35 @@ export function initContactFormController() {
 
     // 3. Client-side rate limit (1 per 60s, max 5/day)
     const now = Date.now();
-    const lastSent = Number(localStorage.getItem(STORAGE_KEY_LAST) || 0);
+    let lastSent = 0;
+    try {
+      lastSent = Number(localStorage.getItem(STORAGE_KEY_LAST) || 0);
+    } catch {
+      lastSent = 0;
+    }
     const cooldownRemaining = Math.ceil((COOLDOWN_MS - (now - lastSent)) / 1000);
     if (now - lastSent < COOLDOWN_MS && cooldownRemaining > 0) {
       showStatus(
         'warning',
-        `⚠ Rate limit active. Please wait ${cooldownRemaining}s before sending another message, or reach out on <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank">WhatsApp</a>.`
+        `⚠ Rate limit active. Please wait ${cooldownRemaining}s before sending another message, or reach out on <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank" rel="noopener noreferrer">WhatsApp</a>.`
       );
       return;
     }
 
     const todayStr = new Date().toISOString().slice(0, 10);
-    const countData = JSON.parse(localStorage.getItem(STORAGE_KEY_COUNT) || '{"date":"","count":0}');
+    let countData = { date: '', count: 0 };
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_COUNT) || '{"date":"","count":0}');
+      if (parsed && typeof parsed.date === 'string' && typeof parsed.count === 'number') {
+        countData = parsed;
+      }
+    } catch {
+      countData = { date: '', count: 0 };
+    }
     if (countData.date === todayStr && countData.count >= DAILY_LIMIT) {
       showStatus(
         'warning',
-        '⚠ Daily inquiry limit reached. Please contact directly via email (<a href="mailto:contact@moniruz.dev" class="underline font-bold">contact@moniruz.dev</a>) or <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank">WhatsApp</a>.'
+        '⚠ Daily inquiry limit reached. Please contact directly via email (<a href="mailto:contact@moniruz.dev" class="underline font-bold">contact@moniruz.dev</a>) or <a href="https://wa.me/8801721915013" class="underline font-bold" target="_blank" rel="noopener noreferrer">WhatsApp</a>.'
       );
       return;
     }
@@ -121,11 +134,15 @@ export function initContactFormController() {
       });
       const result = await response.json();
 
-      if (response.ok || result.success === 'true' || result.success === true) {
+      if (response.ok && (result.success === 'true' || result.success === true)) {
         showStatus('success', '✓ Message sent to Md Moniruzzaman! You will receive a response within 24 hours.');
-        localStorage.setItem(STORAGE_KEY_LAST, String(Date.now()));
-        const newCount = (countData.date === todayStr ? countData.count : 0) + 1;
-        localStorage.setItem(STORAGE_KEY_COUNT, JSON.stringify({ date: todayStr, count: newCount }));
+        try {
+          localStorage.setItem(STORAGE_KEY_LAST, String(Date.now()));
+          const newCount = (countData.date === todayStr ? countData.count : 0) + 1;
+          localStorage.setItem(STORAGE_KEY_COUNT, JSON.stringify({ date: todayStr, count: newCount }));
+        } catch {
+          // Ignore storage restrictions
+        }
         directForm.reset();
         if (charCounter) charCounter.textContent = '0 / 3000';
       } else {

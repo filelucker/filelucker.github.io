@@ -6,16 +6,34 @@ export function initOverviewController() {
 
   if (copyBtn && emailValue) {
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(emailValue).then(() => {
+      const showTempMessage = (msg: string, isError = false) => {
         if (!emailText) return;
         const originalText = emailText.textContent;
-        emailText.textContent = 'COPIED TO CLIPBOARD!';
-        emailText.classList.add('text-emerald-700', 'dark:text-emerald-400', 'font-bold');
+        emailText.textContent = msg;
+        emailText.classList.add(
+          isError ? 'text-amber-800' : 'text-[var(--accent-text)]',
+          ...(isError ? ['dark:text-amber-400'] : []),
+          'font-semibold'
+        );
         window.setTimeout(() => {
           emailText.textContent = originalText;
-          emailText.classList.remove('text-emerald-700', 'dark:text-emerald-400', 'font-bold');
-        }, 2000);
-      });
+          emailText.classList.remove(
+            'text-[var(--accent-text)]',
+            'text-amber-800',
+            'dark:text-amber-400',
+            'font-semibold'
+          );
+        }, 2500);
+      };
+
+      if (!navigator.clipboard?.writeText) {
+        showTempMessage(`Copy manually: ${emailValue}`, true);
+        return;
+      }
+      navigator.clipboard
+        .writeText(emailValue)
+        .then(() => showTempMessage('Copied to clipboard'))
+        .catch(() => showTempMessage(`Copy manually: ${emailValue}`, true));
     });
   }
 

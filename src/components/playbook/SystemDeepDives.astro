@@ -2,148 +2,129 @@
 import { BENCHMARKS, ARCHITECTURAL_DECISION_RECORDS } from '../../data/playbook';
 ---
 
-<div class="space-y-6">
-  
-  <!-- Header Title -->
-  <div class="border-b border-[var(--border-color)] pb-4">
-    <div class="flex items-center space-x-2 text-xs font-mono text-emerald-500 font-bold mb-1">
-      <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-      <span>PRODUCTION SPECS & VERIFIABLE PATTERNS</span>
-    </div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-mono">
-      SYSTEM DEEP DIVES & PLAYBOOK
-    </h2>
-    <p class="text-xs sm:text-sm text-[var(--text-muted)] font-mono mt-1">
-      Distributed network topologies, empirical production benchmarks, and Architectural Decision Records (ADRs).
+<div class="space-y-12">
+  <!-- Header -->
+  <div class="border-b border-[var(--border-color)] pb-4 space-y-1">
+    <div class="text-xs font-mono text-[var(--accent-text)] font-medium">Production specs &amp; verifiable patterns</div>
+    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+      System deep dives &amp; playbook
+    </h1>
+    <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+      Distributed network topologies, internal device benchmarks, and Architectural Decision Records (ADRs).
     </p>
   </div>
 
-  <!-- 1. Distributed Runtime Topologies -->
-  <div class="space-y-4">
-    <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
-      <svg class="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-      </svg>
-      <span>Distributed Runtime Topologies</span>
-    </h3>
-
-    <!-- Interactive Topology Flow Diagram Box -->
-    <div class="terminal-card p-4 sm:p-6 border border-[var(--border-color)] space-y-5 sm:space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between font-mono text-xs pb-3 border-b border-[var(--border-color)] gap-1.5">
-        <span class="text-emerald-500 font-bold">ZERO-TRUST OFFLINE RELAY FLOW</span>
-        <span class="text-[var(--text-muted)]">EMVCo QR & POS ROUTING</span>
-      </div>
-
-      <!-- Topology Diagram Nodes -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs text-center">
-        
-        <!-- Node 1 -->
-        <div class="p-3.5 sm:p-4 rounded-xl glass-panel border border-cyan-500/30 space-y-2">
-          <div class="w-8 h-8 mx-auto rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-bold flex items-center justify-center">1</div>
-          <div class="font-bold text-[var(--text-primary)]">Mobile POS Terminal</div>
-          <div class="text-[10px] text-[var(--text-muted)]">Encrypted payload generated in TEE Keystore</div>
-        </div>
-
-        <!-- Node 2 -->
-        <div class="p-3.5 sm:p-4 rounded-xl glass-panel border border-emerald-500/30 space-y-2">
-          <div class="w-8 h-8 mx-auto rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center">2</div>
-          <div class="font-bold text-emerald-700 dark:text-emerald-400">Local WAL Engine</div>
-          <div class="text-[10px] text-[var(--text-muted)]">Immediate atomic write to SQLite transaction WAL log</div>
-        </div>
-
-        <!-- Node 3 -->
-        <div class="p-3.5 sm:p-4 rounded-xl glass-panel border border-indigo-500/30 space-y-2">
-          <div class="w-8 h-8 mx-auto rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 font-bold flex items-center justify-center">3</div>
-          <div class="font-bold text-[var(--text-primary)]">Background Sync</div>
-          <div class="text-[10px] text-[var(--text-muted)]">Protobuf payload stream over TLS 1.3 or SMS fallback</div>
-        </div>
-
-        <!-- Node 4 -->
-        <div class="p-3.5 sm:p-4 rounded-xl glass-panel border border-emerald-500/30 space-y-2">
-          <div class="w-8 h-8 mx-auto rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center">4</div>
-          <div class="font-bold text-emerald-700 dark:text-emerald-400">Bank Switch Gateway</div>
-          <div class="text-[10px] text-[var(--text-muted)]">ISO 8583 settlement & ledger confirmation</div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Engineering Benchmarks (Internal Device Profiling) -->
-  <div class="space-y-4">
+  <!-- 1. Offline Relay Topology -->
+  <section class="space-y-5">
     <div class="space-y-1">
-      <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
-        <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
-        </svg>
-        <span>Engineering Benchmarks (Internal Device Profiling)</span>
-      </h3>
-      <p class="text-xs font-mono text-[var(--text-muted)]">
+      <h2 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight">
+        Zero-trust offline relay topology
+      </h2>
+      <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+        Store-and-forward transaction pipeline surviving dropped 2G/3G networks and sudden terminal power loss.
+      </p>
+    </div>
+
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[var(--border-color)] rounded-lg overflow-hidden bg-[var(--bg-card)] divide-y sm:divide-y-0 lg:divide-x divide-[var(--border-color)] text-xs">
+      <li class="p-5 space-y-2">
+        <div class="flex items-center justify-between font-mono text-[var(--accent-text)] font-semibold">
+          <span>01</span>
+          <span class="hidden lg:inline text-[var(--text-muted)]" aria-hidden="true">→</span>
+        </div>
+        <div class="font-semibold text-[var(--text-primary)]">Mobile POS Terminal</div>
+        <p class="text-[var(--text-muted)] leading-snug">Encrypted payload generated in TEE Keystore.</p>
+      </li>
+      <li class="p-5 space-y-2 sm:border-l sm:border-[var(--border-color)] lg:border-l-0">
+        <div class="flex items-center justify-between font-mono text-[var(--accent-text)] font-semibold">
+          <span>02</span>
+          <span class="hidden lg:inline text-[var(--text-muted)]" aria-hidden="true">→</span>
+        </div>
+        <div class="font-semibold text-[var(--text-primary)]">Local WAL Engine</div>
+        <p class="text-[var(--text-muted)] leading-snug">Immediate atomic write to SQLite transaction WAL log.</p>
+      </li>
+      <li class="p-5 space-y-2 sm:border-t lg:border-t-0 sm:border-[var(--border-color)]">
+        <div class="flex items-center justify-between font-mono text-[var(--accent-text)] font-semibold">
+          <span>03</span>
+          <span class="hidden lg:inline text-[var(--text-muted)]" aria-hidden="true">→</span>
+        </div>
+        <div class="font-semibold text-[var(--text-primary)]">Background Sync</div>
+        <p class="text-[var(--text-muted)] leading-snug">Protobuf payload stream over TLS 1.3 or SMS fallback.</p>
+      </li>
+      <li class="p-5 space-y-2 sm:border-t sm:border-l lg:border-t-0 lg:border-l-0 sm:border-[var(--border-color)]">
+        <div class="flex items-center justify-between font-mono text-[var(--accent-text)] font-semibold">
+          <span>04</span>
+          <span class="hidden lg:inline text-[var(--text-muted)]" aria-hidden="true">✓</span>
+        </div>
+        <div class="font-semibold text-[var(--text-primary)]">Bank Switch Gateway</div>
+        <p class="text-[var(--text-muted)] leading-snug">ISO 8583 settlement &amp; ledger confirmation.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 2. Engineering Benchmarks -->
+  <section class="space-y-5">
+    <div class="space-y-1">
+      <h2 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight">
+        Engineering benchmarks
+      </h2>
+      <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
         Measured internally on release builds across mid-tier ARM64 Android phones and Sunmi POS terminals using Android Profiler.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs">
+    <div class="divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
       {BENCHMARKS.map((b) => (
-        <div class="terminal-card p-3.5 sm:p-4 space-y-2 border border-[var(--border-color)]">
-          <span class="text-[10px] text-[var(--text-muted)] block uppercase">{b.title}</span>
-          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">{b.value}</div>
-          <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold block w-fit">
-            {b.comparison}
-          </span>
-          <p class="text-[11px] text-[var(--text-muted)] pt-1">{b.detail}</p>
+        <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-baseline text-xs">
+          <div class="md:col-span-3 font-semibold text-[var(--text-primary)]">{b.title}</div>
+          <div class="md:col-span-2 font-mono text-base font-semibold tnum text-[var(--accent-text)]">{b.value}</div>
+          <div class="md:col-span-3 font-mono text-[var(--text-muted)]">{b.comparison}</div>
+          <div class="md:col-span-4 text-[var(--text-secondary)] leading-relaxed">{b.detail}</div>
         </div>
       ))}
     </div>
-  </div>
+  </section>
 
-  <!-- 3. Architectural Decision Records (ADRs) -->
-  <div class="space-y-4">
-    <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-mono flex items-center space-x-2">
-      <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-      </svg>
-      <span>Architectural Decision Records (ADRs)</span>
-    </h3>
+  <!-- 3. ADRs -->
+  <section class="space-y-5">
+    <h2 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight border-b border-[var(--border-color)] pb-3">
+      Architectural decision records (ADRs)
+    </h2>
 
-    <div class="space-y-4 font-mono text-xs">
+    <div class="divide-y divide-[var(--border-color)] border-b border-[var(--border-color)]">
       {ARCHITECTURAL_DECISION_RECORDS.map((adr) => (
-        <div class="terminal-card p-4 sm:p-6 border border-[var(--border-color)] space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[var(--border-color)] gap-2">
-            <div class="flex items-center space-x-2 min-w-0">
-              <span class="text-emerald-700 dark:text-emerald-400 font-bold shrink-0">{adr.id}:</span>
-              <h4 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">{adr.title}</h4>
+        <article class="py-6 space-y-4 text-xs sm:text-[13px]">
+          <div class="space-y-1">
+            <div class="flex items-baseline justify-between gap-3 font-mono text-[11px]">
+              <span class="text-[var(--accent-text)] font-semibold shrink-0">{adr.id}</span>
+              <span class="text-[var(--text-muted)] shrink-0">{adr.status}</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] shrink-0 self-start sm:self-auto">
-              {adr.status}
-            </span>
+            <h3 class="text-base font-semibold text-[var(--text-primary)]">{adr.title}</h3>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <span class="text-[var(--text-muted)] font-bold block mb-1">CONTEXT & REQUIREMENT:</span>
-              <p class="text-[var(--text-secondary)]">{adr.context}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <div class="font-semibold text-[var(--text-primary)] text-xs">Context</div>
+              <p class="text-[var(--text-secondary)] leading-relaxed">{adr.context}</p>
             </div>
-            <div>
-              <span class="text-emerald-700 dark:text-emerald-400 font-bold block mb-1">DECISION TAKEN:</span>
-              <p class="text-[var(--text-secondary)]">{adr.decision}</p>
+            <div class="space-y-1">
+              <div class="font-semibold text-[var(--text-primary)] text-xs">Decision</div>
+              <p class="text-[var(--text-secondary)] leading-relaxed">{adr.decision}</p>
             </div>
           </div>
 
-          <div class="pt-2 border-t border-[var(--border-color)]">
-            <span class="text-[var(--text-muted)] font-bold block mb-1">KEY CONSEQUENCES & IMPACT:</span>
+          <div class="space-y-1.5">
+            <div class="font-semibold text-[var(--text-primary)] text-xs">Consequences</div>
             <ul class="space-y-1 text-[var(--text-secondary)]">
               {adr.consequences.map((c) => (
-                <li class="flex items-center space-x-1.5">
-                  <span class="text-emerald-500 font-bold">•</span>
+                <li class="flex items-start gap-2">
+                  <span class="text-[var(--accent-text)] font-mono shrink-0" aria-hidden="true">–</span>
                   <span>{c}</span>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
+        </article>
       ))}
     </div>
-  </div>
-
+  </section>
 </div>

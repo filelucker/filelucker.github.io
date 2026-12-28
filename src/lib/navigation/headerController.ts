@@ -1,14 +1,14 @@
 import { SITE_URL, SLUG_TO_TAB, TAB_META, TAB_TO_SLUG } from '../../data/siteMeta';
 
 const DESKTOP_ACTIVE_CLASS =
-  'tab-btn px-2.5 py-1.5 rounded-md font-bold transition-all text-emerald-600 dark:text-emerald-400 bg-[var(--bg-card)] shadow-xs border border-[var(--border-color)] cursor-pointer whitespace-nowrap text-[11px]';
+  'tab-btn px-2.5 py-1.5 rounded-md font-semibold transition-colors text-[var(--accent-text)] bg-[var(--accent-soft)] border border-[var(--accent-border)] cursor-pointer whitespace-nowrap text-xs';
 const DESKTOP_INACTIVE_CLASS =
-  'tab-btn px-2.5 py-1.5 rounded-md font-medium transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer whitespace-nowrap text-[11px]';
+  'tab-btn px-2.5 py-1.5 rounded-md font-medium transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)] border border-transparent cursor-pointer whitespace-nowrap text-xs';
 
 const MOBILE_ACTIVE_CLASS =
-  'mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-bold transition-all bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-pointer text-xs whitespace-nowrap';
+  'mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-semibold transition-colors text-[var(--accent-text)] bg-[var(--accent-soft)] border border-[var(--accent-border)] cursor-pointer text-xs whitespace-nowrap';
 const MOBILE_INACTIVE_CLASS =
-  'mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-medium transition-all text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer text-xs whitespace-nowrap';
+  'mobile-tab-btn shrink-0 px-3 py-1.5 text-center rounded-md font-medium transition-colors text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] border border-transparent cursor-pointer text-xs whitespace-nowrap';
 
 function initThemeToggle() {
   const darkIcon = document.getElementById('theme-toggle-dark-icon');
@@ -20,7 +20,7 @@ function initThemeToggle() {
     document.documentElement.classList.toggle('dark', isDark);
     lightIcon?.classList.toggle('hidden', !isDark);
     darkIcon?.classList.toggle('hidden', isDark);
-    themeColorMeta?.setAttribute('content', isDark ? '#090d16' : '#f8fafc');
+    themeColorMeta?.setAttribute('content', isDark ? '#111317' : '#fafafa');
     if (persist) {
       try {
         localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
@@ -32,9 +32,10 @@ function initThemeToggle() {
 
   let initialDark = false;
   try {
-    initialDark = localStorage.getItem('color-theme') === 'dark';
+    const stored = localStorage.getItem('color-theme');
+    initialDark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   } catch {
-    initialDark = false;
+    initialDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   }
   applyTheme(initialDark, false);
 
@@ -62,8 +63,12 @@ function initTabNavigation() {
     mobileTabBtns.forEach((btn) => {
       const isTarget = btn.getAttribute('data-tab-target') === targetId;
       btn.className = isTarget ? MOBILE_ACTIVE_CLASS : MOBILE_INACTIVE_CLASS;
-      if (isTarget) btn.setAttribute('aria-current', 'page');
-      else btn.removeAttribute('aria-current');
+      if (isTarget) {
+        btn.setAttribute('aria-current', 'page');
+        btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+      } else {
+        btn.removeAttribute('aria-current');
+      }
     });
 
     tabContents.forEach((content) => {

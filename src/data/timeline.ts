@@ -39,7 +39,7 @@ export const WORK_TIMELINE: TimelineItem[] = [
       'Optimized application performance, slashing startup/screen load time by 20% and reducing manual reporting time by 40% through automation.',
     ],
     skillsUsed: ['Android (Kotlin / Java)', 'Flutter', 'iOS', 'Payment Gateway Plugins', 'Performance Optimization', 'Team Leadership'],
-    metrics: '95% Sprint Delivery • 20% Faster Load Time • 5+ Developers Mentored',
+    metrics: '95% Sprint Delivery, 20% Faster Load Time, 5+ Developers Mentored',
   },
   {
     role: 'Software Engineer',
@@ -53,7 +53,7 @@ export const WORK_TIMELINE: TimelineItem[] = [
       'Improved bug resolution cycle by 40% through rigorous proactive QA and clear technical communication with international stakeholders.',
     ],
     skillsUsed: ['Android SDK', 'Room DB', 'Offline-First Sync', 'UNICEF HealthTech', 'Dart / Flutter', 'REST APIs'],
-    metrics: '100K+ Users Nationwide • Offline-First Sync • 40% Faster QA Cycle',
+    metrics: '100K+ Users Nationwide, Offline-First Sync, 40% Faster QA Cycle',
   },
   {
     role: 'Software Engineer',
@@ -66,7 +66,7 @@ export const WORK_TIMELINE: TimelineItem[] = [
       'Collaborated on fintech, POS, and biometric attendance systems—integrating with ATMs, CDMs, optical fingerprint scanners, and ESC/POS thermal printers to cut invoice generation turnaround by 60%.',
     ],
     skillsUsed: ['Android SDK', 'Java', 'C#', 'MYCash DFS', 'Hardware HAL (ATM/CDM)', 'ESC/POS Thermal Printing', 'SQLite'],
-    metrics: 'MYCash DFS • -30% Latency • -25% Failed Txns • 60% Faster Invoicing',
+    metrics: 'MYCash DFS, -30% Latency, -25% Failed Txns, 60% Faster Invoicing',
   },
 ];
 

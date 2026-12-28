@@ -1,0 +1,764 @@
+{
+  "version": 1,
+  "targets": [
+    "d:\\Projects\\portfolio_website\\src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/components/flagship/FlagshipDeepDives.astro",
+      "file": "src/components/flagship/FlagshipDeepDives.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/game404/GameStage.astro",
+      "file": "src/components/game404/GameStage.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "game404-stage",
+      "line": 6,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-canvas",
+      "line": 10,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-hearts",
+      "line": 17,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-speed-pill",
+      "line": 31,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-hud-speed",
+      "line": 35,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-score-pill",
+      "line": 39,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-hud-skills",
+      "line": 43,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-hud-score",
+      "line": 45,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-mute-btn",
+      "line": 49,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-icon-sound-on",
+      "line": 55,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-icon-sound-off",
+      "line": 60,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-start-overlay",
+      "line": 70,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-start-btn",
+      "line": 74,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-end-overlay",
+      "line": 88,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-end-badge",
+      "line": 92,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-end-title",
+      "line": 95,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-end-subtitle",
+      "line": 98,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-retry-btn",
+      "line": 103,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-toast",
+      "line": 116,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-toast-dot",
+      "line": 122,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-toast-title",
+      "line": 123,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-toast-tagline",
+      "line": 125,
+      "file": "src/components/game404/GameStage.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/game404/GameUtilityBar.astro",
+      "file": "src/components/game404/GameUtilityBar.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/game404/NotFoundGame.astro",
+      "file": "src/components/game404/NotFoundGame.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/game404/RunSummaryCard.astro",
+      "file": "src/components/game404/RunSummaryCard.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "game404-summary-card",
+      "line": 5,
+      "file": "src/components/game404/RunSummaryCard.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-summary-total",
+      "line": 14,
+      "file": "src/components/game404/RunSummaryCard.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-best-badge",
+      "line": 19,
+      "file": "src/components/game404/RunSummaryCard.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-break-skills",
+      "line": 29,
+      "file": "src/components/game404/RunSummaryCard.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-break-gate",
+      "line": 33,
+      "file": "src/components/game404/RunSummaryCard.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-break-lives",
+      "line": 37,
+      "file": "src/components/game404/RunSummaryCard.astro"
+    },
+    {
+      "kind": "id",
+      "value": "game404-collected-list",
+      "line": 47,
+      "file": "src/components/game404/RunSummaryCard.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/Footer.astro",
+      "file": "src/components/layout/Footer.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/GoogleAnalytics.astro",
+      "file": "src/components/layout/GoogleAnalytics.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/Header.astro",
+      "file": "src/components/layout/Header.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 28,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf",
+      "line": 75,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf",
+      "line": 90,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "id",
+      "value": "theme-toggle",
+      "line": 59,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "id",
+      "value": "theme-toggle-light-icon",
+      "line": 64,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "id",
+      "value": "theme-toggle-dark-icon",
+      "line": 67,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "id",
+      "value": "open-resume-modal-mobile",
+      "line": 74,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "id",
+      "value": "open-resume-modal",
+      "line": 89,
+      "file": "src/components/layout/Header.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/SeoHead.astro",
+      "file": "src/components/layout/SeoHead.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/favicon.svg",
+      "line": 71,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/favicon-32x32.png",
+      "line": 72,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/favicon-16x16.png",
+      "line": 73,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/apple-touch-icon.png",
+      "line": 74,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/site.webmanifest",
+      "line": 75,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com",
+      "line": 78,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.gstatic.com",
+      "line": 79,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "line": 80,
+      "file": "src/components/layout/SeoHead.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/overview/CleanArchitectureDiagram.astro",
+      "file": "src/components/overview/CleanArchitectureDiagram.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/overview/FlagshipProjectsOverview.astro",
+      "file": "src/components/overview/FlagshipProjectsOverview.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/overview/HeroOverview.astro",
+      "file": "src/components/overview/HeroOverview.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/Md_Moniruzzaman_Senior_Mobile_Engineer_Resume.pdf",
+      "line": 40,
+      "file": "src/components/overview/HeroOverview.astro"
+    },
+    {
+      "kind": "id",
+      "value": "hero-download-resume",
+      "line": 39,
+      "file": "src/components/overview/HeroOverview.astro"
+    },
+    {
+      "kind": "id",
+      "value": "hero-contact-cta",
+      "line": 63,
+      "file": "src/components/overview/HeroOverview.astro"
+    },
+    {
+      "kind": "id",
+      "value": "copy-email-btn",
+      "line": 113,
+      "file": "src/components/overview/HeroOverview.astro"
+    },
+    {
+      "kind": "id",
+      "value": "email-text",
+      "line": 121,
+      "file": "src/components/overview/HeroOverview.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/playbook/SystemDeepDives.astro",
+      "file": "src/components/playbook/SystemDeepDives.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/skills/ContactSection.astro",
+      "file": "src/components/skills/ContactSection.astro",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "_honey",
+      "line": 77,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 82,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "field",
+      "value": "email",
+      "line": 87,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "field",
+      "value": "scope",
+      "line": 93,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "field",
+      "value": "message",
+      "line": 106,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "contact-form-container",
+      "line": 62,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-contact-form",
+      "line": 76,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-honey",
+      "line": 77,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-name",
+      "line": 82,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-email",
+      "line": 87,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-topic",
+      "line": 93,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-message",
+      "line": 106,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "char-counter",
+      "line": 109,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-status-msg",
+      "line": 113,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "id",
+      "value": "direct-submit-btn",
+      "line": 116,
+      "file": "src/components/skills/ContactSection.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/skills/CredentialsAndHonorsSection.astro",
+      "file": "src/components/skills/CredentialsAndHonorsSection.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/skills/OpenSourceSection.astro",
+      "file": "src/components/skills/OpenSourceSection.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/skills/SkillsAndTimeline.astro",
+      "file": "src/components/skills/SkillsAndTimeline.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/skills/SkillsMatrixSection.astro",
+      "file": "src/components/skills/SkillsMatrixSection.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/skills/TimelineAndEducationSection.astro",
+      "file": "src/components/skills/TimelineAndEducationSection.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/index.ts",
+      "file": "src/data/index.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/playbook.ts",
+      "file": "src/data/playbook.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/profile.ts",
+      "file": "src/data/profile.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/projects.ts",
+      "file": "src/data/projects.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/siteMeta.ts",
+      "file": "src/data/siteMeta.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/skills.ts",
+      "file": "src/data/skills.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/timeline.ts",
+      "file": "src/data/timeline.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/types.ts",
+      "file": "src/data/types.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/layouts/PortfolioLayout.astro",
+      "file": "src/layouts/PortfolioLayout.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#main-content",
+      "line": 48,
+      "file": "src/layouts/PortfolioLayout.astro"
+    },
+    {
+      "kind": "id",
+      "value": "main-content",
+      "line": 54,
+      "file": "src/layouts/PortfolioLayout.astro"
+    },
+    {
+      "kind": "id",
+      "value": "overview-tab",
+      "line": 55,
+      "file": "src/layouts/PortfolioLayout.astro"
+    },
+    {
+      "kind": "id",
+      "value": "flagship-tab",
+      "line": 61,
+      "file": "src/layouts/PortfolioLayout.astro"
+    },
+    {
+      "kind": "id",
+      "value": "skills-tab",
+      "line": 65,
+      "file": "src/layouts/PortfolioLayout.astro"
+    },
+    {
+      "kind": "id",
+      "value": "playbook-tab",
+      "line": 69,
+      "file": "src/layouts/PortfolioLayout.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/contact/contactFormController.ts",
+      "file": "src/lib/contact/contactFormController.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/audio/retroAudio.ts",
+      "file": "src/lib/game404/audio/retroAudio.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/config/constants.ts",
+      "file": "src/lib/game404/config/constants.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/config/skills.ts",
+      "file": "src/lib/game404/config/skills.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/core/levelGenerator.ts",
+      "file": "src/lib/game404/core/levelGenerator.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/core/particleSystem.ts",
+      "file": "src/lib/game404/core/particleSystem.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/core/rng.ts",
+      "file": "src/lib/game404/core/rng.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/core/runnerController.ts",
+      "file": "src/lib/game404/core/runnerController.ts",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onGround this.y",
+      "line": 63,
+      "file": "src/lib/game404/core/runnerController.ts"
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/core/types.ts",
+      "file": "src/lib/game404/core/types.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/engine.ts",
+      "file": "src/lib/game404/engine.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/index.ts",
+      "file": "src/lib/game404/index.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/renderer/environmentRenderer.ts",
+      "file": "src/lib/game404/renderer/environmentRenderer.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/renderer/obstacleArt.ts",
+      "file": "src/lib/game404/renderer/obstacleArt.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/renderer/primitives.ts",
+      "file": "src/lib/game404/renderer/primitives.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/renderer/runnerArt.ts",
+      "file": "src/lib/game404/renderer/runnerArt.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/renderer/sceneryArt.ts",
+      "file": "src/lib/game404/renderer/sceneryArt.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/renderer/skillIconArt.ts",
+      "file": "src/lib/game404/renderer/skillIconArt.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/game404/ui/gameHudController.ts",
+      "file": "src/lib/game404/ui/gameHudController.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/navigation/headerController.ts",
+      "file": "src/lib/navigation/headerController.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/overview/overviewController.ts",
+      "file": "src/lib/overview/overviewController.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/404.astro",
+      "file": "src/pages/404.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#main-content",
+      "line": 18,
+      "file": "src/pages/404.astro"
+    },
+    {
+      "kind": "id",
+      "value": "main-content",
+      "line": 24,
+      "file": "src/pages/404.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/index.astro",
+      "file": "src/pages/index.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/[tab].astro",
+      "file": "src/pages/[tab].astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/styles/global.css",
+      "file": "src/styles/global.css",
+      "line": 1
+    }
+  ]
+}

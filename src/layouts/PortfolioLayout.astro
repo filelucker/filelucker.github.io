@@ -44,14 +44,14 @@ const jsonLd = buildPortfolioJsonLd({
     jsonLd={jsonLd}
   />
 
-  <body class="min-h-screen flex flex-col cyber-grid relative selection:bg-emerald-500 selection:text-white">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-600 focus:text-white focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg">
+  <body class="min-h-screen flex flex-col relative">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md btn-accent focus:font-mono focus:text-xs focus:font-semibold">
       Skip to main content
     </a>
 
     <Header activeTab={initialTab} />
 
-    <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4 focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 focus:outline-none">
       <div id="overview-tab" class={`tab-content space-y-4 ${initialTab === 'overview-tab' ? '' : 'hidden'}`}>
         <HeroOverview />
         <FlagshipProjectsOverview />

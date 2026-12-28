@@ -34,7 +34,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     category: 'Merchant & Point of Sale (POS) Systems',
     badgeText: '10K+ POS Terminals',
     description:
-      'Next-gen interoperable merchant ecosystem powering 10K+ point-of-sale terminals with ultra-fast QR scanning, sub-second transaction routing, and settlement ledger.',
+      'Interoperable merchant ecosystem powering 10K+ point-of-sale terminals with <60ms QR scanning, sub-second transaction routing, and a settlement ledger.',
     fullDescription:
       'Built unified merchant ecosystem comprising DGePay Bekti (Consumer) and DGePay Saudagor / Bebshayi (Merchant) apps. Integrates multi-bank QR standards (EMVCo QR), Bluetooth POS printer hardware abstraction, universal POS terminal fleet management (Sunmi, Pax, Ingenico 45+ models), ESC/POS thermal printing, and merchant real-time settlement dashboard.',
     impactMetrics: [
@@ -228,7 +228,7 @@ export const OPEN_SOURCE_PACKAGES: OpenSourcePackageItem[] = [
     stars: 'shurjoMukhi Ltd • Open Source',
     downloads: 'Payment Gateway Plugin',
     description:
-      'Official shurjoPay Android plugin enabling seamless payment gateway connectivity for merchants, managing automated token acquisition, checkout lifecycle, and transaction verification.',
+      'Official shurjoPay Android plugin connecting merchants to the payment gateway, managing automated token acquisition, checkout lifecycle, and transaction verification.',
     link: 'https://github.com/shurjopay-plugins/sp-plugin-android',
   },
 ];

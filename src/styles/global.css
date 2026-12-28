@@ -9,112 +9,150 @@
 
 @layer base {
   :root {
-    --bg-main: #f8fafc;
+    color-scheme: light;
+    --bg-main: #fafafa;
     --bg-card: #ffffff;
-    --bg-card-hover: #f1f5f9;
-    --border-color: #e2e8f0;
-    --border-glow: #0284c7;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --accent-emerald: #059669;
-    --accent-cyan: #0284c7;
-    --accent-indigo: #4f46e5;
-    --code-bg: #0f172a;
-    --code-text: #e2e8f0;
-    --badge-bg: #e0f2fe;
-    --badge-text: #0369a1;
+    --bg-card-hover: #f2f4f6;
+    --border-color: rgba(15, 23, 42, 0.11);
+    --border-strong: rgba(15, 23, 42, 0.22);
+    --text-primary: #111317;
+    --text-secondary: #4a5260;
+    --text-muted: #525b68;
+    /* Monochrome + Deep Teal single accent */
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --accent-fg: #ffffff;
+    --accent-text: #0f766e;
+    --accent-soft: rgba(15, 118, 110, 0.08);
+    --accent-border: rgba(15, 118, 110, 0.24);
+    --accent-emerald: var(--accent-text);
+    --accent-cyan: var(--accent-text);
+    --code-bg: #111317;
+    --code-text: #f1f3f5;
+    --badge-bg: var(--accent-soft);
+    --badge-text: var(--accent-text);
   }
 
   .dark {
-    --bg-main: #090d16;
-    --bg-card: #111726;
-    --bg-card-hover: #172033;
-    --border-color: #1e293b;
-    --border-glow: #10b981;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --accent-emerald: #10b981;
-    --accent-cyan: #38bdf8;
-    --accent-indigo: #6366f1;
-    --code-bg: #060911;
-    --code-text: #e2e8f0;
-    --badge-bg: rgba(16, 185, 129, 0.12);
-    --badge-text: #34d399;
+    color-scheme: dark;
+    --bg-main: #111317;
+    --bg-card: #181b22;
+    --bg-card-hover: #1f242d;
+    --border-color: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text-primary: #f1f3f5;
+    --text-secondary: #a6b0bf;
+    --text-muted: #8b95a5;
+    /* Deep muted button with crisp white text; lifted luminous teal for text/links */
+    --accent: #0f766e;
+    --accent-hover: #0d9488;
+    --accent-fg: #ffffff;
+    --accent-text: #67dfd2;
+    --accent-soft: rgba(20, 184, 166, 0.12);
+    --accent-border: rgba(103, 223, 210, 0.26);
+    --accent-emerald: var(--accent-text);
+    --accent-cyan: var(--accent-text);
+    --code-bg: #0c0e12;
+    --code-text: #f1f3f5;
+    --badge-bg: var(--accent-soft);
+    --badge-text: var(--accent-text);
   }
 
   body {
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
   }
 }
 
-/* Custom Utilities & Cyber Glassmorphism */
+/* Monochrome surfaces: crisp hairlines, no ambient glow or heavy shadows */
 .glass-panel {
-  background: var(--bg-card);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  backdrop-filter: blur(12px);
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.dark .glass-panel {
-  background: rgba(17, 23, 38, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .terminal-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .terminal-card:hover {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border-color: var(--border-strong);
 }
 
-.dark .terminal-card:hover {
-  border-color: var(--accent-emerald);
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
-}
-
-/* Grid overlay background effect */
+/* Keep hook class flat for monochrome calm surface */
 .cyber-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-image: none;
 }
 
-.dark .cyber-grid {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accent button & text helpers */
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+}
+.btn-accent:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.text-accent {
+  color: var(--accent-text);
 }
 
 /* Tab & panel fade-in animation */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.22s ease-out both;
+  animation: fadeIn 0.2s ease-out both;
 }
 
-/* Pulse animation for metrics & live status */
 @keyframes statusPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.95); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
 .pulse-dot {
-  animation: statusPulse 2s infinite ease-in-out;
+  animation: statusPulse 2.4s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-fadeIn,
+  .pulse-dot {
+    animation: none;
+  }
 }
 
 /* Custom Scrollbar */
@@ -126,14 +164,13 @@
   background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--text-muted);
+  background: var(--border-strong);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-cyan);
+  background: var(--text-muted);
 }
 
-/* Touch-friendly horizontal scroll without visible scrollbar */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

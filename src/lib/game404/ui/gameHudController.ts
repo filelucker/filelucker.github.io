@@ -127,7 +127,7 @@ export function mountNotFoundGame(): () => void {
       if (summary.collectedIds.length === 0) {
         const empty = document.createElement('span');
         empty.className = 'text-xs font-mono text-[var(--text-muted)]';
-        empty.textContent = 'No skills caught yet—try jumping for the floating icons!';
+        empty.textContent = 'No skills caught yet. Try jumping for the floating icons!';
         collectedList.appendChild(empty);
       } else {
         const counts = new Map<string, number>();
