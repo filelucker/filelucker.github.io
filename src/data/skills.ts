@@ -68,7 +68,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     title: 'Claude 101: LLM & AI Agents',
     institute: 'Anthropic (Credential ID: zhe8r9pm56o9)',
-    year: '2026',
+    year: '2027',
     topicsCovered: 'Prompt Engineering, Agentic Workflows, Tool Use, Evaluation & Production Alignment',
     badge: 'AI Agentic',
   },

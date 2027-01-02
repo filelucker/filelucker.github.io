@@ -39,7 +39,7 @@ Senior Mobile Application Engineer and Systems Architect with 8+ years of experi
 ## Honors & Certifications
 - Awarded for Mobile App Development by Bogura DC Office (Govt. of Bangladesh), 2015.
 - Technical Advisor & Contributor, Digital Innovation Fair 2015 (Bangladesh).
-- Anthropic Claude 101: LLM & AI Agents (2026).
+- Anthropic Claude 101: LLM & AI Agents (2027).
 - PCI-DSS v4.0.1 Compliance Certification (2025).
 - B.Sc. in Computer Science & Engineering, Daffodil International University (2018).
 - Diploma in Engineering (Computer Technology), Bogura Polytechnic Institute (2015).

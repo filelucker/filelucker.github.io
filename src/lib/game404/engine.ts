@@ -75,7 +75,7 @@ export class DhakaRunnerEngine {
     this.ctx = ctx;
     this.callbacks = callbacks;
 
-    this.scenery = generateSceneryTrack(4042026);
+    this.scenery = generateSceneryTrack(4042027);
     this.setupResize();
     this.emitHud();
     this.startLoop();
